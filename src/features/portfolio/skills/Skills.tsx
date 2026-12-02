@@ -203,14 +203,11 @@ export function Skills() {
                           onPointerMove={moveSkillCard}
                           onPointerLeave={resetSkillCard}
                           onPointerCancel={resetSkillCard}
-                          className={`${duplicate ? "stack-copy " : ""}stack-card group flex min-h-16 w-40 shrink-0 items-center gap-2.5 rounded-xl border border-border/60 bg-surface/60 px-3.5 py-3 font-mono text-xs font-medium leading-snug transition-colors duration-200 hover:bg-primary/10 hover:text-primary sm:min-h-20 sm:w-52 sm:gap-3 sm:px-5 sm:text-sm lg:min-h-24 lg:w-[17rem] lg:whitespace-nowrap lg:text-base`}
+                          className={`${duplicate ? "stack-copy " : ""}stack-card group flex h-40 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-md border border-border/60 bg-surface/60 px-4 py-5 text-center font-mono text-xs font-medium leading-snug transition-colors duration-200 hover:bg-primary/10 hover:text-primary sm:h-48 sm:w-48 sm:gap-5 sm:px-5 sm:text-sm lg:h-56 lg:w-56 lg:text-base`}
                         >
-                          <span className="stack-icon grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors duration-200 group-hover:border-primary/50 group-hover:bg-primary/15 sm:size-9 lg:size-11">
+                          <span className="stack-icon grid size-12 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors duration-200 group-hover:border-primary/50 group-hover:bg-primary/15 sm:size-14 lg:size-16">
                             {Icon && (
-                              <Icon
-                                className="size-4 sm:size-[18px] lg:size-[22px]"
-                                aria-hidden="true"
-                              />
+                              <Icon className="size-6 sm:size-7 lg:size-8" aria-hidden="true" />
                             )}
                           </span>
                           <span>{item.name}</span>
