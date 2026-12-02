@@ -188,8 +188,8 @@ export function Skills() {
                     aria-hidden={copy === 1 || undefined}
                     className={
                       copy === 1
-                        ? "stack-copy flex shrink-0 gap-3 py-4 pr-3"
-                        : "stack-list flex shrink-0 gap-3 py-4 pr-3"
+                        ? "stack-copy flex shrink-0 gap-6 py-4 pr-6 sm:gap-8 sm:pr-8"
+                        : "stack-list flex shrink-0 gap-6 py-4 pr-6 sm:gap-8 sm:pr-8"
                     }
                   >
                     {[...items, ...items, ...items, ...items].map((item, index) => {
@@ -203,7 +203,7 @@ export function Skills() {
                           onPointerMove={moveSkillCard}
                           onPointerLeave={resetSkillCard}
                           onPointerCancel={resetSkillCard}
-                          className={`${duplicate ? "stack-copy " : ""}stack-card group flex h-40 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-md border border-border/60 bg-surface/60 px-4 py-5 text-center font-mono text-xs font-medium leading-snug transition-colors duration-200 hover:bg-primary/10 hover:text-primary sm:h-48 sm:w-48 sm:gap-5 sm:px-5 sm:text-sm lg:h-56 lg:w-56 lg:text-base`}
+                          className={`${duplicate ? "stack-copy " : ""}stack-card group flex h-40 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-none border border-border/60 bg-surface/60 px-4 py-5 text-center font-mono text-xs font-medium leading-snug transition-colors duration-200 hover:bg-primary/10 hover:text-primary sm:h-48 sm:w-48 sm:gap-5 sm:px-5 sm:text-sm lg:h-56 lg:w-56 lg:text-base`}
                         >
                           <span className="stack-icon grid size-12 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors duration-200 group-hover:border-primary/50 group-hover:bg-primary/15 sm:size-14 lg:size-16">
                             {Icon && (
