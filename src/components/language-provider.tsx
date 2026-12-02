@@ -27,6 +27,29 @@ const translations: Record<string, string> = {
   "Projetos em destaque": "Featured projects",
   "Autenticação e gestão Full Stack": "Full Stack authentication and user management",
   "Produtividade integrada à IA": "AI-powered productivity",
+  "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.":
+    "Formula 1 data with standings, a race calendar, and freely selected driver comparisons.",
+  "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.":
+    "A Full Stack Angular and Node.js/Express application with a custom teams and circuits catalog, Jolpica data, and OpenF1 photos.",
+  "Frontend Angular com serviços HTTP e Signals, API Express com clientes separados por fonte, catálogo por temporada e publicação na mesma origem.":
+    "Angular frontend with HTTP services and Signals, an Express API with separate source clients, a season-based catalog, and same-origin deployment.",
+  "Reunir informações da Fórmula 1 em uma experiência acessível, preservando dados úteis quando uma fonte externa falha.":
+    "Bring Formula 1 information together in an accessible experience while preserving useful data when an external source fails.",
+  "Contratos tipados, validação de respostas externas, cache, deduplicação de requisições, testes automatizados e gráficos responsivos.":
+    "Typed contracts, external response validation, caching, request deduplication, automated tests, and responsive charts.",
+  "Testes de ponta a ponta": "End-to-end tests",
+  "Revisão dos cadastros por temporada": "Season-by-season catalog review",
+  "Cache compartilhado entre instâncias": "Shared cache across instances",
+  "API própria de equipes e circuitos": "Custom teams and circuits API",
+  "Comparação livre de pilotos e gráficos históricos":
+    "Freely selected driver comparisons and historical charts",
+  "Fase recente e disputa pela liderança": "Recent form and championship lead analysis",
+  "Validação de dados e tratamento de falhas parciais":
+    "Data validation and partial failure handling",
+  "Projeto independente para praticar Angular e integração Full Stack com dados esportivos. A evolução reuniu API própria, fontes externas, análises de resultados, testes e publicação na Vercel.":
+    "An independent project to practice Angular and Full Stack integration with sports data. Its development brought together a custom API, external sources, result analysis, tests, and Vercel deployment.",
+  "Pilotos e classificação": "Drivers and standings",
+  "Calendário e circuitos": "Calendar and circuits",
   "Dashboards personalizáveis": "Customizable dashboards",
   "Explorar projetos": "Explore projects",
   "Disponível para oportunidades": "Available for opportunities",
@@ -45,8 +68,8 @@ const translations: Record<string, string> = {
   "Avancei para React, TypeScript e Tailwind CSS, praticando componentização, tipagem, gerenciamento de estados e organização de interfaces modernas e acessíveis.":
     "I progressed to React, TypeScript, and Tailwind CSS, practicing component architecture, typing, state management, and the organization of modern, accessible interfaces.",
   "Projetos que marcaram a evolução": "Projects that shaped my growth",
-  "O AuthFlow ampliou minha experiência com integração Full Stack. Com FlowView, FlowTask e Ateliê AnaCraft, pratiquei diferentes desafios de arquitetura, dados e experiência Front-End.":
-    "AuthFlow expanded my experience with Full Stack integration. With FlowView, FlowTask, and Ateliê AnaCraft, I practiced different challenges in architecture, data, and Front-End experience.",
+  "O AuthFlow ampliou minha experiência com integração Full Stack. Com ApexMetrics, FlowTask e Ateliê AnaCraft, pratiquei diferentes desafios de arquitetura, dados e experiência Front-End.":
+    "AuthFlow expanded my experience with Full Stack integration. With ApexMetrics, FlowTask, and Ateliê AnaCraft, I practiced different challenges in architecture, data, and Front-End experience.",
   "Aprendizado atual": "Current learning",
   "Concluí a Formação Node.js Fundamentals pela DIO. Atualmente curso Análise e Desenvolvimento de Sistemas na UNINTER, a Formação SQL Database Specialist e inglês aplicado à tecnologia.":
     "I completed the Node.js Fundamentals Program at DIO. I am currently studying Systems Analysis and Development at UNINTER, the SQL Database Specialist Program, and English for technology.",
@@ -78,8 +101,8 @@ const translations: Record<string, string> = {
   Outras: "Other",
   "P03 · Registro de projetos": "P03 · Project log",
   "Missões em andamento": "Active missions",
-  "AuthFlow é meu projeto Full Stack de destaque. FlowView, FlowTask e Ateliê AnaCraft mostram diferentes aplicações de Front-End, enquanto Chronos amplia meu contato com produtividade e integrações de IA.":
-    "AuthFlow is my flagship Full Stack project. FlowView, FlowTask, and Ateliê AnaCraft showcase different Front-End applications, while Chronos expands my experience with productivity and AI integrations.",
+  "AuthFlow é meu projeto Full Stack de destaque. ApexMetrics demonstra integração de APIs, enquanto FlowTask e Ateliê AnaCraft exploram aplicações de Front-End, enquanto Chronos amplia meu contato com produtividade e integrações de IA.":
+    "AuthFlow is my flagship Full Stack project. ApexMetrics demonstrates API integration, while FlowTask and Ateliê AnaCraft explore Front-End applications, while Chronos expands my experience with productivity and AI integrations.",
   "Projetos sincronizados com o GitHub": "Projects synced with GitHub",
   "Sincronizando projetos...": "Syncing projects...",
   "Dados locais ativos": "Local data active",
@@ -216,8 +239,8 @@ const translations: Record<string, string> = {
     "Completed the program in TypeScript, application architecture, and front-end and back-end development foundations.",
   "Setembro de 2026": "September 2026",
   "Projetos práticos": "Practical projects",
-  "AuthFlow, FlowView, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.":
-    "AuthFlow, FlowView, FlowTask, and Ateliê AnaCraft turned study into real deliverables.",
+  "AuthFlow, ApexMetrics, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.":
+    "AuthFlow, ApexMetrics, FlowTask, and Ateliê AnaCraft turned study into real deliverables.",
   "IA como ferramenta de desenvolvimento": "AI as a development tool",
   "Conclusão da Formação GitHub Copilot e evolução no uso de GitHub Copilot, ChatGPT/Codex, Claude e Gemini para estudar, planejar, revisar código e resolver problemas.":
     "Completed the GitHub Copilot Program and advanced my use of GitHub Copilot, ChatGPT/Codex, Claude, and Gemini for learning, planning, code review, and problem-solving.",

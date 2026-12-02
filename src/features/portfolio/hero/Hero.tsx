@@ -26,7 +26,7 @@ import { CONTACT_EMAIL, PROFILE, PROJECTS } from "@/data/portfolio";
 import { useTheme } from "@/components/theme-provider";
 import { useLanguage } from "@/components/language-provider";
 
-const FEATURED_PROJECT_NAMES = ["AuthFlow", "FlowView", "FlowTask", "Ateliê AnaCraft"];
+const FEATURED_PROJECT_NAMES = ["AuthFlow", "ApexMetrics", "FlowTask", "Ateliê AnaCraft"];
 
 const CORE_SKILLS = [
   { name: "React", Icon: SiReact },
@@ -75,7 +75,9 @@ export function Hero({ start }: { start: boolean }) {
   const heroPoster = isDark ? "/hero-hologram-poster.jpg" : "/hero-hologram-light-poster.jpg";
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+    );
     const sync = () => setShowHeroVideo(media.matches);
     sync();
     media.addEventListener("change", sync);

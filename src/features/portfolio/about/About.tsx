@@ -31,7 +31,7 @@ const STORY = [
   {
     title: "Projetos que marcaram a evolução",
     icon: Rocket,
-    text: "O AuthFlow ampliou minha experiência com integração Full Stack. Com FlowView, FlowTask e Ateliê AnaCraft, pratiquei diferentes desafios de arquitetura, dados e experiência Front-End.",
+    text: "O AuthFlow ampliou minha experiência com integração Full Stack. Com ApexMetrics, FlowTask e Ateliê AnaCraft, pratiquei diferentes desafios de arquitetura, dados e experiência Front-End.",
   },
   {
     title: "Aprendizado atual",
@@ -194,7 +194,6 @@ export function About() {
                     : t("Exibindo dados locais de segurança")}
               </p>
             </Panel>
-
           </div>
         </div>
       </Section>

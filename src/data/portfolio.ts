@@ -359,48 +359,54 @@ export const PROJECTS: PortfolioProject[] = [
   },
   {
     kind: "Main Quest",
-    title: "FlowView",
-    tagline: "Dashboards personalizáveis para acompanhar finanças, vendas e marketing.",
+    title: "ApexMetrics",
+    tagline: "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.",
     description:
-      "Aplicação Front-End para criar painéis a partir de dados próprios, com gráficos, indicadores, tabelas, insights e exportações.",
+      "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.",
     difficulty: "S",
     status: "Online",
-    tech: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Recharts", "LocalStorage"],
+    tech: ["Angular", "TypeScript", "Node.js", "Express", "RxJS", "Vitest", "Vercel"],
     architecture:
-      "Aplicação organizada por domínio, com cálculos separados da interface, dados tipados e persistência versionada no navegador.",
+      "Frontend Angular com serviços HTTP e Signals, API Express com clientes separados por fonte, catálogo por temporada e publicação na mesma origem.",
     problem:
-      "Transformar registros próprios em indicadores úteis e personalizáveis sem exigir cadastro em um servidor.",
+      "Reunir informações da Fórmula 1 em uma experiência acessível, preservando dados úteis quando uma fonte externa falha.",
     learnings:
-      "Modelagem de dados com TypeScript, regras de cálculo por domínio, importação e exportação de arquivos, persistência local e testes automatizados.",
-    roadmap: ["Restaurar backup JSON", "Importar arquivos Excel", "Sincronização opcional com API"],
+      "Contratos tipados, validação de respostas externas, cache, deduplicação de requisições, testes automatizados e gráficos responsivos.",
+    roadmap: [
+      "Testes de ponta a ponta",
+      "Revisão dos cadastros por temporada",
+      "Cache compartilhado entre instâncias",
+    ],
     highlights: [
-      "Painéis de Finanças, Vendas e Marketing",
-      "Criação e personalização de dashboards",
-      "Importação CSV e exportação em CSV, JSON, PNG e PDF",
-      "Testes automatizados para cálculos e persistência",
+      "API própria de equipes e circuitos",
+      "Comparação livre de pilotos e gráficos históricos",
+      "Fase recente e disputa pela liderança",
+      "Validação de dados e tratamento de falhas parciais",
     ],
     origin:
-      "Criado como uma solução Front-End para transformar dados pessoais em painéis úteis sem exigir cadastro ou servidor. O desenvolvimento separou regras de cálculo da interface e adicionou importação, exportação, persistência local e testes.",
-    image: "https://raw.githubusercontent.com/CauaRodolpho/FlowView/main/docs/flowview-preview.jpg",
+      "Projeto independente para praticar Angular e integração Full Stack com dados esportivos. A evolução reuniu API própria, fontes externas, análises de resultados, testes e publicação na Vercel.",
+    image:
+      "https://raw.githubusercontent.com/CauaRodolpho/FullStack-Formula1/main/docs/screenshots/dashboard-desktop.jpg",
     gallery: [
       {
-        src: "https://raw.githubusercontent.com/CauaRodolpho/FlowView/main/docs/flowview-preview.jpg",
+        src: "https://raw.githubusercontent.com/CauaRodolpho/FullStack-Formula1/main/docs/screenshots/dashboard-desktop.jpg",
         label: "Visão geral",
-      },
-      {
-        src: "/projects/flowview-finance-dashboard.webp",
-        label: "Dashboard financeiro",
         fit: "contain",
       },
       {
-        src: "/projects/flowview-dashboard-templates.webp",
-        label: "Modelos de dashboard",
+        src: "https://raw.githubusercontent.com/CauaRodolpho/FullStack-Formula1/main/docs/screenshots/pilotos-desktop.jpg",
+        label: "Pilotos e classificação",
+        fit: "contain",
+      },
+      {
+        src: "https://raw.githubusercontent.com/CauaRodolpho/FullStack-Formula1/main/docs/screenshots/corridas-desktop.jpg",
+        label: "Calendário e circuitos",
         fit: "contain",
       },
     ],
-    gradient: "linear-gradient(135deg, oklch(0.2 0.11 265), oklch(0.58 0.18 225))",
-    github: "https://github.com/CauaRodolpho/FlowView",
-    demo: "https://flowview-two.vercel.app/",
+    gradient: "linear-gradient(135deg, oklch(0.2 0.03 260), oklch(0.5 0.2 25))",
+    github: "https://github.com/CauaRodolpho/FullStack-Formula1",
+    demo: "https://fullstack-formula1.vercel.app/",
   },
   {
     kind: "Main Quest",
@@ -544,7 +550,7 @@ export const TIMELINE = [
   {
     level: "Level 6",
     title: "Projetos práticos",
-    desc: "AuthFlow, FlowView, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.",
+    desc: "AuthFlow, ApexMetrics, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.",
     period: "2026",
   },
   {
