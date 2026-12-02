@@ -96,9 +96,9 @@ function moveSkillCard(event: PointerEvent<HTMLLIElement>) {
   const bounds = card.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  card.style.setProperty("--skill-x", `${x * 10}px`);
-  card.style.setProperty("--skill-y", `${y * 8}px`);
-  card.style.setProperty("--skill-angle", `${x * 3}deg`);
+  card.style.setProperty("--skill-x", `${x * 6}px`);
+  card.style.setProperty("--skill-y", `${y * 4}px`);
+  card.style.setProperty("--skill-angle", `${x * 1.5}deg`);
 }
 
 function resetSkillCard(event: PointerEvent<HTMLLIElement>) {
@@ -154,6 +154,27 @@ export function Skills() {
           transform: translate(var(--skill-x, 0px), var(--skill-y, 0px)) rotate(var(--skill-angle, 0deg));
           transition: transform 240ms ease-out, background-color 200ms, border-color 200ms, box-shadow 200ms;
         }
+        .stack-card::before,
+        .stack-card::after {
+          content: "";
+          position: absolute;
+          width: 12px;
+          height: 12px;
+          border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
+          pointer-events: none;
+        }
+        .stack-card::before {
+          top: -1px;
+          left: -1px;
+          border-right: 0;
+          border-bottom: 0;
+        }
+        .stack-card::after {
+          bottom: -1px;
+          right: -1px;
+          border-left: 0;
+          border-top: 0;
+        }
         .stack-card:hover {
           border-color: color-mix(in srgb, var(--primary) 50%, transparent);
           box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--primary) 35%, transparent);
@@ -203,12 +224,10 @@ export function Skills() {
                           onPointerMove={moveSkillCard}
                           onPointerLeave={resetSkillCard}
                           onPointerCancel={resetSkillCard}
-                          className={`${duplicate ? "stack-copy " : ""}stack-card group flex h-40 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-none border border-border/60 bg-surface/60 px-4 py-5 text-center font-mono text-xs font-medium leading-snug transition-colors duration-200 hover:bg-primary/10 hover:text-primary sm:h-48 sm:w-48 sm:gap-5 sm:px-5 sm:text-sm lg:h-56 lg:w-56 lg:text-base`}
+                          className={`${duplicate ? "stack-copy " : ""}stack-card group relative flex h-36 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-none border border-border/40 bg-surface/20 px-4 py-5 text-center text-sm font-normal leading-snug transition-colors duration-200 hover:bg-primary/5 hover:text-primary sm:h-40 sm:w-48 sm:gap-5 sm:px-5`}
                         >
-                          <span className="stack-icon grid size-12 shrink-0 place-items-center rounded-full border border-primary/20 text-primary transition-colors duration-200 group-hover:border-primary/50 group-hover:bg-primary/15 sm:size-14 lg:size-16">
-                            {Icon && (
-                              <Icon className="size-6 sm:size-7 lg:size-8" aria-hidden="true" />
-                            )}
+                          <span className="stack-icon grid size-12 shrink-0 place-items-center text-primary/80 transition-colors duration-200 group-hover:text-primary sm:size-14">
+                            {Icon && <Icon className="size-9 sm:size-10" aria-hidden="true" />}
                           </span>
                           <span>{item.name}</span>
                         </li>
