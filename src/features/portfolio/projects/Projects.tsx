@@ -269,6 +269,17 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-3 pt-6 lg:justify-center">
+              {project.caseStudy && (
+                <ActionLink
+                  href={project.caseStudy}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                >
+                  <BookOpen className="size-4" />{" "}
+                  {language === "pt" ? "Estudo de caso e uso de IA" : "Case study and AI workflow"}
+                </ActionLink>
+              )}
               {demoUrl && (
                 <ActionLink href={demoUrl} target="_blank" rel="noopener noreferrer">
                   <ArrowUpRight className="size-4" />{" "}

@@ -256,9 +256,78 @@ export type PortfolioProject = {
   github: string;
   demo?: string;
   api?: string;
+  caseStudy?: string;
 };
 
 export const PROJECTS: PortfolioProject[] = [
+  {
+    kind: "Main Quest",
+    title: "SnorksLife",
+    tagline:
+      "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.",
+    description:
+      "Aplicação Full Stack em beta com tarefas, hábitos, metas, finanças, treinos e alimentação. Demonstração pública isolada com dados fictícios.",
+    difficulty: "S",
+    status: "Beta público",
+    tech: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Vitest",
+      "PWA",
+      "GitHub Actions",
+    ],
+    architecture:
+      "Frontend React na Vercel, proxy de mesma origem, API Express no Render e Prisma/PostgreSQL no Neon. Monólito modular; escala horizontal ainda exige coordenação compartilhada.",
+    problem:
+      "Reunir registros da rotina sem exigir o uso de todos os módulos e transformar uma ideia própria em produto publicado.",
+    learnings:
+      "Condução de desenvolvimento com IA, autenticação por cookie, isolamento por conta, migrations, testes reais, PWA e diagnóstico de deploy. Evidências e limitações documentadas.",
+    roadmap: [
+      "Validação de utilidade com pessoas reais",
+      "Backup automático de produção e alertas",
+      "Paginação e coordenação antes de múltiplas instâncias",
+    ],
+    highlights: [
+      "48 testes Vitest, 5 testes Node e 39 verificações de integração/recuperação na rodada documentada",
+      "Demonstração com dados fictícios e sem conta compartilhada",
+      "Assistente determinístico com Gemini opcional e confirmação de ações",
+      "Histórico de uso da IA, decisões e evidências reproduzíveis",
+      "Ensaio local de carga e restauração sintética, sem extrapolar capacidade de produção",
+    ],
+    origin:
+      "Idealizei o produto, defini prioridades, dei feedback de usabilidade e configurei as plataformas. ChatGPT/Codex apoiou código, diagnóstico, testes e documentação. A apresentação distingue essa colaboração e não atribui autoria humana manual a todo o código.",
+    originLinks: [
+      {
+        label: "Estudo de caso: decisões, IA e limites",
+        url: "https://lifetracker-ruddy.vercel.app/case-study",
+      },
+    ],
+    caseStudy: "https://lifetracker-ruddy.vercel.app/case-study",
+    demoAvailable: true,
+    featured: true,
+    image: "https://lifetracker-ruddy.vercel.app/portfolio/overview.svg",
+    gallery: [
+      {
+        src: "https://lifetracker-ruddy.vercel.app/portfolio/overview.svg",
+        label: "Prévia ilustrativa da rotina · dados fictícios",
+        fit: "contain",
+      },
+      {
+        src: "https://lifetracker-ruddy.vercel.app/portfolio/review.svg",
+        label: "Prévia ilustrativa da revisão · dados fictícios",
+        fit: "contain",
+      },
+    ],
+    imageFit: "contain",
+    gradient: "linear-gradient(135deg, oklch(0.2 0.05 285), oklch(0.55 0.18 285))",
+    github: "https://github.com/CauaRodolpho/Lifetracker",
+    demo: "https://lifetracker-ruddy.vercel.app/demo",
+  },
   {
     kind: "Main Quest",
     title: "AuthFlow",
@@ -693,7 +762,7 @@ export const COURSES_IN_PROGRESS = [
 ] as const;
 
 export const STATS = [
-  { label: "Projetos principais", value: "5" },
+  { label: "Projetos principais", value: "6" },
   { label: "Tecnologias", value: "10" },
   { label: "Objetivo", value: "1ª vaga" },
 ];
