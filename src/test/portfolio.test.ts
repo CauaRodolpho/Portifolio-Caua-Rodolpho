@@ -2,8 +2,15 @@ import { describe, expect, it } from "vitest";
 import { PROJECTS } from "@/data/portfolio";
 
 describe("portfolio project data", () => {
-  it("keeps the five projects shown by the carousel", () => {
-    expect(PROJECTS).toHaveLength(5);
+  it("keeps the curated projects and experiences", () => {
+    expect(PROJECTS).toHaveLength(7);
+    expect(PROJECTS.map((project) => project.title)).toContain("Lirias");
+  });
+
+  it("marks confidential source repositories as private", () => {
+    for (const title of ["SnorksLife", "Ateliê AnaCraft", "Lirias"]) {
+      expect(PROJECTS.find((project) => project.title === title)?.privateCode).toBe(true);
+    }
   });
 
   it("uses a unique title for every project", () => {
