@@ -214,9 +214,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div className="flex flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-              {t(project.kind)} · Rank {project.difficulty}
-            </span>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-sm font-medium text-primary">
+                {project.title === "Chronos" || project.title === "FlowTask"
+                  ? language === "pt"
+                    ? "Estudo e experimento"
+                    : "Study and experiment"
+                  : language === "pt"
+                    ? "Projeto principal"
+                    : "Main project"}
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground">
+                {project.title === "Chronos" || project.title === "FlowTask"
+                  ? "Side Quest"
+                  : "Main Quest"}
+              </span>
+            </div>
             <h3
               id="project-modal-title"
               className="mt-3 font-display text-3xl font-bold sm:text-4xl"
@@ -341,9 +354,9 @@ const PROJECT_GROUPS = [
   {
     title: "Experiências em destaque",
     titleEn: "Featured experiences",
-    description: "Freelance, colaboração em equipe e um produto próprio em evolução.",
-    descriptionEn: "Freelance work, team collaboration and an evolving personal product.",
-    titles: ["Ateliê AnaCraft", "Lirias", "SnorksLife"],
+    description: "Freelance e um produto próprio em evolução.",
+    descriptionEn: "Freelance work and an evolving personal product.",
+    titles: ["Ateliê AnaCraft", "SnorksLife"],
   },
   {
     title: "Projetos técnicos",
@@ -390,13 +403,7 @@ export function Projects() {
                   {pt ? group.description : group.descriptionEn}
                 </p>
               </div>
-              <div
-                className={
-                  groupIndex === 0
-                    ? "grid gap-6 md:grid-cols-2 xl:grid-cols-3"
-                    : "grid gap-6 md:grid-cols-2"
-                }
-              >
+              <div className="grid gap-6 md:grid-cols-2">
                 {group.titles.map((title) => {
                   const item = PROJECTS.find((project) => project.title === title);
                   if (!item) return null;
