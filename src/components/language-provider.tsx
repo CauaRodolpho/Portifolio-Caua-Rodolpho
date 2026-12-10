@@ -5,6 +5,52 @@ export type Language = "pt" | "en";
 const STORAGE_KEY = "portfolio:language";
 
 const translations: Record<string, string> = {
+  "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.":
+    "Personal organization software, from idea to publication, with AI-assisted engineering.",
+  "Aplicação Full Stack em beta com tarefas, hábitos, metas, finanças, treinos e alimentação. Demonstração pública isolada com dados fictícios.":
+    "A Full Stack application in beta for tasks, habits, goals, finances, workouts and food tracking. An isolated public demo with sample data.",
+  "Beta público": "Public beta",
+  "Frontend React na Vercel, proxy de mesma origem, API Express no Render e Prisma/PostgreSQL no Neon. Monólito modular; escala horizontal ainda exige coordenação compartilhada.":
+    "React frontend on Vercel, same-origin proxy, Express API on Render and Prisma/PostgreSQL on Neon. A modular monolith; horizontal scaling still requires shared coordination.",
+  "Reunir registros da rotina sem exigir o uso de todos os módulos e transformar uma ideia própria em produto publicado.":
+    "Bring daily records together without requiring every module, and turn a personal idea into a published product.",
+  "Condução de desenvolvimento com IA, autenticação por cookie, isolamento por conta, migrations, testes reais, PWA e diagnóstico de deploy. Evidências e limitações documentadas.":
+    "AI-assisted development, cookie authentication, account isolation, migrations, real tests, PWA and deployment diagnosis. Evidence and limitations are documented.",
+  "Validação de utilidade com pessoas reais": "Validate usefulness with real people",
+  "Backup automático de produção e alertas": "Automated production backups and alerts",
+  "Paginação e coordenação antes de múltiplas instâncias":
+    "Pagination and coordination before running multiple instances",
+  "48 testes Vitest, 5 testes Node e 39 verificações de integração/recuperação na rodada documentada":
+    "48 Vitest tests, 5 Node tests and 39 integration/recovery checks in the documented run",
+  "Demonstração com dados fictícios e sem conta compartilhada":
+    "Demo with sample data and no shared account",
+  "Assistente determinístico com Gemini opcional e confirmação de ações":
+    "Deterministic assistant with optional Gemini and action confirmation",
+  "Histórico de uso da IA, decisões e evidências reproduzíveis":
+    "AI usage history, decisions and reproducible evidence",
+  "Ensaio local de carga e restauração sintética, sem extrapolar capacidade de produção":
+    "Local load exercise and synthetic restoration, without extrapolating production capacity",
+  "Idealizei o produto, defini prioridades, dei feedback de usabilidade e configurei as plataformas. ChatGPT/Codex apoiou código, diagnóstico, testes e documentação. A apresentação distingue essa colaboração e não atribui autoria humana manual a todo o código.":
+    "I conceived the product, set priorities, gave usability feedback and configured the platforms. ChatGPT/Codex supported code, diagnosis, testing and documentation. This presentation distinguishes that collaboration and does not claim that all code was manually written by me.",
+  "Estudo de caso: decisões, IA e limites": "Case study: decisions, AI and limitations",
+  "Prévia ilustrativa da rotina · dados fictícios": "Illustrative routine preview · sample data",
+  "Prévia ilustrativa da revisão · dados fictícios": "Illustrative review preview · sample data",
+  "Começou a partir de aulas do DevClub e evoluiu para uma aplicação Full Stack própria. Refiz a interface e ampliei o projeto com TypeScript, acesso demo, validações, rotas protegidas, dashboard, Spline 3D e deploy separado do front-end e da API.":
+    "Started with DevClub lessons and evolved into my own Full Stack application. I redesigned the interface and expanded the project with TypeScript, demo access, validation, protected routes, a dashboard, Spline 3D and separate frontend and API deployments.",
+  "Criado para explorar como Inteligência Artificial pode apoiar a organização da rotina sem substituir o controle do usuário. A construção priorizou estados assíncronos tipados, interface responsiva e uma base preparada para mover credenciais sensíveis ao servidor.":
+    "Created to explore how AI can help organize routines while keeping the user in control. Development prioritized typed asynchronous states, a responsive interface and a foundation for moving sensitive credentials to a server.",
+  "Criado para simular o fluxo real de uma equipe de desenvolvimento em um único ambiente demonstrativo. O projeto evoluiu com perfis de acesso, Kanban, revisão de entregas, relatórios, validação de backups e persistência local.":
+    "Created to simulate a development team workflow in a single demonstration environment. It evolved with access profiles, Kanban, delivery reviews, reports, backup validation and local persistence.",
+  "Criado como uma vitrine demonstrativa para um ateliê de produtos personalizados. O desenvolvimento reuniu catálogo, busca, favoritos, personalização, carrinho e checkout em uma experiência responsiva com animações GSAP.":
+    "Created as a demonstration storefront for a custom crafts studio. Development brought together a catalog, search, favorites, customization, cart and checkout in a responsive experience with GSAP animations.",
+  "Tela de autenticação": "Authentication screen",
+  "Painel de usuários": "User dashboard",
+  "Visão geral": "Overview",
+  "Relatórios do projeto": "Project reports",
+  "Página inicial": "Home page",
+  "Catálogo de produtos": "Product catalog",
+  "In Development": "In development",
+  Online: "Online",
   Início: "Home",
   Sobre: "About",
   Projetos: "Projects",
@@ -127,8 +173,7 @@ const translations: Record<string, string> = {
   "Consultar status da API do projeto": "Check project API status",
   "Main Quest": "Main Quest",
   "Side Quest": "Side Quest",
-  Online: "Online",
-  "In Development": "In Development",
+
   Completed: "Completed",
   "Autenticação e gestão de usuários com acesso demo, sessões JWT e painel CRUD integrado ao MongoDB.":
     "User authentication and management with demo access, JWT sessions, and a CRUD dashboard integrated with MongoDB.",
@@ -405,24 +450,22 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("pt");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem(STORAGE_KEY);
+    } catch {
+      /* Storage is optional. */
+    }
     if (saved === "pt" || saved === "en") setLanguage(saved);
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem(STORAGE_KEY, language);
-    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
-    document.title =
-      language === "pt"
-        ? "Cauã Rodolpho — Desenvolvedor Front-End Júnior"
-        : "Cauã Rodolpho — Junior Front-End Developer";
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (description) {
-      description.content =
-        language === "pt"
-          ? "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior em evolução para Full Stack."
-          : "Portfolio of Cauã Rodolpho, a Junior Front-End Developer growing toward Full Stack development.";
+    try {
+      window.localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      /* Storage is optional. */
     }
+    document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
   }, [language]);
 
   const value = useMemo<LanguageContextValue>(

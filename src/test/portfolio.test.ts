@@ -1,9 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { PROJECTS } from "@/data/portfolio";
+import {
+  featuredProjects,
+  otherProjects,
+  projectBySlug,
+  projectPath,
+  SLUGS,
+} from "@/features/editorial/content";
 
 describe("portfolio project data", () => {
-  it("keeps the five projects shown by the carousel", () => {
-    expect(PROJECTS).toHaveLength(5);
+  it("keeps every project reachable through a unique case URL", () => {
+    expect(new Set(PROJECTS.map((p) => projectPath(p.title))).size).toBe(PROJECTS.length);
+    for (const project of PROJECTS) {
+      expect(projectBySlug(SLUGS[project.title])).toBe(project);
+    }
+    expect(projectBySlug("does-not-exist")).toBeUndefined();
+  });
+
+  it("keeps the work index complete without duplicating featured projects", () => {
+    const indexed = [...featuredProjects, ...otherProjects].map((p) => p.title);
+    expect(indexed.sort()).toEqual(PROJECTS.map((p) => p.title).sort());
   });
 
   it("uses a unique title for every project", () => {
