@@ -9,7 +9,6 @@ import {
   ChevronRight,
   Github,
   Layers,
-  Maximize2,
   Route,
   Server,
   X,
@@ -17,7 +16,6 @@ import {
 import { Section, SectionHeader, Panel } from "@/components/ui/portfolio";
 import { ActionLink, IconButton } from "@/components/ui/button";
 import { TechBadge } from "@/components/ui/badge";
-import { getRepositoryByUrl, useGitHubPortfolio } from "@/hooks/useGitHubPortfolio";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { PROJECTS } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
@@ -216,9 +214,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
 
           <div className="flex flex-col">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary">
-              {t(project.kind)} · Rank {project.difficulty}
-            </span>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-sm font-medium text-primary">
+                {project.title === "Chronos" || project.title === "FlowTask"
+                  ? language === "pt"
+                    ? "Estudo e experimento"
+                    : "Study and experiment"
+                  : language === "pt"
+                    ? "Projeto principal"
+                    : "Main project"}
+              </span>
+              <span className="font-mono text-[10px] text-muted-foreground">
+                {project.title === "Chronos" || project.title === "FlowTask"
+                  ? "Side Quest"
+                  : "Main Quest"}
+              </span>
+            </div>
             <h3
               id="project-modal-title"
               className="mt-3 font-display text-3xl font-bold sm:text-4xl"
@@ -286,14 +297,16 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                   {language === "pt" ? "Ver demonstração" : "View demo"}
                 </ActionLink>
               )}
-              <ActionLink
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-              >
-                <Github className="size-4" /> {language === "pt" ? "Ver código" : "View code"}
-              </ActionLink>
+              {!project.privateCode && (
+                <ActionLink
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                >
+                  <Github className="size-4" /> {language === "pt" ? "Ver código" : "View code"}
+                </ActionLink>
+              )}
               {project.api && (
                 <ActionLink
                   href={project.api}
@@ -313,270 +326,186 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 }
 
+const PROJECT_CONTEXT: Record<
+  string,
+  { category: string; categoryEn: string; role: string; roleEn: string }
+> = {
+  "Ateliê AnaCraft": {
+    category: "Freelance · Vitrine demonstrativa",
+    categoryEn: "Freelance · Demo storefront",
+    role: "Front-end: catálogo, personalização e experiência de compra demonstrativa.",
+    roleEn: "Front-end: catalog, customization and demo shopping experience.",
+  },
+  Lirias: {
+    category: "Trabalho em equipe",
+    categoryEn: "Team project",
+    role: "Front-end: componentes, consistência visual e fluxos de configuração de VPS.",
+    roleEn: "Front-end: components, visual consistency and VPS configuration flows.",
+  },
+  SnorksLife: {
+    category: "Produto próprio · Beta",
+    categoryEn: "Personal product · Beta",
+    role: "Idealização, prioridades e validação de UX, com desenvolvimento assistido por IA.",
+    roleEn: "Product concept, priorities and UX validation, with AI-assisted development.",
+  },
+};
+
+const PROJECT_GROUPS = [
+  {
+    title: "Experiências em destaque",
+    titleEn: "Featured experiences",
+    description: "Freelance e um produto próprio em evolução.",
+    descriptionEn: "Freelance work and an evolving personal product.",
+    titles: ["Ateliê AnaCraft", "SnorksLife"],
+  },
+  {
+    title: "Projetos técnicos",
+    titleEn: "Technical projects",
+    description: "Autenticação, integração de APIs e visualização de dados na prática.",
+    descriptionEn: "Authentication, API integration and data visualization in practice.",
+    titles: ["AuthFlow", "ApexMetrics"],
+  },
+  {
+    title: "Estudos e experimentos",
+    titleEn: "Studies and experiments",
+    description:
+      "Explorações de interface e novas ferramentas, sem o mesmo peso das entregas principais.",
+    descriptionEn: "Interface explorations and new tools, separate from the main projects.",
+    titles: ["Chronos", "FlowTask"],
+  },
+];
+
 export function Projects() {
-  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [active, setActive] = useState(0);
   const [selected, setSelected] = useState<Project | null>(null);
-  const [compact, setCompact] = useState(false);
-  const dragStart = useRef<{ id: number; x: number } | null>(null);
-  const suppressClick = useRef(false);
-  const { data: githubData, loading: githubLoading } = useGitHubPortfolio();
   const { language, t } = useLanguage();
-
-  const positionOf = useCallback(
-    (index: number) => {
-      let value = index - active;
-      if (value > PROJECTS.length / 2) value -= PROJECTS.length;
-      if (value < -PROJECTS.length / 2) value += PROJECTS.length;
-      return value;
-    },
-    [active],
-  );
-  const move = useCallback(
-    (direction: number) =>
-      setActive((value) => (value + direction + PROJECTS.length) % PROJECTS.length),
-    [],
-  );
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const update = () => setCompact(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    cardRefs.current.forEach((card, index) => {
-      if (!card) return;
-      if (compact) {
-        gsap.killTweensOf(card);
-        gsap.set(card, { clearProps: "transform,opacity,filter,zIndex,pointerEvents" });
-        return;
-      }
-      const position = positionOf(index);
-      const distance = Math.abs(position);
-      const visible = distance <= (compact ? 1 : 2);
-      gsap.to(card, {
-        xPercent: -50 + (compact ? position * 86 : position * 66),
-        scale: position === 0 ? 1 : compact ? 0.8 : Math.max(0.66, 0.84 - (distance - 1) * 0.12),
-        rotationY: compact ? 0 : position * -18,
-        z: compact ? 0 : distance * -150,
-        opacity: visible ? (position === 0 ? 1 : compact ? 0.42 : distance === 1 ? 0.58 : 0.18) : 0,
-        filter: position === 0 ? "blur(0px)" : `blur(${distance * 1.5}px)`,
-        zIndex: 20 - distance,
-        pointerEvents: visible ? "auto" : "none",
-        duration: reduced ? 0 : 0.72,
-        ease: "power3.inOut",
-      });
-    });
-  }, [active, compact, positionOf]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (selected) return;
-      if (event.key === "ArrowRight") move(1);
-      if (event.key === "ArrowLeft") move(-1);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [move, selected]);
-
-  const activeProject = PROJECTS[active];
-  const repository = githubData
-    ? getRepositoryByUrl(githubData.repositories, activeProject.github)
-    : undefined;
-  const demoUrl =
-    ("demo" in activeProject ? activeProject.demo : undefined) || repository?.homepage;
+  const pt = language === "pt";
 
   return (
     <>
-      <Section id="projects" className="overflow-hidden">
+      <Section id="projects">
         <SectionHeader
-          code={language === "pt" ? "P03 · Arquivo de projetos" : "P03 · Project archive"}
-          title={language === "pt" ? "Projetos em órbita" : "Projects in orbit"}
+          code={pt ? "P03 · Trabalho aplicado" : "P03 · Applied work"}
+          title={pt ? "Projetos e experiências" : "Projects and experience"}
           subtitle={
-            language === "pt"
-              ? "Navegue pelas aplicações, selecione uma missão e abra as especificações para conhecer as decisões, funcionalidades e aprendizados por trás de cada projeto."
-              : "Navigate through the applications, select a mission and open its specifications to explore the decisions, features and lessons behind each project."
+            pt
+              ? "O problema, minha contribuição e as tecnologias por trás de cada entrega. Conheça os projetos e suas limitações nos estudos de caso."
+              : "The problem, my contribution and the technologies behind each project. Explore the case studies for context and limitations."
           }
         />
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            <span
-              className={`size-1.5 rounded-full ${githubData ? "bg-success" : "bg-muted-foreground"}`}
-            />
-            {githubData
-              ? t("Projetos sincronizados com o GitHub")
-              : githubLoading
-                ? t("Sincronizando projetos...")
-                : t("Dados locais ativos")}
-          </div>
-          <span className="font-mono text-[10px] tracking-[0.2em] text-primary">
-            {String(active + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-          </span>
-        </div>
-
-        <div
-          className="relative touch-pan-y cursor-grab select-none perspective-[1400px] active:cursor-grabbing md:h-[590px] lg:h-[650px]"
-          onPointerDown={(event) => {
-            if (!event.isPrimary || event.button !== 0) return;
-            suppressClick.current = false;
-            if ((event.target as Element).closest("button, a")) return;
-            dragStart.current = { id: event.pointerId, x: event.clientX };
-          }}
-          onPointerMove={(event) => {
-            const start = dragStart.current;
-            if (start?.id !== event.pointerId || Math.abs(event.clientX - start.x) < 8) return;
-            suppressClick.current = true;
-            if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }
-          }}
-          onPointerUp={(event) => {
-            const start = dragStart.current;
-            if (start?.id !== event.pointerId) return;
-            dragStart.current = null;
-            const distance = event.clientX - start.x;
-            if (Math.abs(distance) < 45) return;
-            suppressClick.current = true;
-            move(distance < 0 ? 1 : -1);
-          }}
-          onPointerCancel={() => {
-            dragStart.current = null;
-          }}
-          onClickCapture={(event) => {
-            if (!suppressClick.current || event.detail === 0) return;
-            suppressClick.current = false;
-            event.preventDefault();
-            event.stopPropagation();
-          }}
-        >
-          {PROJECTS.map((item, index) => {
-            const isActive = index === active;
-            return (
-              <div
-                key={item.title}
-                ref={(node) => {
-                  cardRefs.current[index] = node;
-                }}
-                className={`${isActive ? "block" : "hidden"} w-full md:absolute md:left-1/2 md:top-0 md:block md:w-[72%] md:max-w-[760px] md:will-change-transform`}
-                style={{ transformStyle: "preserve-3d" }}
-                onClick={() => !isActive && setActive(index)}
-                aria-hidden={!isActive}
-              >
-                <Panel
-                  className={`group overflow-hidden transition-colors ${isActive ? "border-primary/45 shadow-[0_28px_100px_-45px_color-mix(in_oklab,var(--primary)_70%,transparent)]" : "border-border/70"}`}
-                >
-                  <div
-                    className="relative aspect-[16/8.2] overflow-hidden"
-                    style={{ background: item.gradient }}
-                  >
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt=""
-                        draggable={false}
-                        className={`absolute inset-0 size-full transition-transform duration-700 group-hover:scale-[1.025] ${item.imageFit === "contain" ? "object-contain" : "object-cover"}`}
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25" />
-                    <div className="absolute inset-0 grid-bg opacity-25 mix-blend-overlay" />
-                    <div className="absolute left-4 top-4 flex gap-2">
-                      <span className="rounded-md border border-white/25 bg-black/30 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-white backdrop-blur">
-                        {t(item.kind)}
-                      </span>
-                      <span className="rounded-md border border-white/25 bg-black/30 px-2 py-1 font-mono text-[9px] text-white backdrop-blur">
-                        Rank {item.difficulty}
-                      </span>
-                    </div>
-                    <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
-                      <div>
-                        <p className="font-display text-xl font-bold text-white sm:text-4xl">
-                          {item.title}
-                        </p>
-                        <p className="mt-1 hidden max-w-xl text-xs text-white/70 sm:block">
-                          {t(item.tagline)}
-                        </p>
-                      </div>
-                      <span className="rounded-full border border-white/25 bg-black/30 px-3 py-1 font-mono text-[9px] text-white backdrop-blur">
-                        {t(item.status)}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="p-4 sm:p-6">
-                    <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {t(item.description ?? item.tagline)}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {item.tech.slice(0, compact ? 4 : 7).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-border bg-surface/50 px-2 py-0.5 font-mono text-[9px] text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                    {isActive && (
-                      <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-border/60 pt-4">
+        <div className="space-y-14">
+          {PROJECT_GROUPS.map((group, groupIndex) => (
+            <div key={group.title}>
+              <div className="mb-6 border-b border-border pb-4">
+                <h3 className="font-display text-xl font-semibold">
+                  {pt ? group.title : group.titleEn}
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                  {pt ? group.description : group.descriptionEn}
+                </p>
+              </div>
+              <div className="grid gap-6 md:grid-cols-2">
+                {group.titles.map((title) => {
+                  const item = PROJECTS.find((project) => project.title === title);
+                  if (!item) return null;
+                  const context = PROJECT_CONTEXT[item.title];
+                  return (
+                    <Panel key={item.title} className="flex h-full flex-col overflow-hidden">
+                      {groupIndex < 2 && item.image && (
                         <button
                           type="button"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            setSelected(item);
-                          }}
-                          className="inline-flex items-center gap-2 rounded-lg border border-primary/45 bg-primary/10 px-3 py-2 font-mono text-[10px] text-primary transition hover:-translate-y-0.5 hover:bg-primary/15 sm:text-xs"
+                          onClick={() => setSelected(item)}
+                          aria-label={pt ? `Conhecer ${item.title}` : `Explore ${item.title}`}
+                          className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary"
                         >
-                          <Maximize2 className="size-3.5" />{" "}
-                          {language === "pt" ? "Ver especificações" : "View specifications"}
+                          <img
+                            src={item.image}
+                            alt={
+                              item.title === "Lirias"
+                                ? pt
+                                  ? "Lirias: versão anterior da interface"
+                                  : "Lirias: earlier interface version"
+                                : `Interface · ${item.title}`
+                            }
+                            loading="lazy"
+                            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+                          />
                         </button>
-                        {demoUrl && (
-                          <a
-                            href={demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(event) => event.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground transition hover:text-foreground sm:text-xs"
-                          >
-                            <ArrowUpRight className="size-3.5" /> Demo
-                          </a>
-                        )}
-                        <a
-                          href={item.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(event) => event.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground transition hover:text-foreground sm:text-xs"
+                      )}
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                        <p className="text-xs font-medium text-primary">
+                          {context
+                            ? pt
+                              ? context.category
+                              : context.categoryEn
+                            : pt
+                              ? groupIndex === 1
+                                ? "Projeto técnico"
+                                : "Estudo pessoal"
+                              : groupIndex === 1
+                                ? "Technical project"
+                                : "Personal study"}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                          <h4 className="font-display text-xl font-bold">{item.title}</h4>
+                          <span className="text-xs text-muted-foreground">{t(item.status)}</span>
+                        </div>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                          {t(item.problem)}
+                        </p>
+                        <p className="mt-4 text-sm leading-relaxed">
+                          {context ? (pt ? context.role : context.roleEn) : t(item.tagline)}
+                        </p>
+                        <div
+                          className="my-5 flex flex-wrap gap-2"
+                          aria-label={pt ? "Tecnologias principais" : "Main technologies"}
                         >
-                          <Github className="size-3.5" /> GitHub
-                        </a>
+                          {item.tech.slice(0, 4).map((tech) => (
+                            <TechBadge key={tech}>{tech}</TechBadge>
+                          ))}
+                        </div>
+                        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
+                          <button
+                            type="button"
+                            onClick={() => setSelected(item)}
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                          >
+                            {pt ? "Sobre o projeto" : "About the project"}{" "}
+                            <ArrowUpRight className="size-4" />
+                          </button>
+                          {item.demo && (
+                            <a
+                              href={item.demo}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-sm hover:underline"
+                            >
+                              {pt ? "Ver site" : "Visit site"}
+                            </a>
+                          )}
+                          {!item.privateCode && (
+                            <a
+                              href={item.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+                            >
+                              <Github className="size-4" />
+                              {pt ? "Código" : "Code"}
+                            </a>
+                          )}
+                          {item.privateCode && (
+                            <span className="text-xs text-muted-foreground">
+                              {pt ? "Código privado" : "Private source"}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    )}
-                  </div>
-                </Panel>
+                    </Panel>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
-        <div className="relative z-30 mt-5 flex items-center justify-center">
-          <div
-            className="flex items-center gap-2.5 rounded-full border border-border/70 bg-surface/55 px-4 py-2.5 shadow-[0_14px_35px_-26px_color-mix(in_oklab,var(--primary)_65%,transparent)] backdrop-blur"
-            role="tablist"
-            aria-label={language === "pt" ? "Selecionar projeto" : "Select project"}
-          >
-            {PROJECTS.map((item, index) => (
-              <button
-                key={item.title}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-label={item.title}
-                aria-selected={index === active}
-                className={`size-2 rounded-full transition-all duration-300 ${index === active ? "w-6 bg-primary shadow-[0_0_10px_color-mix(in_oklab,var(--primary)_70%,transparent)]" : "bg-muted-foreground/35 hover:bg-muted-foreground/70"}`}
-              />
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </Section>
       {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}

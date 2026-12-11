@@ -233,6 +233,7 @@ export const SKILLS: {
 ];
 
 export type PortfolioProject = {
+  privateCode?: boolean;
   kind: "Main Quest" | "Side Quest";
   title: string;
   tagline: string;
@@ -263,6 +264,7 @@ export const PROJECTS: PortfolioProject[] = [
   {
     kind: "Main Quest",
     title: "SnorksLife",
+    privateCode: true,
     tagline:
       "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.",
     description:
@@ -527,6 +529,7 @@ export const PROJECTS: PortfolioProject[] = [
   {
     kind: "Main Quest",
     title: "Ateliê AnaCraft",
+    privateCode: true,
     tagline: "Loja demonstrativa de artesanato personalizado, do catálogo ao checkout.",
     description:
       "Aplicação Front-End de e-commerce com busca, favoritos, carrinho, personalização de produtos e confirmação de compra demonstrativa.",
@@ -582,6 +585,32 @@ export const PROJECTS: PortfolioProject[] = [
     gradient: "linear-gradient(135deg, oklch(0.2 0.11 345), oklch(0.65 0.16 20))",
     github: "https://github.com/CauaRodolpho/Loja-Atelie",
     demo: "https://loja-atelie-phi.vercel.app/",
+  },
+  {
+    kind: "Main Quest",
+    title: "Lirias",
+    tagline: "Experiência front-end para configuração e gerenciamento de VPS.",
+    description:
+      "Trabalho em equipe com foco em interfaces responsivas, design system e fluxos de configuração. Integração de infraestrutura sob responsabilidade da equipe.",
+    difficulty: "S",
+    status: "Em desenvolvimento",
+    privateCode: true,
+    tech: ["React", "TypeScript", "Tailwind CSS", "Laravel / Inertia"],
+    architecture:
+      "Front-end componentizado em React e TypeScript, preparado para rotas e integração com Laravel/Inertia pela equipe.",
+    problem:
+      "Tornar a escolha de recursos e a operação de servidores mais claras em uma experiência consistente.",
+    learnings:
+      "Colaboração com design e infraestrutura, consistência visual, componentes reutilizáveis e adaptação de fluxos responsivos.",
+    roadmap: ["Integração com a infraestrutura pela equipe", "Validação dos fluxos completos"],
+    origin:
+      "Minha atuação é no front-end: interfaces, componentes e refinamento da experiência. O projeto é desenvolvido em equipe; infraestrutura e serviços não são entregas individuais minhas.",
+    image: "/projects/nexus-cloud.webp",
+    gallery: [
+      { src: "/projects/nexus-cloud.webp", label: "Registro de uma versão anterior da interface" },
+    ],
+    gradient: "linear-gradient(135deg, #161020, #402750)",
+    github: "https://github.com/CauaRodolpho/LIRIAS2.0",
   },
 ];
 
