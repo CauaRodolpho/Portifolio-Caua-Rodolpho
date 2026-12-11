@@ -24,11 +24,6 @@ const Skills = lazy(() =>
     default: module.Skills,
   })),
 );
-const Timeline = lazy(() =>
-  import("@/features/portfolio/timeline/Timeline").then((module) => ({
-    default: module.Timeline,
-  })),
-);
 const Contact = lazy(() =>
   import("@/features/portfolio/contact/Contact").then((module) => ({
     default: module.Contact,
@@ -85,8 +80,6 @@ function Index() {
           <Suspense fallback={<SectionFallback />}>
             <Projects />
             <Skills />
-            <Timeline />
-
             <Contact />
           </Suspense>
         </main>

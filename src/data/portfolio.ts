@@ -29,7 +29,6 @@ export const NAV_ITEMS = [
   { id: "about", label: "Sobre", code: "P02" },
   { id: "projects", label: "Projetos", code: "P03" },
   { id: "skills", label: "Habilidades", code: "P04" },
-  { id: "timeline", label: "Jornada", code: "P05" },
   { id: "contact", label: "Contato", code: "P07" },
 ] as const;
 
