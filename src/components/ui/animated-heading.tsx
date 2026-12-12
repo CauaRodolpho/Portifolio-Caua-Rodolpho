@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionReady } from "@/components/motion-ready";
+import { scrollEntrance } from "@/lib/scroll-entrance";
 
 /** React owns the word spans so translations never fight DOM text splitting. */
 export function AnimatedHeading({
@@ -27,22 +28,25 @@ export function AnimatedHeading({
       () => {
         const element = root.current;
         if (!element) return;
-        gsap.from(element.querySelectorAll("[data-heading-word]"), {
-          yPercent: 105,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.065,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 85%",
-            toggleActions: "restart none restart reset",
-            onEnter: () => {
+        const animation = gsap.fromTo(
+          element.querySelectorAll("[data-heading-word]"),
+          {
+            clipPath: "inset(0 100% 0 0)",
+            x: -8,
+          },
+          {
+            clipPath: "inset(0 0% 0 0)",
+            x: 0,
+            paused: true,
+            duration: 0.65,
+            stagger: 0.055,
+            ease: "power3.out",
+            onStart: () => {
               revealed.current = true;
             },
           },
-        });
+        );
+        scrollEntrance(element, animation);
       },
       root,
     );

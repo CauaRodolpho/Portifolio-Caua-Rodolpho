@@ -471,7 +471,7 @@ export function Projects() {
                     >
                       {groupIndex < 2 && item.image && (
                         <button
-                          data-motion
+                          data-motion="image"
                           type="button"
                           onClick={() => setSelected(item)}
                           aria-label={pt ? `Conhecer ${item.title}` : `Explore ${item.title}`}

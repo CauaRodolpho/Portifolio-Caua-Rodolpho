@@ -137,7 +137,8 @@ export function Skills() {
             : "React and TypeScript at the core. Tools connected to what I build and keep learning."}
         </p>
       </div>
-      <div data-motion className="skill-group skill-group-main">
+      <div data-motion="skills" className="skill-group skill-group-main">
+        <span data-skill-line className="skill-divider" aria-hidden="true" />
         <div className="skill-group-intro">
           <h3>Front-End</h3>
           <p>{pt ? "Meu foco de desenvolvimento" : "My development focus"}</p>
@@ -189,7 +190,8 @@ export function Skills() {
           </div>
         </div>
       </div>
-      <div data-motion className="skill-group">
+      <div data-motion="skills" className="skill-group">
+        <span data-skill-line className="skill-divider" aria-hidden="true" />
         <div className="skill-group-intro">
           <h3>Back-End</h3>
           <p>{pt ? "Prática nos projetos Full Stack" : "Practice in Full Stack projects"}</p>
@@ -223,7 +225,8 @@ export function Skills() {
           </p>
         </div>
       </div>
-      <div data-motion className="skill-group">
+      <div data-motion="skills" className="skill-group">
+        <span data-skill-line className="skill-divider" aria-hidden="true" />
         <div className="skill-group-intro">
           <h3>{pt ? "Ferramentas" : "Tools"}</h3>
           <p>{pt ? "Do planejamento à publicação" : "From planning to deployment"}</p>
@@ -250,7 +253,8 @@ export function Skills() {
           </div>
         </div>
       </div>
-      <div data-motion className="skill-group" id="ai-workflow">
+      <div data-motion="skills" className="skill-group" id="ai-workflow">
+        <span data-skill-line className="skill-divider" aria-hidden="true" />
         <div className="skill-group-intro">
           <h3 id="ai-workflow-title">
             {pt ? "Inteligência Artificial" : "Artificial Intelligence"}

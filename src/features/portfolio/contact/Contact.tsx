@@ -55,7 +55,7 @@ export function Contact() {
               : "I’m looking for my first Front-End opportunity. I’m also available for freelance projects and thoughtful collaborations."}
           </p>
           <a
-            data-motion
+            data-motion="link"
             className="contact-main-email"
             href={getGmailComposeUrl(language)}
             target="_blank"
@@ -78,7 +78,7 @@ export function Contact() {
             const isResume = channel.label === "Currículo";
             const href = isResume ? resumeHref : channel.href;
             return (
-              <li data-motion key={channel.label}>
+              <li data-motion="link" key={channel.label}>
                 <a
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
