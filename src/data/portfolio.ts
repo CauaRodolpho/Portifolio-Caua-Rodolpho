@@ -311,8 +311,13 @@ export const PROJECTS: PortfolioProject[] = [
     caseStudy: "https://lifetracker-ruddy.vercel.app/case-study",
     demoAvailable: true,
     featured: true,
-    image: "/projects/snorkslife-mobile-home.png",
+    image: "/projects/snorkslife-cover.png",
     gallery: [
+      {
+        src: "/projects/snorkslife-cover.png",
+        label: "SnorksLife · apresentação das interfaces em celulares",
+        fit: "contain",
+      },
       {
         src: "/projects/snorkslife-mobile-home.png",
         label: "SnorksLife no celular · início e sugestões de rotina",
