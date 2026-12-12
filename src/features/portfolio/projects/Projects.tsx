@@ -46,7 +46,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     [language, project.gallery, project.image, project.imageFit],
   );
   const activeSlide = slides[slide];
-  const isWideMockup = project.title === "SnorksLife";
+  const isWideMockup = project.title === "SnorksLife" || project.title === "Ateliê AnaCraft";
   const hasMultipleSlides = slides.length > 1;
 
   const goToSlide = useCallback(

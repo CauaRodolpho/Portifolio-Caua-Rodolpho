@@ -568,25 +568,31 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Criado como uma vitrine demonstrativa para um ateliê de produtos personalizados. O desenvolvimento reuniu catálogo, busca, favoritos, personalização, carrinho e checkout em uma experiência responsiva com animações GSAP.",
-    image:
-      "https://raw.githubusercontent.com/CauaRodolpho/Loja-Atelie/main/docs/images/home-desktop.webp",
+    image: "/projects/anacraft-devices.png",
+    imageFit: "contain",
     gallery: [
       {
-        src: "https://raw.githubusercontent.com/CauaRodolpho/Loja-Atelie/main/docs/images/home-desktop.webp",
-        label: "Página inicial",
-      },
-      {
-        src: "/projects/anacraft-product-catalog.webp",
-        label: "Catálogo de produtos",
+        src: "/projects/anacraft-devices.png",
+        label: "AnaCraft · notebook, tablet e celular",
         fit: "contain",
       },
       {
-        src: "/projects/anacraft-checkout.webp",
-        label: "Checkout do pedido",
+        src: "/projects/anacraft-notebook.png",
+        label: "AnaCraft · página inicial no notebook",
+        fit: "contain",
+      },
+      {
+        src: "/projects/anacraft-tablet.png",
+        label: "AnaCraft · apresentação do ateliê no tablet",
+        fit: "contain",
+      },
+      {
+        src: "/projects/anacraft-phone.png",
+        label: "AnaCraft · catálogo no celular",
         fit: "contain",
       },
     ],
-    gradient: "linear-gradient(135deg, oklch(0.2 0.11 345), oklch(0.65 0.16 20))",
+    gradient: "#242322",
     github: "https://github.com/CauaRodolpho/Loja-Atelie",
     demo: "https://loja-atelie-phi.vercel.app/",
   },
