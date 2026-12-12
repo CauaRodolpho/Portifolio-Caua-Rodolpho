@@ -20,7 +20,6 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
         if (!context.conditions?.motion) return;
         const section = sectionRef.current;
         if (!section) return;
-        const small = context.conditions?.mobile;
         section.querySelectorAll<HTMLElement>("[data-motion]").forEach((element) => {
           const kind = element.dataset.motion;
           const timeline = gsap.timeline({
@@ -28,10 +27,16 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
             defaults: { duration: 0.6, ease: "power2.out" },
           });
           if (kind === "image") {
+            timeline.fromTo(element, { opacity: 0 }, { opacity: 1, duration: 0.55 });
+          } else if (kind === "project-copy") {
             timeline.fromTo(
-              element,
-              { clipPath: "inset(0 100% 0 0)" },
-              { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" },
+              element.children,
+              { opacity: 0 },
+              {
+                opacity: 1,
+                duration: 0.38,
+                stagger: 0.08,
+              },
             );
           } else if (kind === "skills") {
             timeline.fromTo(
@@ -45,12 +50,17 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
               { opacity: 1, duration: 0.35 },
               0.12,
             );
-            timeline.fromTo(
+            const technologies = Array.from(
               element.querySelectorAll(".technology, .ai-practices > li"),
-              { opacity: 0, x: small ? -6 : -10 },
-              { opacity: 1, x: 0, stagger: 0.045, duration: 0.4 },
-              0.2,
             );
+            for (let index = 0; index < technologies.length; index += 3) {
+              timeline.fromTo(
+                technologies.slice(index, index + 3),
+                { opacity: 0 },
+                { opacity: 1, duration: 0.35 },
+                0.2 + (index / 3) * 0.1,
+              );
+            }
             const details = element.querySelectorAll(
               ".skill-context, .skill-evidence, .skill-learning",
             );
@@ -61,8 +71,14 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
                 { opacity: 1, stagger: 0.04, duration: 0.4 },
                 0.35,
               );
+          } else if (kind === "directory") {
+            timeline.fromTo(
+              element.children,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.35, stagger: 0.09 },
+            );
           } else if (kind === "link") {
-            timeline.fromTo(element, { x: small ? -10 : -18, opacity: 0 }, { x: 0, opacity: 1 });
+            timeline.fromTo(element, { opacity: 0 }, { opacity: 1, duration: 0.45 });
           } else {
             // Paragraphs fade in place instead of making every block rise.
             timeline.fromTo(element, { opacity: 0 }, { opacity: 1, duration: 0.5 });

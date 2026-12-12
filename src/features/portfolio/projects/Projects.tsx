@@ -491,7 +491,7 @@ export function Projects() {
                           />
                         </button>
                       )}
-                      <div data-motion className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div data-motion="project-copy" className="flex flex-1 flex-col p-5 sm:p-6">
                         <p className="text-xs font-medium text-primary">
                           {context
                             ? pt
@@ -506,11 +506,7 @@ export function Projects() {
                                 : "Personal study"}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                          <AnimatedHeading
-                            as="h4"
-                            className="font-display text-xl font-bold"
-                            text={item.title}
-                          />
+                          <h4 className="font-display text-xl font-bold">{item.title}</h4>
                           <span className="text-xs text-muted-foreground">{t(item.status)}</span>
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

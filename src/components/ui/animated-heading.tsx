@@ -10,11 +10,13 @@ export function AnimatedHeading({
   as: Tag = "h2",
   className,
   id,
+  variant,
 }: {
   text: string;
   as?: "h2" | "h3" | "h4";
   className?: string;
   id?: string;
+  variant?: "mask" | "fade";
 }) {
   const root = useRef<HTMLHeadingElement>(null);
   const revealed = useRef(false);
@@ -28,18 +30,19 @@ export function AnimatedHeading({
       () => {
         const element = root.current;
         if (!element) return;
+        const masked = (variant ?? (Tag === "h2" ? "mask" : "fade")) === "mask";
         const animation = gsap.fromTo(
           element.querySelectorAll("[data-heading-word]"),
           {
-            clipPath: "inset(0 100% 0 0)",
-            x: -8,
+            clipPath: masked ? "inset(0 100% 0 0)" : "none",
+            opacity: masked ? 1 : 0,
           },
           {
-            clipPath: "inset(0 0% 0 0)",
-            x: 0,
+            clipPath: masked ? "inset(0 0% 0 0)" : "none",
+            opacity: 1,
             paused: true,
-            duration: 0.65,
-            stagger: 0.055,
+            duration: masked ? 0.65 : 0.4,
+            stagger: masked ? 0.055 : 0.035,
             ease: "power3.out",
             onStart: () => {
               revealed.current = true;
@@ -51,7 +54,7 @@ export function AnimatedHeading({
       root,
     );
     return () => media.revert();
-  }, [text, ready]);
+  }, [text, ready, Tag, variant]);
   return (
     <Tag ref={root} className={className} id={id} aria-label={text}>
       <span aria-hidden="true">

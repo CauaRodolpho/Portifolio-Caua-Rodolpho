@@ -48,7 +48,7 @@ export function Contact() {
       <Section id="contact" className="contact-editorial">
         <div className="contact-intro" data-reveal>
           <p className="contact-kicker">{pt ? "Contato" : "Contact"}</p>
-          <AnimatedHeading text={pt ? "Vamos conversar." : "Let’s talk."} />
+          <AnimatedHeading variant="fade" text={pt ? "Vamos conversar." : "Let’s talk."} />
           <p data-motion className="contact-description">
             {pt
               ? "Busco minha primeira oportunidade em Front-End. Também estou disponível para projetos freelance e boas colaborações."
@@ -71,6 +71,7 @@ export function Contact() {
           </p>
         </div>
         <ul
+          data-motion="directory"
           className="contact-directory"
           aria-label={pt ? "Outras formas de contato" : "Other ways to connect"}
         >
@@ -78,7 +79,7 @@ export function Contact() {
             const isResume = channel.label === "Currículo";
             const href = isResume ? resumeHref : channel.href;
             return (
-              <li data-motion="link" key={channel.label}>
+              <li key={channel.label}>
                 <a
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}
