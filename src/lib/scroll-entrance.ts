@@ -10,6 +10,8 @@ export function scrollEntrance(element: HTMLElement, animation: gsap.core.Animat
     animation.restart();
   };
   const reset = () => {
+    const bounds = section.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < window.innerHeight) return;
     entered = false;
     animation.pause(0);
   };
@@ -26,5 +28,8 @@ export function scrollEntrance(element: HTMLElement, animation: gsap.core.Animat
     end: "bottom top",
     onEnter: play,
     onEnterBack: play,
+    onRefresh: (self) => {
+      if (self.isActive) play();
+    },
   });
 }

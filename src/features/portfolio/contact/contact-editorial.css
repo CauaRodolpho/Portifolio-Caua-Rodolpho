@@ -31,6 +31,8 @@
   padding-block: 10px;
   border-bottom: 1px solid var(--primary);
   overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
 }
 .contact-main-email svg {
   width: 28px;
@@ -77,6 +79,8 @@
   stroke-width: 1.5;
 }
 .contact-channel-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: var(--muted-foreground);
   font-size: 14px;
 }
@@ -91,6 +95,13 @@
   font-size: 12px;
   color: var(--muted-foreground);
   padding-top: 32px;
+}
+@media (pointer: coarse), (max-width: 768px) {
+  .contact-editorial-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 @media (max-width: 599px) {
   .contact-main-email {

@@ -48,6 +48,8 @@
   border-radius: 14px 14px 0 0;
 }
 .project-dialog {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: 0 24px 80px #0005;
@@ -160,6 +162,35 @@
 .project-dialog a {
   border-radius: 8px;
   box-shadow: none;
+}
+@media (max-width: 599px) {
+  #projects .project-entry:not(.study-project) > div {
+    padding-inline: 18px;
+  }
+  .project-gallery-previous {
+    left: 0;
+  }
+  .project-gallery-next {
+    right: 0;
+  }
+  .project-dialog .project-detail-section.mt-6 {
+    padding: 16px;
+  }
+}
+@media (pointer: coarse), (max-width: 768px) {
+  #projects .project-entry > div button,
+  #projects .project-entry > div a,
+  .project-dialog a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .project-dialog [role="tablist"] button {
+    height: 44px;
+  }
+  .project-dialog [role="tablist"] button::after {
+    inset-block: 19px;
+  }
 }
 .project-gallery > button:not(.project-gallery-arrow) {
   border: 1px solid var(--border);

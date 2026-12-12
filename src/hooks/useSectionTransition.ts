@@ -3,9 +3,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionReady } from "@/components/motion-ready";
 import { scrollEntrance } from "@/lib/scroll-entrance";
+import { useLanguage } from "@/components/language-provider";
 
 export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) {
   const ready = useMotionReady();
+  const { language } = useLanguage();
   useEffect(() => {
     if (!ready) return;
     gsap.registerPlugin(ScrollTrigger);
@@ -88,6 +90,17 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
       },
       sectionRef,
     );
-    return () => media.revert();
-  }, [sectionRef, ready]);
+    let frame = 0;
+    const refresh = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+    const observer = new ResizeObserver(refresh);
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      media.revert();
+    };
+  }, [sectionRef, ready, language]);
 }

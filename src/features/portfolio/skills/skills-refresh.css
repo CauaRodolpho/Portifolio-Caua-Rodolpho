@@ -53,6 +53,30 @@
   gap: 48px;
   padding-block: 34px 38px;
 }
+.skill-group > div,
+.skills-heading > div {
+  min-width: 0;
+}
+.skill-group-intro h3 {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .skills-section .section-heading {
+    gap: 32px;
+  }
+  .skill-group {
+    column-gap: 28px;
+  }
+}
+@media (pointer: coarse), (max-width: 768px) {
+  .skill-evidence a {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 44px;
+  }
+}
 .skill-divider {
   position: absolute;
   inset: 0 0 auto;
