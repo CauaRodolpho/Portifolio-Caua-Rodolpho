@@ -86,14 +86,6 @@
   flex-shrink: 0;
   color: var(--technology-color, var(--foreground));
 }
-.technology-primary {
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-.technology-primary svg {
-  width: 32px;
-  height: 32px;
-}
 .skill-context {
   color: var(--muted-foreground);
   font-size: 1rem;
@@ -186,13 +178,6 @@
   .technology {
     font-size: 0.9375rem;
     gap: 8px;
-  }
-  .technology-primary {
-    font-size: 1.125rem;
-  }
-  .technology-primary svg {
-    width: 28px;
-    height: 28px;
   }
 }
 

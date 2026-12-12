@@ -24,10 +24,10 @@ import {
 import { useLanguage } from "@/components/language-provider";
 import "./skills-refresh.css";
 
-type Technology = { name: string; icon: IconType; primary?: boolean };
+type Technology = { name: string; icon: IconType };
 const frontend: Technology[] = [
-  { name: "React", icon: SiReact, primary: true },
-  { name: "TypeScript", icon: SiTypescript, primary: true },
+  { name: "React", icon: SiReact },
+  { name: "TypeScript", icon: SiTypescript },
   { name: "JavaScript", icon: SiJavascript },
   { name: "HTML", icon: SiHtml5 },
   { name: "CSS", icon: SiCss },
@@ -97,12 +97,8 @@ const aiPractices = [
 function TechnologyList({ items }: { items: Technology[] }) {
   return (
     <ul className="technology-list">
-      {items.map(({ name, icon: Icon, primary }) => (
-        <li
-          key={name}
-          data-technology={name}
-          className={primary ? "technology technology-primary" : "technology"}
-        >
+      {items.map(({ name, icon: Icon }) => (
+        <li key={name} data-technology={name} className="technology">
           <Icon aria-hidden="true" focusable="false" />
           <span>{name}</span>
         </li>
