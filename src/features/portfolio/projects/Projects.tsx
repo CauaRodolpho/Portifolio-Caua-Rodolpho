@@ -155,7 +155,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                       alt={`${activeSlide.label} — ${project.title}`}
                       className={`absolute inset-0 size-full ${(activeSlide.fit ?? project.imageFit) === "contain" ? "object-contain" : "object-cover"}`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+                    {project.imageFit !== "contain" && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+                    )}
                   </div>
                 )}
                 {hasMultipleSlides && (
@@ -436,6 +438,9 @@ export function Projects() {
                           type="button"
                           onClick={() => setSelected(item)}
                           aria-label={pt ? `Conhecer ${item.title}` : `Explore ${item.title}`}
+                          style={
+                            item.imageFit === "contain" ? { background: item.gradient } : undefined
+                          }
                           className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           <img
@@ -448,7 +453,7 @@ export function Projects() {
                                 : `Interface · ${item.title}`
                             }
                             loading="lazy"
-                            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+                            className={`size-full ${item.imageFit === "contain" ? "object-contain p-4" : "object-cover object-top"} transition-transform duration-500 group-hover:scale-[1.025]`}
                           />
                         </button>
                       )}
