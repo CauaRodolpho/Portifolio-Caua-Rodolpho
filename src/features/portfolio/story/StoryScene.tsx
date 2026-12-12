@@ -78,8 +78,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             },
           })
           .to(".story-exit", { opacity: 1, duration: 1, ease: "none" }, 0)
-          .to(".story-character", { autoAlpha: 0, y: -28, duration: 1 }, 0)
-          .to(about, { autoAlpha: 0, y: -24, duration: 1 }, 0);
+          .to(".story-character", { autoAlpha: 0, y: -28, duration: 0.65 }, 0)
+          .to(about, { autoAlpha: 0, y: -24, duration: 0.65 }, 0.35);
 
         // An anchor into a pinned scene needs its timeline position, not its DOM top.
         const navigateAbout = () => {

@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.project-tech-label:not(:last-child)::after {
+  content: "·";
+  display: inline-block;
+  margin-left: 12px;
+  color: var(--muted-foreground);
+}
+#projects {
+  padding-top: 64px;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
