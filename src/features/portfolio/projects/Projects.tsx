@@ -438,9 +438,6 @@ export function Projects() {
                           type="button"
                           onClick={() => setSelected(item)}
                           aria-label={pt ? `Conhecer ${item.title}` : `Explore ${item.title}`}
-                          style={
-                            item.imageFit === "contain" ? { background: item.gradient } : undefined
-                          }
                           className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           <img
@@ -453,7 +450,7 @@ export function Projects() {
                                 : `Interface · ${item.title}`
                             }
                             loading="lazy"
-                            className={`size-full ${item.imageFit === "contain" ? "object-contain p-4" : "object-cover object-top"} transition-transform duration-500 group-hover:scale-[1.025]`}
+                            className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
                           />
                         </button>
                       )}
