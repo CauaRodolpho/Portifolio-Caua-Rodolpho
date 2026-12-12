@@ -1,147 +1,148 @@
 <div align="center">
-  <img src="public/favicon.svg" width="82" alt="Símbolo CR do portfólio de Cauã Rodolpho" />
 
-# Cauã Rodolpho — Portfólio
+<img src="public/favicon.svg" width="56" alt="Monograma CR" />
 
-**Desenvolvedor Front-End Júnior em evolução para Full Stack**
+# Cauã Rodolpho · Portfólio
 
-Portfólio pessoal com projetos reais, integração com GitHub, identidade visual inspirada em interfaces de games e suporte aos idiomas português e inglês.
+Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação.
 
-[Ver portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [GitHub](https://github.com/CauaRodolpho)
+[**Acessar portfólio**](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Contato](mailto:cauarodolpho@gmail.com)
+
+![React](https://img.shields.io/badge/React-19-149eca?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square)
+![GSAP](https://img.shields.io/badge/GSAP-ScrollTrigger-88ce02?style=flat-square)
 
 </div>
 
----
+![Identidade visual do portfólio de Cauã Rodolpho](public/og-image.svg)
 
-## Sobre o projeto
+## O projeto
 
-Este portfólio apresenta minha evolução como desenvolvedor, minhas principais habilidades, certificações e projetos.
+Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o problema, minha contribuição, tecnologias utilizadas e limitações de cada entrega. O objetivo é permitir que quem avalia meu trabalho conheça as interfaces e entenda as decisões por trás delas.
 
-O design combina uma estética cyber/HUD, inspirada de forma sutil em interfaces de games, com uma apresentação profissional, responsiva e acessível.
+A apresentação combina um cenário inspirado em Sword Art Online com uma composição escura, detalhes em ciano e seções de leitura mais simples. A identidade aparece na hero; projetos, habilidades e contato priorizam o conteúdo.
 
-Além do conteúdo local, o site consulta dados públicos do GitHub para exibir informações reais dos repositórios, como linguagens, estrelas, forks e datas de atualização.
+**Estado atual:** publicado na Vercel, com conteúdo em português e inglês. Este repositório contém o portfólio; os aplicativos apresentados têm código, infraestrutura e estágios de desenvolvimento próprios.
 
-## Principais recursos
+## Explore
 
-- Tema claro e escuro com vídeos de fundo específicos para cada modo.
-- Tradução completa entre português e inglês.
-- Integração com a API pública do GitHub.
-- Cards de projetos com demonstração, código-fonte e detalhes técnicos.
-- Download do currículo em português ou inglês.
-- Contato direto por Gmail, LinkedIn e WhatsApp.
-- Animações desenvolvidas com GSAP.
-- Suporte à preferência de movimento reduzido.
-- Layout responsivo para celular, tablet e desktop.
-- SEO básico, dados estruturados e metadados para compartilhamento.
+- [Experiência publicada](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+- [Currículo em português](public/curriculo-caua-rodolpho.pdf) · [Resume in English](public/caua-rodolpho-resume-en.pdf)
+- [Modelo de README para outros projetos](docs/README_TEMPLATE.md)
+- [Guia do padrão de documentação](docs/README_GUIDE.md)
 
-## Tecnologias
+## Experiência e recursos
 
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=06121d)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![TanStack](https://img.shields.io/badge/TanStack_Start-React-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP-Animações-88CE02?style=for-the-badge&logoColor=07130a)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+- **Hero e Sobre na mesma cena:** timeline GSAP com ScrollTrigger, pin e scrub nas telas compatíveis. No celular e em telas baixas, o conteúdo segue com rolagem normal.
+- **Projetos com contexto:** capa, tecnologias, demonstração e modal com origem, funcionalidades, arquitetura e próximos passos.
+- **Galerias:** navegação por setas, teclado e gesto horizontal no celular; mockups de dispositivos em WebP 4K nos projetos principais.
+- **Habilidades em prática:** ferramentas agrupadas por uso, com referências aos projetos e explicação do uso de IA.
+- **Português e inglês, tema claro e escuro:** preferências mantidas no armazenamento local.
+- **Contato e currículos:** links para e-mail, GitHub, LinkedIn e WhatsApp, além dos PDFs nos dois idiomas.
+- **Acessibilidade:** foco contido no modal e devolvido ao elemento de origem, fechamento por Escape, nomes acessíveis nos títulos animados e respeito a `prefers-reduced-motion`.
 
-### Stack principal
+## Projetos em destaque
 
-- React 19 e TypeScript.
-- TanStack Start e TanStack Router.
-- Tailwind CSS 4.
-- GSAP e ScrollTrigger.
-- Lucide React e React Icons.
-- GitHub REST API.
-- Vite e Nitro.
+| Projeto         | O que apresenta                                                                           | Demonstração                                                       |
+| --------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Ateliê AnaCraft | Catálogo, personalização e fluxo de compra demonstrativo para produtos artesanais.        | [Abrir loja](https://loja-atelie-phi.vercel.app/)                  |
+| SnorksLife      | Organizador pessoal em beta; idealização e evolução com desenvolvimento assistido por IA. | [Explorar demonstração](https://lifetracker-ruddy.vercel.app/demo) |
+| AuthFlow        | Autenticação e gestão de usuários fictícios em uma aplicação Full Stack.                  | [Acessar demo](https://authflow-web-pink.vercel.app/)              |
+| ApexMetrics     | Informações de Fórmula 1, integração com APIs e visualização de dados.                    | [Explorar painel](https://fullstack-formula1.vercel.app/)          |
 
-## Projetos apresentados
+Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza quando o código de um trabalho é privado; um link de demonstração não implica acesso público ao repositório.
 
-| Projeto             | Descrição                                                                                          | Links                                                                                                         |
-| ------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| **AuthFlow**        | Aplicação Full Stack de autenticação e gestão de usuários com JWT, bcrypt, Prisma e MongoDB.       | [Demo](https://authflow-web-pink.vercel.app/) · [Código](https://github.com/CauaRodolpho/authflow-fullstack)  |
-| **Chronos**         | Aplicação de produtividade e gestão de tempo integrada a serviços de IA.                           | [Demo](https://chronosai-one.vercel.app/) · [Código](https://github.com/CauaRodolpho/Chronos.ia)              |
-| **ApexMetrics**     | Painel Full Stack de Fórmula 1 com API própria, classificação, calendário e comparação de pilotos. | [Demo](https://fullstack-formula1.vercel.app/) · [Código](https://github.com/CauaRodolpho/FullStack-Formula1) |
-| **FlowTask**        | Gestão de projetos e tarefas com Kanban, perfis demonstrativos e fluxo de revisão.                 | [Demo](https://flowstack-ivory.vercel.app/) · [Código](https://github.com/CauaRodolpho/FlowStack)             |
-| **Ateliê AnaCraft** | E-commerce demonstrativo com catálogo, personalização, favoritos, carrinho e checkout.             | [Demo](https://loja-atelie-phi.vercel.app/) · [Código](https://github.com/CauaRodolpho/Loja-Atelie)           |
+## Tecnologias e decisões
 
-## Como executar localmente
+| Camada             | Escolha                               | Uso no projeto                                                    |
+| ------------------ | ------------------------------------- | ----------------------------------------------------------------- |
+| Interface          | React 19 e TypeScript                 | Componentes, estado e contratos de dados.                         |
+| Aplicação          | TanStack Start e Router               | Rotas, renderização no servidor e metadados.                      |
+| Estilos            | Tailwind CSS 4 e CSS por seção        | Componentes compartilhados e composição responsiva.               |
+| Movimento          | GSAP e ScrollTrigger                  | Cena da hero, revelação de conteúdo e transições dos modais.      |
+| Build e publicação | Vite 8, Nitro e Vercel                | Build da aplicação com preset de produção para Vercel.            |
+| Validação          | TypeScript, ESLint, Prettier e Vitest | Verificação estática, formatação e testes dos dados dos projetos. |
 
-### Requisitos
+**Conteúdo curado:** os projetos exibidos são definidos em `src/data/portfolio.ts`. A página principal não depende de uma consulta ao GitHub para apresentar os trabalhos.
 
-- Node.js 22.12 ou superior.
-- pnpm.
+**Movimento progressivo:** as animações começam após a introdução. As seções de conteúdo não prendem a rolagem e só rearmam a entrada depois de sair inteiras da tela. A versão com movimento reduzido mantém o conteúdo disponível sem essas transições.
 
-### Instalação
+**Imagens:** os mockups em `public/projects/4k/` têm 3840 × 2160 pixels. São ampliações dos arquivos fornecidos, sem reconstrução por IA; aumentar a resolução não recupera detalhes ausentes na origem.
+
+## Executar localmente
+
+Utilize Node.js 22.12+ e npm. A configuração de produção da Vercel utiliza Node.js 24.
 
 ```bash
 git clone https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho.git
 cd Portifolio-Caua-Rodolpho
-pnpm install
-pnpm dev
+npm ci
+npm run dev
 ```
 
-Depois, abra http://localhost:5173 no navegador.
+Abra [localhost:5173](http://localhost:5173). Se a porta estiver ocupada, consulte o endereço informado pelo Vite.
 
-### Comandos disponíveis
+A página atual não exige arquivo `.env`, chave de API ou banco de dados para iniciar. Os links de demonstração abrem aplicações externas.
 
-```bash
-pnpm dev
-pnpm build
-pnpm preview
-pnpm lint
-pnpm format
-```
+| Comando             | Finalidade                                            |
+| ------------------- | ----------------------------------------------------- |
+| `npm run dev`       | Servidor de desenvolvimento.                          |
+| `npm run typecheck` | Verificação de tipos, sem emitir arquivos.            |
+| `npm run lint`      | Análise estática com ESLint.                          |
+| `npm run test`      | Testes automatizados com Vitest.                      |
+| `npm run build`     | Build de produção com o preset Vercel.                |
+| `npm run preview`   | Preview local do build, quando suportado pelo preset. |
+| `npm run check`     | Lint, tipos, testes e build em sequência.             |
+| `npm run format`    | Formatação dos arquivos com Prettier.                 |
 
-- `pnpm dev`: inicia o ambiente de desenvolvimento.
-- `pnpm build`: gera o build de produção.
-- `pnpm preview`: visualiza o build localmente.
-- `pnpm lint`: analisa a qualidade do código.
-- `pnpm format`: formata os arquivos com Prettier.
-
-## Estrutura principal
+## Organização do código
 
 ```text
 src/
-├── components/
-│   ├── portfolio/
-│   ├── language-provider.tsx
-│   └── theme-provider.tsx
-├── data/
-│   └── portfolio.ts
-├── hooks/
-│   ├── useGitHubPortfolio.ts
-│   └── useReveal.ts
-├── lib/
-├── routes/
-└── styles/
-    └── globals.css
+├── components/             # Tema, idioma, estado de inicialização e UI compartilhada
+├── data/portfolio.ts       # Projetos e conteúdo curado
+├── features/portfolio/
+│   ├── boot/               # Introdução inicial
+│   ├── navigation/         # Cabeçalho e menu responsivo
+│   ├── story/              # Cena ativa: hero e Sobre
+│   ├── projects/           # Listagem, modal e galeria
+│   ├── skills/             # Tecnologias e práticas de desenvolvimento
+│   └── contact/            # Contatos e download dos currículos
+├── hooks/                  # Foco e animações compartilhadas
+├── lib/                    # SEO, utilitários e gatilhos de rolagem
+├── routes/                 # Composição da página e documento
+└── test/                   # Testes dos dados dos projetos
+public/                     # Imagens, fontes públicas e currículos
+scripts/                    # Geração dos PDFs dos currículos
 ```
 
-Os arquivos públicos, como vídeos, imagens dos projetos, foto e currículos, ficam na pasta `public/`.
+O ponto de entrada da página é `src/routes/index.tsx`. Existem componentes de versões anteriores no repositório; a árvore acima destaca os usados na página atual.
 
-## Qualidade e acessibilidade
+Para atualizar projetos, edite `src/data/portfolio.ts` e confira a seleção de grupos em `src/features/portfolio/projects/Projects.tsx`. Os scripts dos currículos usam Python, ReportLab e fontes Arial do Windows; são auxiliares e não fazem parte do build do site.
 
-- TypeScript em modo estrito.
-- ESLint e Prettier configurados.
-- Fallback local caso a API do GitHub fique indisponível.
-- Imagens otimizadas em WebP.
-- Links externos protegidos com `noopener noreferrer`.
-- Animações reduzidas quando o sistema utiliza `prefers-reduced-motion`.
-- Navegação e textos adaptados aos idiomas português e inglês.
+## Validação e limites
 
-## Deploy
+Os testes automatizados verificam a integridade dos dados: títulos únicos, links de repositórios, indicação de código privado, contexto técnico e formato dos assets locais das galerias. Eles **não substituem testes de interface ou validação em dispositivos reais**.
 
-O projeto está preparado para build com Vite e TanStack Start e publicação na Vercel.
+A revisão responsiva incluiu larguras de 320, 390, 768, 900, 1075 e 1440 px, orientação horizontal em 667 × 375, navegação móvel e modais. Também foram inspecionados inglês e tema claro. Essa rodada não representa cobertura de todos os navegadores, aparelhos ou tecnologias assistivas.
 
-Quando o repositório estiver conectado à Vercel, alterações enviadas para a branch principal poderão acionar automaticamente um novo deploy.
+Pontos a acompanhar:
 
-## Contato
+- Mockups em 4K aumentam o volume transferido; imagens responsivas com `srcset` são uma evolução possível.
+- Links e demonstrações dependem de serviços externos e podem ficar indisponíveis.
+- A API dos projetos apresentados tem seus próprios limites e regras; o portfólio não garante a disponibilidade desses serviços.
+- Não há autenticação ou banco de dados próprios na página principal do portfólio.
 
-- **E-mail:** [cauarodolpho@gmail.com](mailto:cauarodolpho@gmail.com)
-- **LinkedIn:** [linkedin.com/in/cauã-rodolpho](https://www.linkedin.com/in/cau%C3%A3-rodolpho/)
-- **GitHub:** [github.com/CauaRodolpho](https://github.com/CauaRodolpho)
+## Contribuição e processo
 
----
+O projeto evolui a partir de referências visuais, implementação, revisão e ajustes no navegador. IA foi utilizada como apoio na implementação, documentação, diagnóstico e verificação; as descrições dos projetos procuram distinguir a contribuição pessoal e esse apoio.
 
-<div align="center">
-  Desenvolvido por <strong>Cauã Rodolpho</strong>.
-</div>
+Problemas ou sugestões podem ser relatados pelas [issues do repositório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/issues). Inclua a página, o tamanho da tela, o comportamento esperado e, se possível, uma captura.
+
+Não há licença de uso definida neste repositório. A disponibilidade pública do código não deve ser interpretada como autorização para reutilizar imagens, marcas ou outros materiais de terceiros.
+
+## Autor
+
+**Cauã Rodolpho** · Desenvolvedor Front-End Júnior
+
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [E-mail](mailto:cauarodolpho@gmail.com)
