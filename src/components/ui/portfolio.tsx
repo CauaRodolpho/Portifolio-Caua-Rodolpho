@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import { useSectionTransition } from "@/hooks/useSectionTransition";
 import { cn } from "@/lib/utils";
+import { AnimatedHeading } from "./animated-heading";
 
 export function Panel({
   children,
@@ -30,9 +31,15 @@ export function SectionHeader({
         <span className="hud-label">{code}</span>
         <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
       </div>
-      <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold">{title}</h2>
+      <AnimatedHeading
+        className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold"
+        text={title}
+      />
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
+        <p
+          data-motion
+          className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed"
+        >
           {subtitle}
         </p>
       )}

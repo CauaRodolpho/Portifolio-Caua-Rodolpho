@@ -6,6 +6,7 @@ import "./story-scene.css";
 
 export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const introPlayed = useRef(false);
   const { language } = useLanguage();
   const pt = language === "pt";
   const aboutTitle = pt
@@ -21,6 +22,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
+        if (introPlayed.current) return;
         gsap.from(".story-letter-ink", {
           yPercent: 70,
           opacity: 0,
@@ -28,6 +30,9 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           stagger: 0.045,
           ease: "power3.out",
           clearProps: "transform,opacity",
+          onStart: () => {
+            introPlayed.current = true;
+          },
         });
       },
       root,

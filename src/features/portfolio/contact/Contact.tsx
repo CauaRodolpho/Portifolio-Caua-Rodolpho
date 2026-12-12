@@ -1,7 +1,6 @@
-import { useRef } from "react";
 import { Github, Linkedin, Mail, MessageCircle, FileText, ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/portfolio";
-import { useReveal } from "@/hooks/useReveal";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { CONTACT_EMAIL, getGmailComposeUrl, PROFILE } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import "./contact-editorial.css";
@@ -41,23 +40,22 @@ const CHANNELS = [
 ];
 
 export function Contact() {
-  const root = useRef<HTMLDivElement>(null);
-  useReveal(root);
   const { language, t } = useLanguage();
   const pt = language === "pt";
   const resumeHref = pt ? "/curriculo-caua-rodolpho.pdf" : "/caua-rodolpho-resume-en.pdf";
   return (
-    <div ref={root}>
+    <div>
       <Section id="contact" className="contact-editorial">
         <div className="contact-intro" data-reveal>
           <p className="contact-kicker">{pt ? "Contato" : "Contact"}</p>
-          <h2>{pt ? "Vamos conversar." : "Let’s talk."}</h2>
-          <p className="contact-description">
+          <AnimatedHeading text={pt ? "Vamos conversar." : "Let’s talk."} />
+          <p data-motion className="contact-description">
             {pt
               ? "Busco minha primeira oportunidade em Front-End. Também estou disponível para projetos freelance e boas colaborações."
               : "I’m looking for my first Front-End opportunity. I’m also available for freelance projects and thoughtful collaborations."}
           </p>
           <a
+            data-motion
             className="contact-main-email"
             href={getGmailComposeUrl(language)}
             target="_blank"
@@ -66,7 +64,7 @@ export function Contact() {
             {CONTACT_EMAIL}
             <ArrowUpRight aria-hidden="true" />
           </a>
-          <p className="contact-services">
+          <p data-motion className="contact-services">
             {pt
               ? "Landing pages · Sites institucionais · Interfaces React"
               : "Landing pages · Business websites · React interfaces"}
@@ -80,7 +78,7 @@ export function Contact() {
             const isResume = channel.label === "Currículo";
             const href = isResume ? resumeHref : channel.href;
             return (
-              <li key={channel.label}>
+              <li data-motion key={channel.label}>
                 <a
                   href={href}
                   target={href.startsWith("http") ? "_blank" : undefined}

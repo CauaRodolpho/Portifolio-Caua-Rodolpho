@@ -2,64 +2,45 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const SECTION_STATES = {
-  below: { autoAlpha: 1, y: 56, filter: "blur(0px)" },
-  visible: { autoAlpha: 1, y: 0, filter: "blur(0px)" },
-  above: { autoAlpha: 1, y: -36, filter: "blur(0px)" },
-} as const;
-
-const SECTION_TWEEN = {
-  duration: 0.8,
-  ease: "power3.out",
-  overwrite: "auto" as const,
-};
-
-/**
- * Controls the directional entrance and exit of a portfolio section.
- * The inner content is animated so section spacing and local animations remain intact.
- */
+/** One-time reveals; sections remain still and readable after entering. */
 export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
-    const section = sectionRef.current;
-    const content = section?.querySelector<HTMLElement>("[data-section-content]");
-
-    if (!section || !content) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) {
-      gsap.set(content, { clearProps: "all" });
-      return;
-    }
-
-    const ctx = gsap.context(() => {
-      const viewportHeight = window.innerHeight;
-      const bounds = section.getBoundingClientRect();
-
-      if (bounds.top >= viewportHeight) {
-        gsap.set(content, SECTION_STATES.below);
-      } else if (bounds.bottom <= 0) {
-        gsap.set(content, SECTION_STATES.above);
-      } else {
-        gsap.set(content, SECTION_STATES.visible);
-      }
-
-      const animateTo = (state: (typeof SECTION_STATES)[keyof typeof SECTION_STATES]) => {
-        gsap.to(content, { ...state, ...SECTION_TWEEN });
-      };
-
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 88%",
-        end: "bottom 12%",
-        onEnter: () => animateTo(SECTION_STATES.visible),
-        onLeave: () => animateTo(SECTION_STATES.above),
-        onEnterBack: () => animateTo(SECTION_STATES.visible),
-        onLeaveBack: () => animateTo(SECTION_STATES.below),
-      });
-    }, section);
-
-    return () => ctx.revert();
+    gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
+    media.add(
+      {
+        desktop: "(min-width: 900px)",
+        mobile: "(max-width: 899px)",
+        motion: "(prefers-reduced-motion: no-preference)",
+      },
+      (context) => {
+        if (!context.conditions?.motion) return;
+        const section = sectionRef.current;
+        if (!section) return;
+        section.querySelectorAll<HTMLElement>("[data-motion]").forEach((element) => {
+          if (element.getBoundingClientRect().bottom < 0 || element.dataset.motionDone) return;
+          gsap.from(element, {
+            y: context.conditions?.mobile ? 16 : 24,
+            delay: Math.min(
+              Array.from(element.parentElement?.children ?? []).indexOf(element) * 0.04,
+              0.16,
+            ),
+            duration: 0.55,
+            ease: "power2.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: element,
+              start: "top 93%",
+              once: true,
+              onEnter: () => {
+                element.dataset.motionDone = "true";
+              },
+            },
+          });
+        });
+      },
+      sectionRef,
+    );
+    return () => media.revert();
   }, [sectionRef]);
 }

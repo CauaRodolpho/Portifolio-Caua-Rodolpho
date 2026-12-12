@@ -137,27 +137,6 @@
     transform: translateY(-3px);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .skills-entering .skill-group {
-    animation: skill-arrival 600ms ease-out both;
-  }
-  .skills-entering .skill-group:nth-of-type(3) {
-    animation-delay: 90ms;
-  }
-  .skills-entering .skill-group:nth-of-type(4) {
-    animation-delay: 180ms;
-  }
-  @keyframes skill-arrival {
-    from {
-      opacity: 1;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-}
 @media (max-width: 768px) {
   .skill-group {
     grid-template-columns: 1fr;

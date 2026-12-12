@@ -19,6 +19,7 @@ import { TechBadge } from "@/components/ui/badge";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { PROJECTS } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
 
 type Project = (typeof PROJECTS)[number];
 
@@ -27,6 +28,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   const visual = useRef<HTMLDivElement>(null);
   const slideDirection = useRef(1);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const closing = useRef(false);
+  const overlay = useRef<HTMLDivElement>(null);
+  const closeTimeline = useRef<gsap.core.Timeline | null>(null);
   const [slide, setSlide] = useState(0);
   const { language, t } = useLanguage();
   useFocusTrap(dialog);
@@ -50,6 +54,19 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     project.title,
   );
   const hasMultipleSlides = slides.length > 1;
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      onClose();
+      return;
+    }
+    gsap.killTweensOf(dialog.current);
+    closeTimeline.current = gsap
+      .timeline({ onComplete: onClose })
+      .to(dialog.current, { y: 16, opacity: 0, duration: 0.2, ease: "power2.in" }, 0)
+      .to(overlay.current, { opacity: 0, duration: 0.2 }, 0);
+  }, [onClose]);
 
   const goToSlide = useCallback(
     (next: number, direction?: number) => {
@@ -70,41 +87,51 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   );
 
   useEffect(() => {
+    const overlayElement = overlay.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") close();
       if (event.key === "ArrowRight") moveSlide(1);
       if (event.key === "ArrowLeft") moveSlide(-1);
     };
     window.addEventListener("keydown", onKeyDown);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      gsap.fromTo(
-        dialog.current,
-        { y: 28, scale: 0.97, opacity: 0 },
-        { y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" },
-      );
-    }
+    const context = gsap.context(() => {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.fromTo(
+          dialog.current,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" },
+        );
+      }
+    }, dialog);
     return () => {
+      context.revert();
+      closeTimeline.current?.kill();
+      gsap.killTweensOf(overlayElement);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [moveSlide, onClose]);
+  }, [moveSlide, close]);
 
   useEffect(() => {
     if (!visual.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    gsap.fromTo(
+    const tween = gsap.fromTo(
       visual.current,
-      { x: 34 * slideDirection.current, opacity: 0.25, scale: 0.985 },
-      { x: 0, opacity: 1, scale: 1, duration: 0.48, ease: "power3.out" },
+      { x: 24 * slideDirection.current, opacity: 0.5 },
+      { x: 0, opacity: 1, duration: 0.4, ease: "power3.out", overwrite: "auto" },
     );
+    return () => {
+      tween.revert();
+    };
   }, [slide]);
 
   return createPortal(
     <div
+      ref={overlay}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/75 p-3 backdrop-blur-md sm:p-6"
       role="presentation"
-      onMouseDown={(event) => event.currentTarget === event.target && onClose()}
+      onMouseDown={(event) => event.currentTarget === event.target && close()}
     >
       <div
         ref={dialog}
@@ -115,7 +142,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         className="project-dialog relative max-h-[94dvh] w-full max-w-6xl overflow-x-hidden overflow-y-auto bg-background outline-none"
       >
         <IconButton
-          onClick={onClose}
+          onClick={close}
           aria-label={language === "pt" ? "Fechar especificações" : "Close specifications"}
           className="project-close sticky top-3 z-30 ml-auto mr-4 mt-3"
         >
@@ -390,6 +417,7 @@ const PROJECT_GROUPS = [
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const closeProject = useCallback(() => setSelected(null), []);
   useEffect(() => {
     const openProject = (event: Event) => {
       const title = (event as CustomEvent<string>).detail;
@@ -418,10 +446,15 @@ export function Projects() {
           {PROJECT_GROUPS.map((group, groupIndex) => (
             <div key={group.title}>
               <div className="mb-6 border-b border-border pb-4">
-                <h3 className="font-display text-xl font-semibold">
-                  {pt ? group.title : group.titleEn}
-                </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <AnimatedHeading
+                  as="h3"
+                  className="font-display text-xl font-semibold"
+                  text={pt ? group.title : group.titleEn}
+                />
+                <p
+                  data-motion
+                  className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground"
+                >
                   {pt ? group.description : group.descriptionEn}
                 </p>
               </div>
@@ -438,6 +471,7 @@ export function Projects() {
                     >
                       {groupIndex < 2 && item.image && (
                         <button
+                          data-motion
                           type="button"
                           onClick={() => setSelected(item)}
                           aria-label={pt ? `Conhecer ${item.title}` : `Explore ${item.title}`}
@@ -457,7 +491,7 @@ export function Projects() {
                           />
                         </button>
                       )}
-                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <div data-motion className="flex flex-1 flex-col p-5 sm:p-6">
                         <p className="text-xs font-medium text-primary">
                           {context
                             ? pt
@@ -472,7 +506,11 @@ export function Projects() {
                                 : "Personal study"}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="font-display text-xl font-bold">{item.title}</h4>
+                          <AnimatedHeading
+                            as="h4"
+                            className="font-display text-xl font-bold"
+                            text={item.title}
+                          />
                           <span className="text-xs text-muted-foreground">{t(item.status)}</span>
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -534,7 +572,7 @@ export function Projects() {
           ))}
         </div>
       </Section>
-      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+      {selected && <ProjectModal project={selected} onClose={closeProject} />}
     </>
   );
 }

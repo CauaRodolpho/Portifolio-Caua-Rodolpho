@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import type { IconType } from "react-icons";
 import { ClipboardList, Code2, Compass, FileText, ScanSearch, ShieldCheck } from "lucide-react";
 import {
@@ -23,6 +23,8 @@ import {
 } from "react-icons/si";
 import { useLanguage } from "@/components/language-provider";
 import "./skills-refresh.css";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { useSectionTransition } from "@/hooks/useSectionTransition";
 
 type Technology = { name: string; icon: IconType };
 const frontend: Technology[] = [
@@ -112,27 +114,7 @@ export function Skills() {
   const pt = language === "pt";
   const section = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const element = section.current;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!element || motion.matches || !("IntersectionObserver" in window)) return;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        element.classList.add("skills-entering");
-        timer = setTimeout(() => element.classList.remove("skills-entering"), 1200);
-        observer.disconnect();
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      clearTimeout(timer);
-      element.classList.remove("skills-entering");
-    };
-  }, []);
+  useSectionTransition(section);
 
   return (
     <section
@@ -144,7 +126,10 @@ export function Skills() {
       <div className="section-heading skills-heading">
         <div>
           <p className="skills-eyebrow">{pt ? "Habilidades em prática" : "Skills in practice"}</p>
-          <h2 id="skills-title">{pt ? "O que uso para construir" : "What I build with"}</h2>
+          <AnimatedHeading
+            id="skills-title"
+            text={pt ? "O que uso para construir" : "What I build with"}
+          />
         </div>
         <p>
           {pt
@@ -152,7 +137,7 @@ export function Skills() {
             : "React and TypeScript at the core. Tools connected to what I build and keep learning."}
         </p>
       </div>
-      <div className="skill-group skill-group-main">
+      <div data-motion className="skill-group skill-group-main">
         <div className="skill-group-intro">
           <h3>Front-End</h3>
           <p>{pt ? "Meu foco de desenvolvimento" : "My development focus"}</p>
@@ -204,7 +189,7 @@ export function Skills() {
           </div>
         </div>
       </div>
-      <div className="skill-group">
+      <div data-motion className="skill-group">
         <div className="skill-group-intro">
           <h3>Back-End</h3>
           <p>{pt ? "Prática nos projetos Full Stack" : "Practice in Full Stack projects"}</p>
@@ -238,7 +223,7 @@ export function Skills() {
           </p>
         </div>
       </div>
-      <div className="skill-group">
+      <div data-motion className="skill-group">
         <div className="skill-group-intro">
           <h3>{pt ? "Ferramentas" : "Tools"}</h3>
           <p>{pt ? "Do planejamento à publicação" : "From planning to deployment"}</p>
@@ -265,7 +250,7 @@ export function Skills() {
           </div>
         </div>
       </div>
-      <div className="skill-group" id="ai-workflow">
+      <div data-motion className="skill-group" id="ai-workflow">
         <div className="skill-group-intro">
           <h3 id="ai-workflow-title">
             {pt ? "Inteligência Artificial" : "Artificial Intelligence"}
