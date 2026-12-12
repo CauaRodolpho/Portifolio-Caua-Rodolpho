@@ -418,7 +418,11 @@ export function Projects() {
                   if (!item) return null;
                   const context = PROJECT_CONTEXT[item.title];
                   return (
-                    <Panel key={item.title} className="flex h-full flex-col overflow-hidden">
+                    <Panel
+                      key={item.title}
+                      corners={groupIndex < 2}
+                      className={`flex h-full flex-col overflow-hidden${groupIndex === 2 ? " study-project" : ""}`}
+                    >
                       {groupIndex < 2 && item.image && (
                         <button
                           type="button"

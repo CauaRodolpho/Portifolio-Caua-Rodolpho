@@ -13,6 +13,16 @@
 #projects {
   padding-top: 64px;
 }
+#projects .study-project {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#projects .study-project > div {
+  padding: 0;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 6px);
