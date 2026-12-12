@@ -34,7 +34,10 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       () => {
         const about = scene.querySelector<HTMLElement>(".story-about")!;
         const intro = scene.querySelector<HTMLElement>(".story-intro")!;
+        const character = scene.querySelector<HTMLElement>(".story-character")!;
         scene.classList.add("is-animated");
+        // Keep centering separate from the scroll displacement at every viewport size.
+        gsap.set(character, { xPercent: -50, x: 0 });
         gsap.set(about, { autoAlpha: 0, y: 36 });
         about.inert = true;
         const timeline = gsap.timeline({
@@ -57,15 +60,15 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           .to(
             ".story-character",
             {
-              x: () => -window.innerWidth * 0.23,
+              x: () => -scene.clientWidth * 0.25,
               scale: 0.94,
-              duration: 0.65,
+              duration: 0.45,
               ease: "power1.inOut",
             },
             0,
           )
           .to(".story-shade", { opacity: 0.82, duration: 0.65 }, 0)
-          .to(about, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.35)
+          .to(about, { autoAlpha: 1, y: 0, duration: 0.38 }, 0.46)
           .to({}, { duration: 0.4 });
 
         gsap
@@ -120,6 +123,15 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           scene.classList.remove("is-animated");
           about.inert = false;
           intro.inert = false;
+          requestAnimationFrame(() => {
+            if (
+              scene.isConnected &&
+              !scene.classList.contains("is-animated") &&
+              window.location.hash === "#about"
+            ) {
+              about.scrollIntoView({ block: "start", behavior: "instant" });
+            }
+          });
         };
       },
       root,
