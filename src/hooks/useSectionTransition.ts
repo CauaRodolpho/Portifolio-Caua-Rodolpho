@@ -5,9 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const SECTION_STATES = {
-  below: { autoAlpha: 0, y: 56, filter: "blur(8px)" },
+  below: { autoAlpha: 1, y: 56, filter: "blur(0px)" },
   visible: { autoAlpha: 1, y: 0, filter: "blur(0px)" },
-  above: { autoAlpha: 0.38, y: -36, filter: "blur(3px)" },
+  above: { autoAlpha: 1, y: -36, filter: "blur(0px)" },
 } as const;
 
 const SECTION_TWEEN = {

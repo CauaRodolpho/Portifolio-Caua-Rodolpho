@@ -1,4 +1,10 @@
 .story-hud-nav {
+  --background: #09121c;
+  --foreground: #f2f5f8;
+  --muted-foreground: #c1cfdd;
+  --border: #506477;
+  --primary: #40d5ef;
+  color: var(--foreground);
   overflow-anchor: none;
   transition:
     translate 0.4s ease,

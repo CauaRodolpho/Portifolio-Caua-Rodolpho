@@ -157,7 +157,7 @@
   }
   @keyframes skill-arrival {
     from {
-      opacity: 0.45;
+      opacity: 1;
       transform: translateY(16px);
     }
     to {
