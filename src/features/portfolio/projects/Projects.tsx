@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import "./projects-atmosphere.css";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import {
