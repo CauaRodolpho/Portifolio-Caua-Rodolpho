@@ -11,6 +11,14 @@ export function HudNav() {
   const { language, toggleLanguage, t } = useLanguage();
   const [active, setActive] = useState<string>("profile");
   const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -64,7 +72,7 @@ export function HudNav() {
     <nav
       ref={ref}
       aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}
-      className={`story-hud-nav fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(94%,940px)]${hidden ? " is-hidden" : ""}`}
+      className={`story-hud-nav fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(94%,940px)]${hidden ? " is-hidden" : ""}${menuOpen ? " is-menu-open" : ""}`}
       inert={hidden}
     >
       <div className="hud-panel hud-corner flex items-center justify-between gap-2 px-3 py-2">
@@ -82,7 +90,20 @@ export function HudNav() {
           </span>
         </a>
 
-        <ul className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+        <button
+          type="button"
+          className="story-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="portfolio-navigation-links"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? (language === "pt" ? "Fechar" : "Close") : "Menu"}
+        </button>
+        <ul
+          id="portfolio-navigation-links"
+          className="flex items-center gap-0.5 overflow-x-auto no-scrollbar"
+          onClick={() => setMenuOpen(false)}
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = active === item.id;
             return (

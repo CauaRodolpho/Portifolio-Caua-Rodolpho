@@ -189,7 +189,7 @@
   outline-offset: 6px;
 }
 
-@media (max-width: 899px), (max-height: 599px) {
+@media (max-width: 899px), (max-height: 699px) {
   .story-intro {
     height: 760px;
     max-height: 1050px;
@@ -206,8 +206,8 @@
     margin-top: 3%;
   }
   .story-meta {
-    top: 5%;
-    font-size: 8px;
+    top: 100px;
+    font-size: 11px;
     gap: 12px;
   }
   .story-character {
@@ -264,9 +264,17 @@
 }
 
 @media (max-width: 599px) {
+  .story-intro {
+    height: max(660px, 100svh);
+    min-height: 660px;
+  }
+  .story-name {
+    top: 145px;
+  }
   .story-character {
-    height: 540px;
-    top: 170px;
+    z-index: 0;
+    height: clamp(380px, calc(100svh - 270px), 560px);
+    top: 210px;
   }
   .story-role {
     bottom: 11%;
@@ -277,6 +285,37 @@
     border-radius: 4px;
   }
   .story-scroll span {
-    font-size: 10px;
+    font-size: 12px;
+  }
+  .story-role {
+    font-size: 15px;
+    left: 0;
+    bottom: 10%;
+  }
+  .story-role small {
+    font-size: 13px;
+  }
+  .story-about {
+    width: calc(100% - 40px);
+    padding-block: 40px 64px;
+  }
+  .story-about h2 {
+    font-size: clamp(29px, 8vw, 38px);
+  }
+}
+@media (min-width: 900px) and (max-height: 800px) {
+  .is-animated .story-about {
+    top: 9%;
+    right: 5%;
+    width: 48%;
+  }
+  .is-animated .story-about h2 {
+    font-size: clamp(30px, 3vw, 44px);
+    margin-bottom: 18px;
+  }
+  .is-animated .story-about p {
+    font-size: 16px;
+    line-height: 1.65;
+    margin-block: 12px;
   }
 }

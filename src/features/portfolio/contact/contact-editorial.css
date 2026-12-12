@@ -93,6 +93,17 @@
   padding-top: 32px;
 }
 @media (max-width: 599px) {
+  .contact-main-email {
+    font-size: clamp(15px, 4.4vw, 22px);
+    gap: 12px;
+    max-width: 100%;
+  }
+  .contact-main-email svg {
+    width: 22px;
+  }
+  .contact-editorial-footer {
+    flex-wrap: wrap;
+  }
   .contact-editorial {
     padding-top: 64px;
   }

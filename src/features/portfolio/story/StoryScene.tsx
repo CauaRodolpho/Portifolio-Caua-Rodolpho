@@ -30,7 +30,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       root,
     );
     media.add(
-      "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)",
       () => {
         const about = scene.querySelector<HTMLElement>(".story-about")!;
         const intro = scene.querySelector<HTMLElement>(".story-intro")!;
