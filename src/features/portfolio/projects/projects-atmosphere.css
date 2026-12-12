@@ -7,11 +7,13 @@
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: 0 0 auto;
+  top: 0;
+  right: -100px;
+  width: min(1100px, 100%);
   height: min(1150px, 120svh);
   background-image: url("/scene/aincrad-enhanced.png");
-  background-size: auto 100%;
-  background-position: right -180px top;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
   opacity: 0.09;
   mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 65%, transparent);
@@ -32,6 +34,7 @@
 }
 @media (max-width: 767px) {
   #projects::before {
+    right: 0;
     height: 900px;
     background-size: auto 680px;
     background-position: 60% top;
