@@ -1,0 +1,38 @@
+.story-character {
+  --reveal-x: -200px;
+  --reveal-y: -200px;
+  --reveal-radius: 100px;
+}
+.character-casual-reveal {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+  mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    #000 68%,
+    transparent 100%
+  );
+}
+.character-casual-reveal img {
+  mask-image: url("/scene/character.png");
+  mask-size: contain;
+  mask-position: center bottom;
+  mask-repeat: no-repeat;
+}
+.story-character[data-revealing] .character-casual-reveal {
+  opacity: 1;
+}
+.story-character[data-revealing] .character-original {
+  mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    transparent 68%,
+    #000 100%
+  );
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-casual-reveal {
+    transition: none;
+  }
+}
