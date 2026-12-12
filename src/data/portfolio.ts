@@ -311,20 +311,20 @@ export const PROJECTS: PortfolioProject[] = [
     caseStudy: "https://lifetracker-ruddy.vercel.app/case-study",
     demoAvailable: true,
     featured: true,
-    image: "/projects/snorkslife-devices.png",
+    image: "/projects/4k/snorkslife-devices.webp",
     gallery: [
       {
-        src: "/projects/snorkslife-devices.png",
+        src: "/projects/4k/snorkslife-devices.webp",
         label: "SnorksLife · interfaces em notebook, tablet e celular",
         fit: "contain",
       },
       {
-        src: "/projects/snorkslife-notebook.png",
+        src: "/projects/4k/snorkslife-notebook.webp",
         label: "SnorksLife · visão geral no notebook",
         fit: "contain",
       },
       {
-        src: "/projects/snorkslife-cover.png",
+        src: "/projects/4k/snorkslife-cover.webp",
         label: "SnorksLife · apresentação das interfaces em celulares",
         fit: "contain",
       },
@@ -391,25 +391,25 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     demoAvailable: true,
     featured: true,
-    image: "/projects/authflow-devices.png",
+    image: "/projects/4k/authflow-devices.webp",
     gallery: [
       {
-        src: "/projects/authflow-devices.png",
+        src: "/projects/4k/authflow-devices.webp",
         label: "AuthFlow · notebook, tablet e celular",
         fit: "contain",
       },
       {
-        src: "/projects/authflow-notebook.png",
+        src: "/projects/4k/authflow-notebook.webp",
         label: "AuthFlow · autenticação no notebook",
         fit: "contain",
       },
       {
-        src: "/projects/authflow-phone.png",
+        src: "/projects/4k/authflow-phone.webp",
         label: "AuthFlow · autenticação no celular",
         fit: "contain",
       },
       {
-        src: "/projects/authflow-tablet.png",
+        src: "/projects/4k/authflow-tablet.webp",
         label: "AuthFlow · painel de usuários no tablet",
         fit: "contain",
       },
@@ -474,26 +474,26 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Projeto independente para praticar Angular e integração Full Stack com dados esportivos. A evolução reuniu API própria, fontes externas, análises de resultados, testes e publicação na Vercel.",
-    image: "/projects/apexmetrics-devices.png",
+    image: "/projects/4k/apexmetrics-devices.webp",
     imageFit: "contain",
     gallery: [
       {
-        src: "/projects/apexmetrics-devices.png",
+        src: "/projects/4k/apexmetrics-devices.webp",
         label: "ApexMetrics · notebook, tablet e celular",
         fit: "contain",
       },
       {
-        src: "/projects/apexmetrics-notebook.png",
+        src: "/projects/4k/apexmetrics-notebook.webp",
         label: "ApexMetrics · apresentação no notebook",
         fit: "contain",
       },
       {
-        src: "/projects/apexmetrics-tablet.png",
+        src: "/projects/4k/apexmetrics-tablet.webp",
         label: "ApexMetrics · estatísticas no tablet",
         fit: "contain",
       },
       {
-        src: "/projects/apexmetrics-phone.png",
+        src: "/projects/4k/apexmetrics-phone.webp",
         label: "ApexMetrics · painel no celular",
         fit: "contain",
       },
@@ -587,26 +587,26 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Criado como uma vitrine demonstrativa para um ateliê de produtos personalizados. O desenvolvimento reuniu catálogo, busca, favoritos, personalização, carrinho e checkout em uma experiência responsiva com animações GSAP.",
-    image: "/projects/anacraft-devices.png",
+    image: "/projects/4k/anacraft-devices.webp",
     imageFit: "contain",
     gallery: [
       {
-        src: "/projects/anacraft-devices.png",
+        src: "/projects/4k/anacraft-devices.webp",
         label: "AnaCraft · notebook, tablet e celular",
         fit: "contain",
       },
       {
-        src: "/projects/anacraft-notebook.png",
+        src: "/projects/4k/anacraft-notebook.webp",
         label: "AnaCraft · página inicial no notebook",
         fit: "contain",
       },
       {
-        src: "/projects/anacraft-tablet.png",
+        src: "/projects/4k/anacraft-tablet.webp",
         label: "AnaCraft · apresentação do ateliê no tablet",
         fit: "contain",
       },
       {
-        src: "/projects/anacraft-phone.png",
+        src: "/projects/4k/anacraft-phone.webp",
         label: "AnaCraft · catálogo no celular",
         fit: "contain",
       },
