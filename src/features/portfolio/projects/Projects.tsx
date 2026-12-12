@@ -377,6 +377,15 @@ const PROJECT_GROUPS = [
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  useEffect(() => {
+    const openProject = (event: Event) => {
+      const title = (event as CustomEvent<string>).detail;
+      const project = PROJECTS.find((item) => item.title === title);
+      if (project) setSelected(project);
+    };
+    window.addEventListener("portfolio:open-project", openProject);
+    return () => window.removeEventListener("portfolio:open-project", openProject);
+  }, []);
   const { language, t } = useLanguage();
   const pt = language === "pt";
 
