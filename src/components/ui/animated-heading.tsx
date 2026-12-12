@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMotionReady } from "@/components/motion-ready";
 
 /** React owns the word spans so translations never fight DOM text splitting. */
 export function AnimatedHeading({
@@ -16,8 +17,9 @@ export function AnimatedHeading({
 }) {
   const root = useRef<HTMLHeadingElement>(null);
   const revealed = useRef(false);
+  const ready = useMotionReady();
   useEffect(() => {
-    if (revealed.current) return;
+    if (!ready || revealed.current) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add(
@@ -25,20 +27,17 @@ export function AnimatedHeading({
       () => {
         const element = root.current;
         if (!element) return;
-        if (element.getBoundingClientRect().bottom < 0) {
-          revealed.current = true;
-          return;
-        }
         gsap.from(element.querySelectorAll("[data-heading-word]"), {
           yPercent: 105,
-          duration: 0.6,
-          stagger: 0.035,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.065,
           ease: "power3.out",
-          clearProps: "transform",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: element,
-            start: "top 92%",
-            once: true,
+            start: "top 85%",
+            toggleActions: "restart none restart reset",
             onEnter: () => {
               revealed.current = true;
             },
@@ -48,7 +47,7 @@ export function AnimatedHeading({
       root,
     );
     return () => media.revert();
-  }, [text]);
+  }, [text, ready]);
   return (
     <Tag ref={root} className={className} id={id} aria-label={text}>
       <span aria-hidden="true">

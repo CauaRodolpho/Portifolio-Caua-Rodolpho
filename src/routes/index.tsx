@@ -6,6 +6,7 @@ import { BootSequence } from "@/features/portfolio/boot/BootSequence";
 import { HudNav } from "@/features/portfolio/navigation/HudNav";
 import { StoryScene } from "@/features/portfolio/story/StoryScene";
 import { Projects } from "@/features/portfolio/projects/Projects";
+import { MotionReady } from "@/components/motion-ready";
 import {
   PERSON_STRUCTURED_DATA,
   SITE_DESCRIPTION,
@@ -61,22 +62,24 @@ function Index() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        {!booted && <BootSequence onDone={handleDone} />}
-        <main
-          className="relative min-h-screen transition-opacity duration-700"
-          style={{ opacity: booted ? 1 : 0 }}
-          aria-hidden={!booted}
-          inert={!booted}
-        >
-          <div className="pointer-events-none fixed inset-0 scanlines opacity-[0.05]" />
-          <HudNav />
-          <StoryScene start={booted} />
-          <Projects />
-          <Suspense fallback={<SectionFallback />}>
-            <Skills />
-            <Contact />
-          </Suspense>
-        </main>
+        <MotionReady value={booted}>
+          {!booted && <BootSequence onDone={handleDone} />}
+          <main
+            className="relative min-h-screen transition-opacity duration-700"
+            style={{ opacity: booted ? 1 : 0 }}
+            aria-hidden={!booted}
+            inert={!booted}
+          >
+            <div className="pointer-events-none fixed inset-0 scanlines opacity-[0.05]" />
+            <HudNav />
+            <StoryScene start={booted} />
+            <Projects />
+            <Suspense fallback={<SectionFallback />}>
+              <Skills />
+              <Contact />
+            </Suspense>
+          </main>
+        </MotionReady>
       </LanguageProvider>
     </ThemeProvider>
   );

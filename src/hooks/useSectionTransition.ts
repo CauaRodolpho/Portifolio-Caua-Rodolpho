@@ -1,10 +1,13 @@
 import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useMotionReady } from "@/components/motion-ready";
 
-/** One-time reveals; sections remain still and readable after entering. */
+/** Replay entrances when scrolling into content; keep it still while reading. */
 export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) {
+  const ready = useMotionReady();
   useEffect(() => {
+    if (!ready) return;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
     media.add(
@@ -18,23 +21,20 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
         const section = sectionRef.current;
         if (!section) return;
         section.querySelectorAll<HTMLElement>("[data-motion]").forEach((element) => {
-          if (element.getBoundingClientRect().bottom < 0 || element.dataset.motionDone) return;
           gsap.from(element, {
-            y: context.conditions?.mobile ? 16 : 24,
+            y: context.conditions?.mobile ? 20 : 32,
+            opacity: 0,
             delay: Math.min(
               Array.from(element.parentElement?.children ?? []).indexOf(element) * 0.04,
               0.16,
             ),
-            duration: 0.55,
+            duration: 0.65,
             ease: "power2.out",
-            clearProps: "transform",
+            clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: element,
-              start: "top 93%",
-              once: true,
-              onEnter: () => {
-                element.dataset.motionDone = "true";
-              },
+              start: "top 88%",
+              toggleActions: "restart none restart reset",
             },
           });
         });
@@ -42,5 +42,5 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
       sectionRef,
     );
     return () => media.revert();
-  }, [sectionRef]);
+  }, [sectionRef, ready]);
 }
