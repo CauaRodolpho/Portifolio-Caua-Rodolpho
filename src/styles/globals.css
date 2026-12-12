@@ -72,12 +72,14 @@
   min-height: 44px;
   padding: 0 14px;
   gap: 10px;
-  border-radius: 24px;
-  border: 1px solid var(--border);
-  background: var(--surface-elevated);
+  border-radius: 0;
+  border: 0;
+  background: transparent;
   color: var(--foreground);
   font-size: 13px;
-  box-shadow: 0 4px 16px #0001;
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: none;
   margin-bottom: 16px;
 }
 .project-gallery > .project-gallery-arrow {
@@ -89,18 +91,12 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: var(--surface-elevated);
+  border-radius: 0;
+  background: transparent;
   color: var(--foreground);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 14px #0003;
-  transition:
-    background 0.18s,
-    color 0.18s;
-}
-.project-gallery-arrow:hover {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  border: 0;
+  box-shadow: none;
+  transition: none;
 }
 .project-gallery-previous {
   left: 12px;
@@ -109,7 +105,14 @@
   right: 12px;
 }
 .project-dialog .project-close:hover {
-  background: var(--muted);
+  background: transparent;
+  color: var(--foreground);
+  border: 0;
+}
+.project-dialog .project-close:focus-visible,
+.project-gallery-arrow:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 .project-dialog [role="tablist"] button {
   position: relative;
