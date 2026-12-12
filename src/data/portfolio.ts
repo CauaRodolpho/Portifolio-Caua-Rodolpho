@@ -403,6 +403,16 @@ export const PROJECTS: PortfolioProject[] = [
         label: "AuthFlow · autenticação no notebook",
         fit: "contain",
       },
+      {
+        src: "/projects/authflow-phone.png",
+        label: "AuthFlow · autenticação no celular",
+        fit: "contain",
+      },
+      {
+        src: "/projects/authflow-tablet.png",
+        label: "AuthFlow · painel de usuários no tablet",
+        fit: "contain",
+      },
     ],
     imageFit: "contain",
     gradient: "#0d141b",
