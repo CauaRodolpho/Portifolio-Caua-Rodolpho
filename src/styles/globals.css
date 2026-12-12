@@ -37,14 +37,96 @@
   border: 0;
   border-radius: 4px;
 }
+#projects .project-entry:not(.study-project) {
+  background: var(--surface);
+  border-radius: 14px;
+}
+#projects .project-entry:not(.study-project) > div {
+  padding-inline: 24px;
+}
+#projects .project-entry:not(.study-project) > button {
+  border-radius: 14px 14px 0 0;
+}
 .project-dialog {
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 18px;
   box-shadow: 0 24px 80px #0005;
 }
 .project-dialog .project-detail-section {
   border-top: 1px solid var(--border);
   padding: 20px 0;
+}
+.project-dialog .project-detail-section.mt-6 {
+  background: var(--surface);
+  border: 0;
+  border-radius: 12px;
+  padding: 20px;
+}
+.project-gallery {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.project-dialog .project-close {
+  width: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  gap: 10px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  font-size: 13px;
+  box-shadow: 0 4px 16px #0001;
+  margin-bottom: 16px;
+}
+.project-gallery > .project-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px #0003;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.project-gallery-arrow:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.project-gallery-previous {
+  left: 12px;
+}
+.project-gallery-next {
+  right: 12px;
+}
+.project-dialog .project-close:hover {
+  background: var(--muted);
+}
+.project-dialog [role="tablist"] button {
+  position: relative;
+  min-width: 28px;
+  height: 28px;
+  background: transparent;
+  box-shadow: none;
+}
+.project-dialog [role="tablist"] button::after {
+  content: "";
+  position: absolute;
+  inset: 11px 5px;
+  border-radius: 8px;
+  background: var(--border);
+}
+.project-dialog [role="tablist"] button[aria-selected="true"]::after {
+  background: var(--primary);
 }
 .project-dialog .project-feature {
   padding: 10px 0 10px 16px;
@@ -72,16 +154,16 @@
   line-height: 1.75;
 }
 .project-dialog a {
-  border-radius: 3px;
+  border-radius: 8px;
   box-shadow: none;
 }
-.project-gallery > button {
+.project-gallery > button:not(.project-gallery-arrow) {
   border: 1px solid var(--border);
   border-radius: 3px;
   box-shadow: none;
   color: var(--foreground);
 }
-.project-dialog > button {
+.project-dialog > button:not(.project-close) {
   border-radius: 3px;
   box-shadow: none;
 }

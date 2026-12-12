@@ -114,8 +114,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         <IconButton
           onClick={onClose}
           aria-label={language === "pt" ? "Fechar especificações" : "Close specifications"}
-          className="sticky right-4 top-4 z-30 ml-auto mr-4 mt-4"
+          className="project-close sticky top-3 z-30 ml-auto mr-4 mt-3"
         >
+          <span>{language === "pt" ? "Fechar" : "Close"}</span>
           <X className="size-5" />
         </IconButton>
 
@@ -157,7 +158,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                     type="button"
                     onClick={() => moveSlide(-1)}
                     aria-label={language === "pt" ? "Imagem anterior" : "Previous image"}
-                    className="group absolute -left-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl border border-primary/55 bg-background/90 text-primary shadow-[0_10px_30px_-12px_color-mix(in_oklab,var(--primary)_80%,transparent)] backdrop-blur-md transition duration-300 hover:-left-4 hover:scale-105 hover:bg-primary hover:text-primary-foreground active:scale-95 sm:-left-5"
+                    className="project-gallery-arrow project-gallery-previous"
                   >
                     <ChevronLeft className="size-5 transition-transform duration-300 group-hover:-translate-x-0.5" />
                   </button>
@@ -165,7 +166,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                     type="button"
                     onClick={() => moveSlide(1)}
                     aria-label={language === "pt" ? "Próxima imagem" : "Next image"}
-                    className="group absolute -right-3 top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-xl border border-primary/55 bg-background/90 text-primary shadow-[0_10px_30px_-12px_color-mix(in_oklab,var(--primary)_80%,transparent)] backdrop-blur-md transition duration-300 hover:-right-4 hover:scale-105 hover:bg-primary hover:text-primary-foreground active:scale-95 sm:-right-5"
+                    className="project-gallery-arrow project-gallery-next"
                   >
                     <ChevronRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </button>
