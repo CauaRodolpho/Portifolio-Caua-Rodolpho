@@ -3,7 +3,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/language-provider";
 import "./story-scene.css";
-import { CharacterReveal } from "./CharacterReveal";
 
 export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -158,7 +157,9 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       <div className="story-shade" aria-hidden="true" />
       <div className="story-vignette" aria-hidden="true" />
       <div className="story-exit" aria-hidden="true" />
-      <CharacterReveal />
+      <div className="story-character" aria-hidden="true">
+        <img src="/scene/character.png" alt="" width={1024} height={1536} fetchPriority="high" />
+      </div>
       <div className="story-intro">
         <div className="story-meta">
           <span>{pt ? "Disponível para oportunidades" : "Available for opportunities"}</span>
