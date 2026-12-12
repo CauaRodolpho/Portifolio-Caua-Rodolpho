@@ -1,0 +1,50 @@
+#projects {
+  isolation: isolate;
+  overflow: clip;
+}
+#projects::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: min(1150px, 120svh);
+  background-image: url("/scene/aincrad-enhanced.png");
+  background-size: auto 100%;
+  background-position: right -180px top;
+  background-repeat: no-repeat;
+  opacity: 0.09;
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 65%, transparent);
+}
+.dark #projects::before {
+  opacity: 0.27;
+}
+#projects::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, var(--background) 0%, transparent 75%);
+}
+#projects [data-section-content] {
+  position: relative;
+}
+@media (max-width: 767px) {
+  #projects::before {
+    height: 900px;
+    background-size: auto 680px;
+    background-position: 60% top;
+    opacity: 0.06;
+  }
+  .dark #projects::before {
+    opacity: 0.18;
+  }
+  #projects::after {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--background) 60%, transparent),
+      transparent
+    );
+  }
+}
