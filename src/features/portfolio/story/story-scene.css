@@ -7,8 +7,14 @@
   overflow: clip;
   --scene-cyan: #40d5ef;
 }
-.story-letter {
+.story-letter,
+.story-letter-ink,
+.story-about-letter {
   display: inline-block;
+}
+.story-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 .story-exit {
   position: absolute;

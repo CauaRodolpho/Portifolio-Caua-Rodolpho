@@ -8,6 +8,9 @@ export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLElement>(null);
   const { language } = useLanguage();
   const pt = language === "pt";
+  const aboutTitle = pt
+    ? "Curioso por natureza. Desenvolvedor na prática."
+    : "Curious by nature. A developer through practice.";
 
   useEffect(() => {
     if (!start) return;
@@ -18,7 +21,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
-        gsap.from(".story-letter", {
+        gsap.from(".story-letter-ink", {
           yPercent: 70,
           opacity: 0,
           duration: 0.85,
@@ -39,6 +42,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         // Keep centering separate from the scroll displacement at every viewport size.
         gsap.set(character, { xPercent: -50, x: 0 });
         gsap.set(about, { autoAlpha: 0, y: 36 });
+        gsap.set(".story-about-letter", { yPercent: 65, opacity: 0 });
+        gsap.set(".story-about p", { y: 16, opacity: 0 });
         about.inert = true;
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -56,7 +61,18 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           },
         });
         timeline
-          .to(".story-intro", { autoAlpha: 0, y: -35, duration: 0.4 }, 0)
+          .to(
+            ".story-letter",
+            {
+              yPercent: -55,
+              opacity: 0,
+              duration: 0.24,
+              stagger: { amount: 0.14 },
+              ease: "power2.in",
+            },
+            0,
+          )
+          .to(".story-intro", { autoAlpha: 0, y: -18, duration: 0.3 }, 0.12)
           .to(
             ".story-character",
             {
@@ -69,6 +85,27 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           )
           .to(".story-shade", { opacity: 0.82, duration: 0.65 }, 0)
           .to(about, { autoAlpha: 1, y: 0, duration: 0.38 }, 0.46)
+          .to(
+            ".story-about-letter",
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.25,
+              stagger: { amount: 0.18 },
+              ease: "power2.out",
+            },
+            0.48,
+          )
+          .to(
+            ".story-about p",
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.24,
+              stagger: 0.045,
+            },
+            0.64,
+          )
           .to({}, { duration: 0.4 });
 
         gsap
@@ -82,6 +119,17 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           })
           .to(".story-exit", { opacity: 1, duration: 1, ease: "none" }, 0)
           .to(".story-character", { autoAlpha: 0, y: -28, duration: 0.65 }, 0)
+          .to(
+            ".story-about-letter",
+            {
+              yPercent: -45,
+              opacity: 0,
+              duration: 0.32,
+              stagger: { amount: 0.16 },
+              ease: "power1.in",
+            },
+            0.12,
+          )
           .to(about, { autoAlpha: 0, y: -24, duration: 0.65 }, 0.35);
 
         // An anchor into a pinned scene needs its timeline position, not its DOM top.
@@ -136,8 +184,39 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       },
       root,
     );
+    media.add(
+      "((max-width: 899px) or (max-height: 699px)) and (prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.to(".story-letter", {
+          yPercent: -35,
+          opacity: 0,
+          stagger: { amount: 0.15 },
+          ease: "none",
+          scrollTrigger: {
+            trigger: scene.querySelector(".story-intro"),
+            start: "top top",
+            end: "bottom 40%",
+            scrub: 0.4,
+          },
+        });
+        gsap.from(".story-about-letter", {
+          yPercent: 45,
+          opacity: 0,
+          duration: 0.45,
+          stagger: { amount: 0.22 },
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: scene.querySelector(".story-about"),
+            start: "top 85%",
+            end: "bottom top",
+            toggleActions: "play reverse play reverse",
+          },
+        });
+      },
+      root,
+    );
     return () => media.revert();
-  }, [start]);
+  }, [start, language]);
 
   return (
     <section
@@ -168,14 +247,14 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           <span aria-hidden="true">
             {Array.from("Cauã").map((letter, index) => (
               <span className="story-letter" key={index}>
-                {letter}
+                <span className="story-letter-ink">{letter}</span>
               </span>
             ))}
           </span>
           <span aria-hidden="true">
             {Array.from("Rodolpho").map((letter, index) => (
               <span className="story-letter" key={index}>
-                {letter}
+                <span className="story-letter-ink">{letter}</span>
               </span>
             ))}
           </span>
@@ -192,10 +271,20 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       </div>
       <section className="story-about" id="about" aria-labelledby="story-about-title">
         <span className="story-eyebrow">◆ {pt ? "Sobre mim" : "About me"}</span>
-        <h2 id="story-about-title">
-          {pt
-            ? "Curioso por natureza. Desenvolvedor na prática."
-            : "Curious by nature. A developer through practice."}
+        <h2 id="story-about-title" aria-label={aboutTitle}>
+          <span aria-hidden="true">
+            {aboutTitle.split(" ").map((word, index) => (
+              <span key={index}>
+                <span className="story-word">
+                  {Array.from(word).map((letter, letterIndex) => (
+                    <span className="story-about-letter" key={letterIndex}>
+                      {letter}
+                    </span>
+                  ))}
+                </span>{" "}
+              </span>
+            ))}
+          </span>
         </h2>
         <p>
           {pt
