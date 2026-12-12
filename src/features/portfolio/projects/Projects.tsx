@@ -46,6 +46,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
     [language, project.gallery, project.image, project.imageFit],
   );
   const activeSlide = slides[slide];
+  const isWideMockup = project.title === "SnorksLife";
   const hasMultipleSlides = slides.length > 1;
 
   const goToSlide = useCallback(
@@ -123,7 +124,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           <div className="min-w-0">
             <div className="project-gallery relative">
               <div
-                className="relative aspect-[16/10] overflow-hidden"
+                className={`relative overflow-hidden ${isWideMockup ? "aspect-video" : "aspect-[16/10]"}`}
                 style={{ background: project.gradient, touchAction: "pan-y pinch-zoom" }}
                 onTouchStart={(event) => {
                   const touch = event.touches[0];
