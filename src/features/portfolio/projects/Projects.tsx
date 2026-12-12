@@ -26,7 +26,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
   const dialog = useRef<HTMLDivElement>(null);
   const visual = useRef<HTMLDivElement>(null);
   const slideDirection = useRef(1);
-  const touchStart = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [slide, setSlide] = useState(0);
   const { language, t } = useLanguage();
   useFocusTrap(dialog);
@@ -116,7 +116,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
           aria-label={language === "pt" ? "Fechar especificações" : "Close specifications"}
           className="project-close sticky top-3 z-30 ml-auto mr-4 mt-3"
         >
-          <span>{language === "pt" ? "Fechar" : "Close"}</span>
           <X className="size-5" />
         </IconButton>
 
@@ -125,21 +124,34 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <div className="project-gallery relative">
               <div
                 className="relative aspect-[16/10] overflow-hidden"
-                style={{ background: project.gradient }}
+                style={{ background: project.gradient, touchAction: "pan-y pinch-zoom" }}
                 onTouchStart={(event) => {
-                  touchStart.current = event.touches[0]?.clientX ?? null;
+                  const touch = event.touches[0];
+                  touchStart.current =
+                    event.touches.length === 1 && touch
+                      ? { x: touch.clientX, y: touch.clientY }
+                      : null;
+                }}
+                onTouchCancel={() => {
+                  touchStart.current = null;
                 }}
                 onTouchEnd={(event) => {
-                  if (touchStart.current === null) return;
-                  const distance = event.changedTouches[0].clientX - touchStart.current;
-                  if (Math.abs(distance) > 45) moveSlide(distance < 0 ? 1 : -1);
+                  const start = touchStart.current;
                   touchStart.current = null;
+                  const touch = event.changedTouches[0];
+                  if (!start || !touch) return;
+                  const distance = touch.clientX - start.x;
+                  const vertical = touch.clientY - start.y;
+                  if (Math.abs(distance) > 40 && Math.abs(distance) > Math.abs(vertical) * 1.25) {
+                    moveSlide(distance < 0 ? 1 : -1);
+                  }
                 }}
               >
                 {activeSlide && (
                   <div ref={visual} className="absolute inset-0">
                     <img
                       src={activeSlide.src}
+                      draggable={false}
                       alt={`${activeSlide.label} — ${project.title}`}
                       className={`absolute inset-0 size-full ${(activeSlide.fit ?? project.imageFit) === "contain" ? "object-contain" : "object-cover"}`}
                     />
