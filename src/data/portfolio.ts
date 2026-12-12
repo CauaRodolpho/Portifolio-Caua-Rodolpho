@@ -328,21 +328,6 @@ export const PROJECTS: PortfolioProject[] = [
         label: "SnorksLife · apresentação das interfaces em celulares",
         fit: "contain",
       },
-      {
-        src: "/projects/snorkslife-mobile-home.png",
-        label: "SnorksLife no celular · início e sugestões de rotina",
-        fit: "contain",
-      },
-      {
-        src: "/projects/snorkslife-mobile-login.png",
-        label: "SnorksLife no celular · acesso à conta",
-        fit: "contain",
-      },
-      {
-        src: "/projects/snorkslife-mobile-landing.png",
-        label: "SnorksLife · apresentação na versão mobile",
-        fit: "contain",
-      },
     ],
     imageFit: "contain",
     gradient: "#272727",
