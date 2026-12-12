@@ -342,3 +342,19 @@
     height: 88%;
   }
 }
+
+@media (max-width: 1199px), (max-height: 699px) {
+  .story-intro {
+    z-index: auto;
+  }
+  .story-name {
+    z-index: 1;
+  }
+  .story-character {
+    z-index: 2;
+  }
+  .story-role,
+  .story-meta {
+    z-index: 4;
+  }
+}
