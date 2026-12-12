@@ -23,6 +23,68 @@
 #projects .study-project > div {
   padding: 0;
 }
+#projects .project-entry {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#projects .project-entry > div {
+  padding-inline: 0;
+}
+#projects .project-entry > button {
+  border: 0;
+  border-radius: 4px;
+}
+.project-dialog {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 24px 80px #0005;
+}
+.project-dialog .project-detail-section {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+}
+.project-dialog .project-feature {
+  padding: 10px 0 10px 16px;
+  position: relative;
+}
+.project-dialog .project-feature::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--muted-foreground);
+}
+.project-dialog .hud-label {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--foreground);
+}
+.project-dialog .hud-label svg {
+  display: none;
+}
+.project-dialog p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.project-dialog a {
+  border-radius: 3px;
+  box-shadow: none;
+}
+.project-gallery > button {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--foreground);
+}
+.project-dialog > button {
+  border-radius: 3px;
+  box-shadow: none;
+}
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 6px);

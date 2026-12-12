@@ -109,7 +109,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         aria-modal="true"
         aria-labelledby="project-modal-title"
         tabIndex={-1}
-        className="hud-panel hud-corner relative max-h-[94vh] w-full max-w-6xl overflow-x-hidden overflow-y-auto border-primary/35 bg-background shadow-[0_30px_120px_-30px_color-mix(in_oklab,var(--primary)_55%,transparent)] outline-none"
+        className="project-dialog relative max-h-[94dvh] w-full max-w-6xl overflow-x-hidden overflow-y-auto bg-background outline-none"
       >
         <IconButton
           onClick={onClose}
@@ -121,9 +121,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
 
         <div className="grid gap-8 px-5 pb-8 pt-1 sm:px-8 lg:grid-cols-[1.08fr_.92fr] lg:px-10">
           <div className="min-w-0">
-            <div className="relative rounded-2xl border border-border bg-surface/40 shadow-[0_18px_45px_-32px_color-mix(in_oklab,var(--primary)_70%,transparent)]">
+            <div className="project-gallery relative">
               <div
-                className="relative aspect-[16/10] overflow-hidden rounded-2xl"
+                className="relative aspect-[16/10] overflow-hidden"
                 style={{ background: project.gradient }}
                 onTouchStart={(event) => {
                   touchStart.current = event.touches[0]?.clientX ?? null;
@@ -192,7 +192,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             )}
 
             <div className="mt-4">
-              <div className="rounded-xl border border-border bg-surface/30 p-4">
+              <div className="project-detail-section">
                 <div className="hud-label flex items-center gap-2 text-primary">
                   <CheckCircle2 className="size-3.5" />{" "}
                   {language === "pt" ? "Funcionalidades" : "Features"}
@@ -203,7 +203,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                     .map((item) => (
                       <div
                         key={item}
-                        className="rounded-lg border border-border/80 bg-background/35 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground"
+                        className="project-feature text-sm leading-relaxed text-muted-foreground"
                       >
                         {t(item)}
                       </div>
@@ -224,11 +224,6 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                     ? "Projeto principal"
                     : "Main project"}
               </span>
-              <span className="font-mono text-[10px] text-muted-foreground">
-                {project.title === "Chronos" || project.title === "FlowTask"
-                  ? "Side Quest"
-                  : "Main Quest"}
-              </span>
             </div>
             <h3
               id="project-modal-title"
@@ -240,7 +235,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               {t(project.description ?? project.tagline)}
             </p>
             {project.origin && (
-              <div className="mt-4 rounded-xl border border-primary/20 bg-primary/[0.04] p-4">
+              <div className="project-detail-section mt-6">
                 <div className="hud-label flex items-center gap-2">
                   <BookOpen className="size-3.5 text-primary" />{" "}
                   {language === "pt" ? "Como foi criado" : "How it was built"}
@@ -261,7 +256,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
               </div>
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-border bg-surface/30 p-4">
+              <div className="project-detail-section">
                 <div className="hud-label flex items-center gap-2">
                   <Layers className="size-3.5 text-primary" />{" "}
                   {language === "pt" ? "Arquitetura" : "Architecture"}
@@ -270,7 +265,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                   {t(project.architecture)}
                 </p>
               </div>
-              <div className="rounded-xl border border-border bg-surface/30 p-4">
+              <div className="project-detail-section">
                 <div className="hud-label flex items-center gap-2">
                   <Route className="size-3.5 text-primary" /> Roadmap
                 </div>
@@ -420,8 +415,8 @@ export function Projects() {
                   return (
                     <Panel
                       key={item.title}
-                      corners={groupIndex < 2}
-                      className={`flex h-full flex-col overflow-hidden${groupIndex === 2 ? " study-project" : ""}`}
+                      corners={false}
+                      className={`project-entry flex h-full flex-col overflow-hidden${groupIndex === 2 ? " study-project" : ""}`}
                     >
                       {groupIndex < 2 && item.image && (
                         <button
