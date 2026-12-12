@@ -14,7 +14,7 @@ Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação
 
 </div>
 
-![Identidade visual do portfólio de Cauã Rodolpho](public/og-image.svg)
+![Hero do portfólio com Cauã Rodolpho, personagem central e cenário de Aincrad](docs/images/hero-desktop.jpg)
 
 ## O projeto
 
