@@ -1,0 +1,128 @@
+.contact-editorial {
+  padding-block: 100px 36px;
+}
+.contact-intro {
+  max-width: 850px;
+}
+.contact-kicker {
+  color: var(--primary);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.contact-intro h2 {
+  font-size: clamp(48px, 8vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+.contact-description {
+  max-width: 560px;
+  margin-block: 28px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.contact-main-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  font-size: clamp(19px, 3.7vw, 43px);
+  letter-spacing: -0.03em;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--primary);
+  overflow-wrap: anywhere;
+}
+.contact-main-email svg {
+  width: 28px;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.contact-services {
+  margin-top: 24px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.contact-directory {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+}
+.contact-directory li {
+  border-top: 1px solid var(--border);
+}
+.contact-directory li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+.contact-directory a {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 25px 0;
+  transition: color 0.2s;
+}
+.contact-directory a:hover {
+  color: var(--primary);
+}
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+}
+.contact-channel svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.5;
+}
+.contact-channel-value {
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+.contact-directory a > svg {
+  width: 20px;
+  height: 20px;
+}
+.contact-editorial-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  padding-top: 32px;
+}
+@media (max-width: 599px) {
+  .contact-main-email {
+    font-size: clamp(15px, 4.4vw, 22px);
+    gap: 12px;
+    max-width: 100%;
+  }
+  .contact-main-email svg {
+    width: 22px;
+  }
+  .contact-editorial-footer {
+    flex-wrap: wrap;
+  }
+  .contact-editorial {
+    padding-top: 64px;
+  }
+  .contact-directory {
+    margin-top: 44px;
+  }
+  .contact-directory a {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding-block: 20px;
+  }
+  .contact-channel-value {
+    grid-column: 1;
+    grid-row: 2;
+    padding-left: 32px;
+    font-size: 13px;
+  }
+  .contact-directory a > svg {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}

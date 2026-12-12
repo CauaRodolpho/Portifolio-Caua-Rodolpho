@@ -4,8 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { BootSequence } from "@/features/portfolio/boot/BootSequence";
 import { HudNav } from "@/features/portfolio/navigation/HudNav";
-import { Hero } from "@/features/portfolio/hero/Hero";
-import { About } from "@/features/portfolio/about/About";
+import { StoryScene } from "@/features/portfolio/story/StoryScene";
+import { Projects } from "@/features/portfolio/projects/Projects";
 import {
   PERSON_STRUCTURED_DATA,
   SITE_DESCRIPTION,
@@ -14,11 +14,6 @@ import {
   SOCIAL_IMAGE,
 } from "@/lib/seo/site";
 
-const Projects = lazy(() =>
-  import("@/features/portfolio/projects/Projects").then((module) => ({
-    default: module.Projects,
-  })),
-);
 const Skills = lazy(() =>
   import("@/features/portfolio/skills/Skills").then((module) => ({
     default: module.Skills,
@@ -75,10 +70,9 @@ function Index() {
         >
           <div className="pointer-events-none fixed inset-0 scanlines opacity-[0.05]" />
           <HudNav />
-          <Hero start={booted} />
-          <About />
+          <StoryScene start={booted} />
+          <Projects />
           <Suspense fallback={<SectionFallback />}>
-            <Projects />
             <Skills />
             <Contact />
           </Suspense>

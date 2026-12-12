@@ -17,7 +17,7 @@ export function useReveal(
       ctx.add(() =>
         gsap.fromTo(
           items,
-          { y: 10, opacity: 0.6 },
+          { y: 10, opacity: 1 },
           {
             y: 0,
             opacity: 1,
@@ -33,7 +33,7 @@ export function useReveal(
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
         gsap.fromTo(
           el,
-          { y: 36, opacity: 0, filter: "blur(8px)" },
+          { y: 36, opacity: 1, filter: "blur(0px)" },
           {
             y: 0,
             opacity: 1,
@@ -58,7 +58,7 @@ export function useReveal(
       groups.forEach((group) => {
         gsap.fromTo(
           group.querySelectorAll("[data-reveal-item]"),
-          { y: 40, opacity: 0, filter: "blur(6px)" },
+          { y: 40, opacity: 1, filter: "blur(0px)" },
           {
             y: 0,
             opacity: 1,

@@ -1,245 +1,304 @@
-import type { CSSProperties, PointerEvent } from "react";
+import { useEffect, useRef } from "react";
+import type { IconType } from "react-icons";
+import { ClipboardList, Code2, Compass, FileText, ScanSearch, ShieldCheck } from "lucide-react";
 import {
   SiAngular,
-  SiAnthropic,
-  SiClaude,
   SiCss,
-  SiDocker,
+  SiExpress,
   SiFigma,
   SiGit,
   SiGithub,
-  SiGithubcopilot,
-  SiGooglegemini,
-  SiGreensock,
   SiHtml5,
   SiJavascript,
+  SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
-  SiNpm,
-  SiPnpm,
-  SiPostman,
+  SiPostgresql,
+  SiPrisma,
   SiReact,
-  SiStyledcomponents,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
-  SiVite,
+  SiVitest,
 } from "react-icons/si";
-import { LuBot, LuHeart } from "react-icons/lu";
-import { VscVscode } from "react-icons/vsc";
-import { Code2, Sparkles, Wrench } from "lucide-react";
-import type { IconType } from "react-icons";
-import { Section, SectionHeader } from "@/components/ui/portfolio";
-import { SKILLS } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
+import "./skills-refresh.css";
 
-const ICONS: Record<string, IconType> = {
-  HTML5: SiHtml5,
-  CSS3: SiCss,
-  "JavaScript (ES6+)": SiJavascript,
-  TypeScript: SiTypescript,
-  "React.js": SiReact,
-  "Next.js": SiNextdotjs,
-  Angular: SiAngular,
-  "Tailwind CSS": SiTailwindcss,
-  GSAP: SiGreensock,
-  "Node.js": SiNodedotjs,
-  Vite: SiVite,
-  Git: SiGit,
-  GitHub: SiGithub,
-  "VS Code": VscVscode,
-  Figma: SiFigma,
-  Vercel: SiVercel,
-  npm: SiNpm,
-  pnpm: SiPnpm,
-  Postman: SiPostman,
-  Docker: SiDocker,
-  "Styled Components": SiStyledcomponents,
-  "GitHub Copilot": SiGithubcopilot,
-  "ChatGPT / Codex": LuBot,
-  Claude: SiClaude,
-  Anthropic: SiAnthropic,
-  Lovable: LuHeart,
-  Gemini: SiGooglegemini,
-};
-
-const AI_SKILL_NAMES = new Set(["GitHub Copilot", "ChatGPT / Codex", "Claude", "Gemini"]);
-const WORKFLOW_SKILL_NAMES = new Set([
-  "Vite",
-  "Git",
-  "GitHub",
-  "VS Code",
-  "Figma",
-  "Vercel",
-  "npm",
-  "pnpm",
-  "Postman",
-  "Docker",
-]);
-const DEVELOPMENT_SKILLS = SKILLS.filter(
-  (skill) => !AI_SKILL_NAMES.has(skill.name) && !WORKFLOW_SKILL_NAMES.has(skill.name),
-);
-const WORKFLOW_SKILLS = SKILLS.filter((skill) => WORKFLOW_SKILL_NAMES.has(skill.name));
-const AI_SKILLS = [
-  ...SKILLS.filter((skill) => AI_SKILL_NAMES.has(skill.name)),
-  { name: "Anthropic", desc: "Anthropic" },
-  { name: "Lovable", desc: "Lovable" },
+type Technology = { name: string; icon: IconType };
+const frontend: Technology[] = [
+  { name: "React", icon: SiReact },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "JavaScript", icon: SiJavascript },
+  { name: "HTML", icon: SiHtml5 },
+  { name: "CSS", icon: SiCss },
+  { name: "Tailwind CSS", icon: SiTailwindcss },
+  { name: "Next.js", icon: SiNextdotjs },
+  { name: "Angular", icon: SiAngular },
+];
+const backend: Technology[] = [
+  { name: "Node.js", icon: SiNodedotjs },
+  { name: "Express", icon: SiExpress },
+  { name: "Prisma", icon: SiPrisma },
+  { name: "MongoDB", icon: SiMongodb },
+];
+const tools: Technology[] = [
+  { name: "Git", icon: SiGit },
+  { name: "GitHub", icon: SiGithub },
+  { name: "Figma", icon: SiFigma },
+  { name: "Vitest", icon: SiVitest },
+  { name: "Vercel", icon: SiVercel },
 ];
 
-function moveSkillCard(event: PointerEvent<HTMLLIElement>) {
-  if (
-    event.pointerType !== "mouse" ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  )
-    return;
-  const card = event.currentTarget;
-  const bounds = card.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  card.style.setProperty("--skill-x", `${x * 6}px`);
-  card.style.setProperty("--skill-y", `${y * 4}px`);
-  card.style.setProperty("--skill-angle", `${x * 1.5}deg`);
-}
+const aiPractices = [
+  {
+    icon: ClipboardList,
+    title: "Planejar",
+    titleEn: "Plan",
+    description: "Organizo requisitos e divido o trabalho em etapas.",
+    descriptionEn: "I organize requirements and break the work into steps.",
+  },
+  {
+    icon: Compass,
+    title: "Explorar",
+    titleEn: "Explore",
+    description: "Comparo alternativas para resolver um problema.",
+    descriptionEn: "I compare alternatives for solving a problem.",
+  },
+  {
+    icon: Code2,
+    title: "Desenvolver",
+    titleEn: "Develop",
+    description: "Uso sugestões como apoio e adapto o código ao projeto.",
+    descriptionEn: "I use suggestions as support and adapt the code to the project.",
+  },
+  {
+    icon: ScanSearch,
+    title: "Revisar",
+    titleEn: "Review",
+    description: "Analiso o código para encontrar problemas e simplificar soluções.",
+    descriptionEn: "I review the code to find issues and simplify solutions.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Validar",
+    titleEn: "Validate",
+    description: "Verifico o comportamento e os resultados dos testes.",
+    descriptionEn: "I check behavior and test results.",
+  },
+  {
+    icon: FileText,
+    title: "Documentar",
+    titleEn: "Document",
+    description: "Estruturo explicações sobre decisões, uso e limitações.",
+    descriptionEn: "I structure explanations of decisions, usage and limitations.",
+  },
+];
 
-function resetSkillCard(event: PointerEvent<HTMLLIElement>) {
-  for (const property of ["--skill-x", "--skill-y", "--skill-angle"]) {
-    event.currentTarget.style.removeProperty(property);
-  }
+function TechnologyList({ items }: { items: Technology[] }) {
+  return (
+    <ul className="technology-list">
+      {items.map(({ name, icon: Icon }) => (
+        <li key={name} data-technology={name} className="technology">
+          <Icon aria-hidden="true" focusable="false" />
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function Skills() {
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   const pt = language === "pt";
-  const rows = [
-    {
-      title: pt ? "Desenvolvimento" : "Development",
-      items: DEVELOPMENT_SKILLS,
-      icon: Code2,
-      right: true,
-    },
-    {
-      title: pt ? "Ferramentas e fluxo de trabalho" : "Tools and workflow",
-      items: WORKFLOW_SKILLS,
-      icon: Wrench,
-      right: false,
-    },
-    { title: pt ? "Ferramentas de IA" : "AI tools", items: AI_SKILLS, icon: Sparkles, right: true },
-  ];
+  const section = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = section.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element || motion.matches || !("IntersectionObserver" in window)) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        element.classList.add("skills-entering");
+        timer = setTimeout(() => element.classList.remove("skills-entering"), 1200);
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      element.classList.remove("skills-entering");
+    };
+  }, []);
 
   return (
-    <Section id="skills">
-      <SectionHeader
-        code={t("P04 · Árvore de habilidades")}
-        title={t("Painel de habilidades")}
-        subtitle={
-          pt
-            ? "Tecnologias e ferramentas que uso para transformar ideias em interfaces."
-            : "Technologies and tools I use to turn ideas into interfaces."
-        }
-      />
-      <style>{`
-        @keyframes stack-loop {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        .stack-track { animation: stack-loop var(--stack-duration) linear infinite; }
-        .stack-track[data-right="true"] { animation-direction: reverse; }
-        .stack-window {
-          /* 85vw window, with a fully visible 70vw center: (85 - 70) / 2 / 85. */
-          width: 85vw;
-          mask-image: linear-gradient(to right, transparent, black 8.823529%, black 91.176471%, transparent);
-          -webkit-mask-image: linear-gradient(to right, transparent, black 8.823529%, black 91.176471%, transparent);
-        }
-        .stack-card {
-          transform: translate(var(--skill-x, 0px), var(--skill-y, 0px)) rotate(var(--skill-angle, 0deg));
-          transition: transform 240ms ease-out, background-color 200ms, border-color 200ms, box-shadow 200ms;
-        }
-        .stack-card::before,
-        .stack-card::after {
-          content: "";
-          position: absolute;
-          width: 12px;
-          height: 12px;
-          border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent);
-          pointer-events: none;
-        }
-        .stack-card::before {
-          top: -1px;
-          left: -1px;
-          border-right: 0;
-          border-bottom: 0;
-        }
-        .stack-card::after {
-          bottom: -1px;
-          right: -1px;
-          border-left: 0;
-          border-top: 0;
-        }
-        .stack-card:hover {
-          border-color: color-mix(in srgb, var(--primary) 50%, transparent);
-          box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--primary) 35%, transparent);
-        }
-        .stack-window:hover .stack-track,
-        .stack-window:focus-within .stack-track,
-        .stack-window:active .stack-track { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) {
-          .stack-window { mask-image: none; }
-          .stack-card, .stack-icon { transition: none; transform: none; }
-          .stack-track { animation: none; width: 100%; }
-          .stack-window .stack-copy { display: none; }
-          .stack-window .stack-list { flex-wrap: wrap; }
-        }
-      `}</style>
-      <div className="space-y-7">
-        {rows.map(({ title, items, icon: RowIcon, right }) => (
-          <div key={title}>
-            <h3 className="mb-3 flex items-center gap-3 border-t border-border/60 pt-4 font-mono text-xs font-medium uppercase tracking-[0.16em] text-primary sm:text-xs">
-              <RowIcon className="size-4 text-primary" aria-hidden="true" />
-              {title}
-            </h3>
-            <div className="stack-window relative left-1/2 -translate-x-1/2 overflow-hidden">
-              <div
-                className="stack-track flex w-max"
-                data-right={right}
-                style={{ "--stack-duration": `${Math.max(items.length, 8) * 5}s` } as CSSProperties}
-              >
-                {[0, 1].map((copy) => (
-                  <ul
-                    key={copy}
-                    aria-hidden={copy === 1 || undefined}
-                    className={
-                      copy === 1
-                        ? "stack-copy flex shrink-0 gap-6 py-4 pr-6 sm:gap-8 sm:pr-8"
-                        : "stack-list flex shrink-0 gap-6 py-4 pr-6 sm:gap-8 sm:pr-8"
-                    }
-                  >
-                    {[...items, ...items, ...items, ...items].map((item, index) => {
-                      const Icon = ICONS[item.name];
-                      const duplicate = index >= items.length;
-                      return (
-                        <li
-                          key={`${item.name}-${index}`}
-                          aria-hidden={duplicate || undefined}
-                          title={t(item.desc)}
-                          onPointerMove={moveSkillCard}
-                          onPointerLeave={resetSkillCard}
-                          onPointerCancel={resetSkillCard}
-                          className={`${duplicate ? "stack-copy " : ""}stack-card group relative flex h-36 w-40 shrink-0 flex-col items-center justify-center gap-4 rounded-none border border-border/40 bg-surface/20 px-4 py-5 text-center text-sm font-normal leading-snug transition-colors duration-200 hover:bg-primary/5 hover:text-primary sm:h-40 sm:w-48 sm:gap-5 sm:px-5`}
-                        >
-                          <span className="stack-icon grid size-12 shrink-0 place-items-center text-primary/80 transition-colors duration-200 group-hover:text-primary sm:size-14">
-                            {Icon && <Icon className="size-9 sm:size-10" aria-hidden="true" />}
-                          </span>
-                          <span>{item.name}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ))}
-              </div>
-            </div>
-          </div>
-        ))}
+    <section
+      ref={section}
+      className="skills-section page-width"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
+      <div className="section-heading skills-heading">
+        <div>
+          <p className="skills-eyebrow">{pt ? "Habilidades em prática" : "Skills in practice"}</p>
+          <h2 id="skills-title">{pt ? "O que uso para construir" : "What I build with"}</h2>
+        </div>
+        <p>
+          {pt
+            ? "React e TypeScript no centro. Cada ferramenta conectada ao que construo e continuo aprendendo."
+            : "React and TypeScript at the core. Tools connected to what I build and keep learning."}
+        </p>
       </div>
-    </Section>
+      <div className="skill-group skill-group-main">
+        <div className="skill-group-intro">
+          <h3>Front-End</h3>
+          <p>{pt ? "Meu foco de desenvolvimento" : "My development focus"}</p>
+        </div>
+        <div className="skill-group-content">
+          <TechnologyList items={frontend} />
+          <p className="skill-context">
+            {pt
+              ? "Componentes reutilizáveis, interfaces responsivas e integração com APIs."
+              : "Reusable components, responsive interfaces and API integration."}
+          </p>
+          <div
+            className="skill-evidence"
+            aria-label={pt ? "Projetos com estas tecnologias" : "Projects using these technologies"}
+          >
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "AuthFlow" }),
+                );
+              }}
+            >
+              React + TypeScript <span>· AuthFlow</span>
+            </a>
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "ApexMetrics" }),
+                );
+              }}
+            >
+              Angular <span>· ApexMetrics</span>
+            </a>
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "Ateliê AnaCraft" }),
+                );
+              }}
+            >
+              React <span>· AnaCraft</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="skill-group">
+        <div className="skill-group-intro">
+          <h3>Back-End</h3>
+          <p>{pt ? "Prática nos projetos Full Stack" : "Practice in Full Stack projects"}</p>
+        </div>
+        <div className="skill-group-content">
+          <TechnologyList items={backend} />
+          <p className="skill-context">
+            {pt
+              ? "APIs, validação de dados e persistência. No AuthFlow, conecto a interface à API e ao MongoDB."
+              : "APIs, data validation and persistence. In AuthFlow, I connect the interface to the API and MongoDB."}
+          </p>
+          <div className="skill-evidence">
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "AuthFlow" }),
+                );
+              }}
+            >
+              {pt ? "Ver a integração no AuthFlow" : "Explore the integration in AuthFlow"}
+            </a>
+          </div>
+          <p className="skill-learning">
+            <SiPostgresql aria-hidden="true" focusable="false" />
+            <span>
+              <strong>{pt ? "Em aprofundamento" : "Learning further"}</strong> SQL · PostgreSQL ·{" "}
+              {pt ? "modelagem relacional" : "relational modeling"}
+            </span>
+          </p>
+        </div>
+      </div>
+      <div className="skill-group">
+        <div className="skill-group-intro">
+          <h3>{pt ? "Ferramentas" : "Tools"}</h3>
+          <p>{pt ? "Do planejamento à publicação" : "From planning to deployment"}</p>
+        </div>
+        <div className="skill-group-content">
+          <TechnologyList items={tools} />
+          <p className="skill-context">
+            {pt
+              ? "Versionamento, leitura de layouts, testes e deploy. Vitest aplicado no ApexMetrics."
+              : "Version control, design interpretation, testing and deployment. Vitest applied in ApexMetrics."}
+          </p>
+          <div className="skill-evidence">
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "ApexMetrics" }),
+                );
+              }}
+            >
+              {pt ? "Conhecer o ApexMetrics" : "Explore ApexMetrics"}
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="skill-group" id="ai-workflow">
+        <div className="skill-group-intro">
+          <h3 id="ai-workflow-title">
+            {pt ? "Inteligência Artificial" : "Artificial Intelligence"}
+          </h3>
+          <p>{pt ? "Apoio ao desenvolvimento" : "Supporting development"}</p>
+        </div>
+        <div className="skill-group-content">
+          <ul className="ai-practices" aria-label={pt ? "Como uso IA" : "How I use AI"}>
+            {aiPractices.map(({ icon: Icon, title, titleEn, description, descriptionEn }) => (
+              <li key={title}>
+                <div className="ai-practice-title">
+                  <Icon aria-hidden="true" />
+                  <h4>{pt ? title : titleEn}</h4>
+                </div>
+                <p>{pt ? description : descriptionEn}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="skill-evidence">
+            <a
+              href="#projects"
+              onClick={(event) => {
+                event.preventDefault();
+                window.dispatchEvent(
+                  new CustomEvent("portfolio:open-project", { detail: "SnorksLife" }),
+                );
+              }}
+            >
+              {pt ? "Aplicado no SnorksLife" : "Applied in SnorksLife"}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
