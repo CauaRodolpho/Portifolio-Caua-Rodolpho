@@ -60,7 +60,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           .to(
             ".story-character",
             {
-              x: () => -scene.clientWidth * 0.25,
+              x: () => -Math.min(scene.clientWidth * 0.22, 340),
               scale: 0.94,
               duration: 0.45,
               ease: "power1.inOut",

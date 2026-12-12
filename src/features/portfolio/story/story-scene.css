@@ -179,15 +179,19 @@
 }
 .is-animated .story-about {
   position: absolute;
-  top: 14%;
-  right: 5%;
-  width: 46%;
+  top: 0;
+  bottom: 0;
+  right: max(6%, calc((100% - 1320px) / 2));
+  width: min(600px, 44%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   margin: 0;
   padding: 0;
 }
 .is-animated .story-character {
-  width: min(34vw, 500px);
-  height: 80%;
+  width: min(44vw, 720px);
+  height: 96%;
 }
 .story-scene :focus-visible {
   outline: 2px solid #81eafa;
@@ -312,7 +316,7 @@
 }
 @media (min-width: 900px) and (max-height: 800px) {
   .is-animated .story-about {
-    top: 9%;
+    top: 0;
     right: 5%;
     width: 48%;
   }
@@ -324,5 +328,11 @@
     font-size: 16px;
     line-height: 1.65;
     margin-block: 12px;
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .is-animated .story-character {
+    width: 36vw;
+    height: 88%;
   }
 }
