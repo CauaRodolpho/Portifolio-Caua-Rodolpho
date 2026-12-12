@@ -1,0 +1,78 @@
+.skills-section {
+  width: min(1200px, calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: 100px;
+  scroll-margin-top: 30px;
+}
+.skills-section .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 60px;
+  margin-bottom: 48px;
+}
+.skills-section .section-heading h2 {
+  max-width: 620px;
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.skills-section .section-heading > p {
+  max-width: 335px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.skills-rows {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 45px;
+}
+.skills-rows > div {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.skills-rows h3 {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+.skills-rows p {
+  font-size: 16px;
+  line-height: 1.9;
+}
+.skills-rows span {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+@media (max-width: 899px) {
+  .skills-section {
+    width: calc(100% - 48px);
+    padding-block: 65px;
+  }
+  .skills-section .section-heading {
+    gap: 25px;
+  }
+  .skills-rows {
+    gap: 25px;
+  }
+}
+@media (max-width: 599px) {
+  .skills-section {
+    width: calc(100% - 40px);
+  }
+  .skills-section .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .skills-rows {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}

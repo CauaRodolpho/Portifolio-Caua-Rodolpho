@@ -1,0 +1,206 @@
+import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLanguage } from "@/components/language-provider";
+import "./story-scene.css";
+
+export function StoryScene({ start = true }: { start?: boolean }) {
+  const root = useRef<HTMLElement>(null);
+  const { language } = useLanguage();
+  const pt = language === "pt";
+
+  useEffect(() => {
+    if (!start) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const scene = root.current;
+    if (!scene) return;
+    const media = gsap.matchMedia();
+    media.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.from(".story-letter", {
+          yPercent: 70,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.045,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      },
+      root,
+    );
+    media.add(
+      "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const about = scene.querySelector<HTMLElement>(".story-about")!;
+        const intro = scene.querySelector<HTMLElement>(".story-intro")!;
+        scene.classList.add("is-animated");
+        gsap.set(about, { autoAlpha: 0, y: 36 });
+        about.inert = true;
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: scene,
+            start: "top top",
+            end: () => `+=${window.innerHeight * 1.65}`,
+            pin: true,
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const showingAbout = self.progress > 0.35;
+              about.inert = !showingAbout;
+              intro.inert = showingAbout;
+            },
+          },
+        });
+        timeline
+          .to(".story-intro", { autoAlpha: 0, y: -35, duration: 0.4 }, 0)
+          .to(
+            ".story-character",
+            {
+              x: () => -window.innerWidth * 0.23,
+              scale: 0.94,
+              duration: 0.65,
+              ease: "power1.inOut",
+            },
+            0,
+          )
+          .to(".story-shade", { opacity: 0.82, duration: 0.65 }, 0)
+          .to(about, { autoAlpha: 1, y: 0, duration: 0.42 }, 0.35)
+          .to({}, { duration: 0.4 });
+
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: document.getElementById("projects"),
+              start: "top bottom",
+              end: "top 35%",
+              scrub: 0.5,
+            },
+          })
+          .to(".story-exit", { opacity: 1, duration: 1, ease: "none" }, 0)
+          .to(".story-character", { autoAlpha: 0, y: -28, duration: 1 }, 0)
+          .to(about, { autoAlpha: 0, y: -24, duration: 1 }, 0);
+
+        // An anchor into a pinned scene needs its timeline position, not its DOM top.
+        const navigateAbout = () => {
+          if (window.location.hash !== "#about") return;
+          const trigger = timeline.scrollTrigger;
+          if (trigger)
+            window.scrollTo({
+              top: trigger.start + (trigger.end - trigger.start) * 0.78,
+              behavior: "instant",
+            });
+        };
+        const onAnchor = (event: MouseEvent) => {
+          const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+          if (!link) return;
+          const url = new URL(link.href, window.location.href);
+          if (url.pathname === window.location.pathname && url.hash === "#about") {
+            event.preventDefault();
+            event.stopPropagation();
+            link.blur();
+            window.history.pushState(null, "", "#about");
+            requestAnimationFrame(navigateAbout);
+          }
+        };
+        document.addEventListener("click", onAnchor, true);
+        window.addEventListener("hashchange", navigateAbout);
+        const frame = requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          navigateAbout();
+        });
+        const refresh = () => ScrollTrigger.refresh();
+        const images = Array.from(scene.querySelectorAll("img"));
+        images.forEach((image) => image.addEventListener("load", refresh));
+        return () => {
+          cancelAnimationFrame(frame);
+          document.removeEventListener("click", onAnchor, true);
+          window.removeEventListener("hashchange", navigateAbout);
+          images.forEach((image) => image.removeEventListener("load", refresh));
+          scene.classList.remove("is-animated");
+          about.inert = false;
+          intro.inert = false;
+        };
+      },
+      root,
+    );
+    return () => media.revert();
+  }, [start]);
+
+  return (
+    <section
+      id="profile"
+      className="story-scene"
+      ref={root}
+      aria-label={pt ? "Apresentação e sobre mim" : "Introduction and about me"}
+    >
+      <img
+        className="story-landscape"
+        src="/scene/aincrad-enhanced.png"
+        alt=""
+        width={1672}
+        height={941}
+        fetchPriority="high"
+      />
+      <div className="story-shade" aria-hidden="true" />
+      <div className="story-vignette" aria-hidden="true" />
+      <div className="story-exit" aria-hidden="true" />
+      <div className="story-character" aria-hidden="true">
+        <img src="/scene/character.png" alt="" width={1024} height={1536} fetchPriority="high" />
+      </div>
+      <div className="story-intro">
+        <div className="story-meta">
+          <span>{pt ? "Disponível para oportunidades" : "Available for opportunities"}</span>
+        </div>
+        <h1 className="story-name" aria-label="Cauã Rodolpho">
+          <span aria-hidden="true">
+            {Array.from("Cauã").map((letter, index) => (
+              <span className="story-letter" key={index}>
+                {letter}
+              </span>
+            ))}
+          </span>
+          <span aria-hidden="true">
+            {Array.from("Rodolpho").map((letter, index) => (
+              <span className="story-letter" key={index}>
+                {letter}
+              </span>
+            ))}
+          </span>
+        </h1>
+        <div className="story-role">
+          <span>{pt ? "Desenvolvedor front-end." : "Front-end developer."}</span>
+          <small>
+            {pt ? "Transformando ideias em interfaces." : "Turning ideas into interfaces."}
+          </small>
+        </div>
+        <a className="story-scroll" href="#about">
+          ↓ <span>{pt ? "Role para me conhecer" : "Scroll to get to know me"}</span>
+        </a>
+      </div>
+      <section className="story-about" id="about" aria-labelledby="story-about-title">
+        <span className="story-eyebrow">◆ {pt ? "Sobre mim" : "About me"}</span>
+        <h2 id="story-about-title">
+          {pt
+            ? "Curioso por natureza. Desenvolvedor na prática."
+            : "Curious by nature. A developer through practice."}
+        </h2>
+        <p>
+          {pt
+            ? "Sou o Cauã, desenvolvedor front-end e estudante de Análise e Desenvolvimento de Sistemas na UNINTER."
+            : "I’m Cauã, a front-end developer studying Systems Analysis and Development at UNINTER."}
+        </p>
+        <p>
+          {pt
+            ? "Comecei com HTML, CSS e JavaScript e avancei para React, TypeScript e Tailwind CSS. Nos projetos, pratico componentização, integração com APIs e interfaces responsivas."
+            : "I started with HTML, CSS and JavaScript, then moved into React, TypeScript and Tailwind CSS. My projects give me practice with components, API integration and responsive interfaces."}
+        </p>
+        <p>
+          {pt
+            ? "Concluí a Formação Node.js Fundamentals pela DIO e sigo estudando SQL e inglês. Busco minha primeira oportunidade para contribuir com um time e evoluir em direção ao desenvolvimento Full Stack."
+            : "I completed DIO’s Node.js Fundamentals program and continue studying SQL and English. I’m looking for my first opportunity to contribute to a team and grow into Full Stack development."}
+        </p>
+      </section>
+    </section>
+  );
+}

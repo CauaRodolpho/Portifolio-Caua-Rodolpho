@@ -1,0 +1,281 @@
+.story-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  background: #09121c;
+  color: #f2f5f8;
+  overflow: clip;
+  --scene-cyan: #40d5ef;
+}
+.story-letter {
+  display: inline-block;
+}
+.story-exit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--background);
+  opacity: 0;
+  pointer-events: none;
+}
+.story-scene::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 140px;
+  z-index: 5;
+  background: linear-gradient(transparent, var(--background));
+  pointer-events: none;
+}
+.story-scene.is-animated::before {
+  display: none;
+}
+.story-landscape,
+.story-shade,
+.story-vignette {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.story-landscape {
+  object-fit: cover;
+  object-position: center;
+  z-index: -4;
+}
+.story-shade {
+  background: #06101c;
+  opacity: 0.49;
+  z-index: -3;
+}
+.story-vignette {
+  background:
+    linear-gradient(0deg, #09121c 0%, transparent 32%, #04090f66 100%),
+    linear-gradient(90deg, #04090fbb, transparent 40%, #04090f77);
+  z-index: -2;
+}
+.story-intro {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  margin-inline: auto;
+  width: min(1440px, 92%);
+}
+.story-meta {
+  position: absolute;
+  top: max(104px, 12%);
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+.story-meta span:last-child {
+  color: #c7e4ed;
+}
+.story-name {
+  position: absolute;
+  inset: 17% 0 auto;
+  line-height: 0.92;
+  font-weight: 750;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 4;
+}
+.story-name > span:first-child {
+  display: block;
+  font-size: clamp(90px, 13.5vw, 205px);
+}
+.story-name > span:last-child {
+  position: relative;
+  z-index: 3;
+  display: block;
+  text-align: right;
+  margin-top: 6%;
+  font-size: clamp(58px, 7.2vw, 115px);
+}
+.story-character {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: min(38vw, 560px);
+  height: 84%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+.story-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.story-eyebrow {
+  color: #88d6eb;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.story-role {
+  position: absolute;
+  left: 2%;
+  bottom: 18%;
+  display: grid;
+  gap: 5px;
+  font-size: 17px;
+}
+.story-role small {
+  color: #b9cad8;
+  padding-left: 0;
+  font-size: 14px;
+}
+.story-scroll {
+  position: absolute;
+  left: 0;
+  bottom: 6%;
+  color: var(--scene-cyan);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  z-index: 4;
+}
+.story-scroll span {
+  color: #e3eaf2;
+  font-size: 12px;
+}
+.story-about {
+  position: relative;
+  z-index: 4;
+  margin: 0 8% 0 auto;
+  width: min(530px, 44%);
+  padding-block: 80px 140px;
+  scroll-margin-top: 110px;
+}
+.story-about h2 {
+  font-size: clamp(32px, 3.6vw, 56px);
+  line-height: 1.1;
+  margin: 20px 0 26px;
+  text-wrap: balance;
+}
+.story-about p {
+  color: #d1dce6;
+  line-height: 1.75;
+  font-size: 17px;
+  margin-block: 16px;
+}
+.story-scene.is-animated {
+  height: 100svh;
+  min-height: 0;
+}
+.is-animated .story-intro {
+  height: 100%;
+}
+.is-animated .story-about {
+  position: absolute;
+  top: 14%;
+  right: 8%;
+  margin: 0;
+  padding: 0;
+}
+.is-animated .story-character {
+  height: 84%;
+}
+.story-scene :focus-visible {
+  outline: 2px solid #81eafa;
+  outline-offset: 6px;
+}
+
+@media (max-width: 899px), (max-height: 599px) {
+  .story-intro {
+    height: 760px;
+    max-height: 1050px;
+    min-height: 650px;
+  }
+  .story-name {
+    top: 16%;
+  }
+  .story-name > span:first-child {
+    font-size: clamp(72px, 17vw, 145px);
+  }
+  .story-name > span:last-child {
+    font-size: clamp(40px, 10.5vw, 90px);
+    margin-top: 3%;
+  }
+  .story-meta {
+    top: 5%;
+    font-size: 8px;
+    gap: 12px;
+  }
+  .story-character {
+    width: 85%;
+    height: 590px;
+    top: 150px;
+    bottom: auto;
+  }
+  .story-role {
+    bottom: 12%;
+    font-size: 11px;
+    max-width: 45%;
+  }
+  .story-scroll {
+    bottom: 4%;
+  }
+  .story-about {
+    margin-inline: auto;
+    width: min(600px, 88%);
+    padding-block: 60px 90px;
+  }
+  .story-about h2 {
+    font-size: clamp(32px, 6vw, 46px);
+  }
+  .story-about p {
+    font-size: 16px;
+  }
+  .story-scene::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 700px 0 0;
+    background: linear-gradient(transparent, #09121cf2 90px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-character {
+    height: 690px;
+    top: 40px;
+    bottom: auto;
+  }
+  .story-about {
+    width: min(680px, 88%);
+    margin-inline: auto;
+    padding: 70px 0 100px;
+  }
+  .story-about::before {
+    content: "";
+    position: absolute;
+    inset: 0 -40px;
+    background: #09121ce8;
+    z-index: -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .story-character {
+    height: 540px;
+    top: 170px;
+  }
+  .story-role {
+    bottom: 11%;
+    max-width: none;
+    z-index: 4;
+    padding: 10px;
+    background: #09121cdd;
+    border-radius: 4px;
+  }
+  .story-scroll span {
+    font-size: 10px;
+  }
+}
