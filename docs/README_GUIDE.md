@@ -48,4 +48,8 @@ Uma landing page não precisa de uma seção sobre banco de dados. Um projeto se
 - A contribuição pessoal, as referências e o apoio de IA estão descritos com precisão?
 - A licença foi conferida e os créditos de materiais de terceiros foram preservados?
 
-O [README do portfólio](../README.md) é o primeiro exemplo preenchido desse padrão.
+O [README do portfólio](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho) é o primeiro exemplo preenchido desse padrão.
+
+## Roadmap e rastreabilidade
+
+Todo README deve ter a aplicação publicada e o link para `ROADMAP.md` no topo. Quando não existir deploy, declarar isso em vez de inventar uma URL. O roadmap registra ID, prioridade, implementação, aceite e dependências. Distinguir observação, hipótese, teste simulado e homologação real; não marcar recursos planejados como concluídos.

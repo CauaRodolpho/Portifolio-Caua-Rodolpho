@@ -12,7 +12,7 @@ Guia de uso: README_GUIDE.md, nesta pasta.
 
 **Estado:** [estudo / demonstração / beta / em produção / arquivado]
 
-[Demonstração](URL_DA_DEMONSTRACAO) · [Estudo de caso](URL_DO_ESTUDO) · [Reportar problema](URL_DAS_ISSUES)
+[Demonstração](URL_DA_DEMONSTRACAO) · [Estudo de caso](URL_DO_ESTUDO) · [Reportar problema](URL_DAS_ISSUES) · [Roadmap](ROADMAP.md)
 
 <!-- Remova links inexistentes. Código privado deve ser identificado explicitamente. -->
 
