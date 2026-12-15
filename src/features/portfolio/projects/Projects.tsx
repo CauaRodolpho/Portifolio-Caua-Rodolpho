@@ -371,10 +371,10 @@ const PROJECT_CONTEXT: Record<
   { category: string; categoryEn: string; role: string; roleEn: string }
 > = {
   "Ateliê AnaCraft": {
-    category: "Freelance · Vitrine demonstrativa",
-    categoryEn: "Freelance · Demo storefront",
-    role: "Front-end: catálogo, personalização e experiência de compra demonstrativa.",
-    roleEn: "Front-end: catalog, customization and demo shopping experience.",
+    category: "Freelance · Loja de encomendas",
+    categoryEn: "Freelance · Custom order store",
+    role: "Front-end: catálogo, personalização e integração com API de pedidos.",
+    roleEn: "Front-end: catalog, customization and order API integration.",
   },
   Lirias: {
     category: "Trabalho em equipe",
@@ -539,7 +539,13 @@ export function Projects() {
                               rel="noopener noreferrer"
                               className="text-sm hover:underline"
                             >
-                              {pt ? "Ver site" : "Visit site"}
+                              {item.title === "SnorksLife"
+                                ? pt
+                                  ? "Explorar demonstração"
+                                  : "Explore demo"
+                                : pt
+                                  ? "Ver site"
+                                  : "Visit site"}
                             </a>
                           )}
                           {!item.privateCode && (

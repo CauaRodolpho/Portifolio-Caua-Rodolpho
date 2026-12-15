@@ -423,24 +423,28 @@ export const PROJECTS: PortfolioProject[] = [
   {
     kind: "Main Quest",
     title: "Chronos",
-    tagline: "Aplicação web de produtividade e gestão inteligente de tempo integrada a IA.",
+    tagline: "Planejamento financeiro com simulação de renda, despesas e metas, apoiado por IA.",
     difficulty: "S",
     status: "In Development",
     tech: ["React", "TypeScript", "Tailwind CSS", "IA APIs (LLM Keys)"],
     architecture:
-      "Integração com serviços de IA, autenticação, fluxos assíncronos tipados e evolução planejada para proteger credenciais por uma camada de servidor.",
-    problem: "Rotinas e produtividade sem apoio inteligente para organizar o tempo.",
+      "Simulações financeiras no navegador, histórico local e integração com IA por uma API de servidor.",
+    problem: "Entender quanto guardar por mês e se uma meta cabe no orçamento disponível.",
     learnings:
       "Integração com LLMs, tratamento de estados assíncronos e importância de proteger credenciais fora do navegador.",
-    roadmap: ["Refino de UX do chat", "Automação de rotinas", "Sincronização multi-dispositivo"],
+    roadmap: [
+      "Refino de UX do chat",
+      "Comparação de cenários financeiros",
+      "Exportação de simulações",
+    ],
     highlights: [
-      "Organização de tarefas e rotinas",
-      "Gestão inteligente de tempo",
+      "Simulação de renda, despesas e dívidas",
+      "Cálculo mensal necessário para a meta",
       "Integração com serviços de Inteligência Artificial",
-      "Interface responsiva para acompanhamento da produtividade",
+      "Histórico local de simulações financeiras",
     ],
     origin:
-      "Criado para explorar como Inteligência Artificial pode apoiar a organização da rotina sem substituir o controle do usuário. A construção priorizou estados assíncronos tipados, interface responsiva e uma base preparada para mover credenciais sensíveis ao servidor.",
+      "Projeto de estudo de planejamento financeiro com IA: renda, despesas, dívidas e prazo ajudam a calcular o valor mensal da meta. As recomendações complementam os cálculos e não substituem orientação financeira profissional.",
     image: "/projects/chronos.webp",
     gradient: "linear-gradient(135deg, oklch(0.3 0.09 235), oklch(0.72 0.15 205))",
     github: "https://github.com/CauaRodolpho/Chronos.ia",
@@ -553,9 +557,9 @@ export const PROJECTS: PortfolioProject[] = [
     kind: "Main Quest",
     title: "Ateliê AnaCraft",
     privateCode: true,
-    tagline: "Loja demonstrativa de artesanato personalizado, do catálogo ao checkout.",
+    tagline: "Loja de artesanato personalizado com catálogo, pacotes e envio de pedidos.",
     description:
-      "Aplicação Front-End de e-commerce com busca, favoritos, carrinho, personalização de produtos e confirmação de compra demonstrativa.",
+      "E-commerce com busca, favoritos, carrinho e personalização, conectado a uma API de catálogo e pedidos.",
     difficulty: "S",
     status: "Online",
     tech: [
@@ -569,13 +573,13 @@ export const PROJECTS: PortfolioProject[] = [
       "LocalStorage",
     ],
     architecture:
-      "Rotas com React Router, Context API para carrinho e favoritos e persistência local no navegador.",
+      "React Router e Context API no front-end, persistência local da sacola e integração com API de catálogo e pedidos.",
     problem:
       "Apresentar um fluxo de compra personalizado para produtos artesanais em telas de computador e celular.",
     learnings:
       "Estado compartilhado, carrinho que diferencia personalizações, filtros na URL, imagens responsivas e acessibilidade.",
     roadmap: [
-      "Conectar API e banco de dados",
+      "Ampliar testes do fluxo de pedidos",
       "Implementar autenticação",
       "Integrar pagamento e frete",
     ],
@@ -583,10 +587,10 @@ export const PROJECTS: PortfolioProject[] = [
       "Catálogo, busca e filtros por categoria",
       "Personalização de produtos e favoritos",
       "Carrinho que separa itens com opções diferentes",
-      "Checkout demonstrativo com confirmação do pedido",
+      "Checkout com envio do pedido à API",
     ],
     origin:
-      "Criado como uma vitrine demonstrativa para um ateliê de produtos personalizados. O desenvolvimento reuniu catálogo, busca, favoritos, personalização, carrinho e checkout em uma experiência responsiva com animações GSAP.",
+      "Criado para um ateliê de produtos personalizados, reunindo catálogo, favoritos, personalização e carrinho, com integração para registrar pedidos. Pagamento e frete seguem as condições comerciais do ateliê.",
     image: "/projects/4k/anacraft-devices.webp",
     imageFit: "contain",
     gallery: [

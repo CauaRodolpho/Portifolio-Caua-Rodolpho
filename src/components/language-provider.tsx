@@ -5,6 +5,29 @@ export type Language = "pt" | "en";
 const STORAGE_KEY = "portfolio:language";
 
 const translations: Record<string, string> = {
+  "Planejamento financeiro com simulação de renda, despesas e metas, apoiado por IA.":
+    "Financial planning with income, expense and goal simulations, supported by AI.",
+  "Simulações financeiras no navegador, histórico local e integração com IA por uma API de servidor.":
+    "Browser-based financial simulations, local history and AI integration through a server API.",
+  "Entender quanto guardar por mês e se uma meta cabe no orçamento disponível.":
+    "Understand how much to save monthly and whether a goal fits the available budget.",
+  "Simulação de renda, despesas e dívidas": "Income, expense and debt simulation",
+  "Cálculo mensal necessário para a meta": "Monthly savings required for a goal",
+  "Histórico local de simulações financeiras": "Local history of financial simulations",
+  "Comparação de cenários financeiros": "Financial scenario comparison",
+  "Exportação de simulações": "Simulation export",
+  "Loja de artesanato personalizado com catálogo, pacotes e envio de pedidos.":
+    "Personalized crafts store with a catalog, bundles and order submission.",
+  "E-commerce com busca, favoritos, carrinho e personalização, conectado a uma API de catálogo e pedidos.":
+    "E-commerce with search, favorites, cart and customization, connected to a catalog and orders API.",
+  "React Router e Context API no front-end, persistência local da sacola e integração com API de catálogo e pedidos.":
+    "React Router and Context API on the front end, locally persisted cart and catalog and order API integration.",
+  "Ampliar testes do fluxo de pedidos": "Expand order-flow tests",
+  "Checkout com envio do pedido à API": "Checkout with order submission to the API",
+  "Projeto de estudo de planejamento financeiro com IA: renda, despesas, dívidas e prazo ajudam a calcular o valor mensal da meta. As recomendações complementam os cálculos e não substituem orientação financeira profissional.":
+    "A financial-planning study project using AI: income, expenses, debt and deadlines determine the monthly savings goal. Recommendations complement the calculations and do not replace professional financial advice.",
+  "Criado para um ateliê de produtos personalizados, reunindo catálogo, favoritos, personalização e carrinho, com integração para registrar pedidos. Pagamento e frete seguem as condições comerciais do ateliê.":
+    "Built for a personalized crafts studio, combining catalog, favorites, customization and cart with order registration. Payment and shipping follow the studio’s commercial terms.",
   Início: "Home",
   Sobre: "About",
   Projetos: "Projects",

@@ -1,6 +1,6 @@
 # Roadmap — Portfólio
 
-**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** planejado; documentação não equivale à implementação.
+**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
 [Aplicação na Vercel](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
 
@@ -40,7 +40,7 @@ Fazer cada apresentação corresponder à versão realmente publicada e manter d
 
 - [ ] Implementação e validação pendentes.
 - **Como implementar:** Aplicar a ordem do README_GUIDE e manter roadmaps com ID, dependência, implementação e aceite; conferir imagens e scripts existentes.
-- **Aceite:** Todo projeto publicado possui Vercel, limite da demo e link de roadmap no topo; não há comandos ou testes inexistentes.
+- **Aceite:** Todo projeto publicado possui Vercel e limite da demo; o roadmap fica separado do README conforme solicitado; não há comandos ou testes inexistentes.
 - **Dependências:** Usar o padrão também em projetos futuros, adaptando seções técnicas.
 
 ### P06 · P2 — Evidências e ciclo de release
@@ -78,3 +78,13 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 `npm run check`; revisar links e galeria em navegador, além de mobile físico. Validar as alterações de conteúdo nos dois idiomas.
 
 Os comandos foram conferidos nos manifests. Esta rodada documental não executou novamente builds e suítes de todas as aplicações.
+
+## Execução de 14/12/2026
+
+Cases Chronos financeiro e AnaCraft com API corrigidos em PT/EN; CTA da demo explícito; hero preservada.
+
+Lint, TypeScript, 6 testes e build passaram.
+
+Galeria/toque, zoom e matriz completa precisam de homologação física. Não houve alteração do README de perfil GitHub.
+
+Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.

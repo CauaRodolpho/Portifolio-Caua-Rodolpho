@@ -45,7 +45,7 @@ A apresentação combina um cenário inspirado em Sword Art Online com uma compo
 
 | Projeto         | O que apresenta                                                                           | Demonstração                                                       |
 | --------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Ateliê AnaCraft | Catálogo, personalização e fluxo de compra demonstrativo para produtos artesanais.        | [Abrir loja](https://loja-atelie-phi.vercel.app/)                  |
+| Ateliê AnaCraft | Catálogo, personalização e registro de encomendas por API, sem pagamento online.          | [Abrir loja](https://loja-atelie-phi.vercel.app/)                  |
 | SnorksLife      | Organizador pessoal em beta; idealização e evolução com desenvolvimento assistido por IA. | [Explorar demonstração](https://lifetracker-ruddy.vercel.app/demo) |
 | AuthFlow        | Autenticação e gestão de usuários fictícios em uma aplicação Full Stack.                  | [Acessar demo](https://authflow-web-pink.vercel.app/)              |
 | ApexMetrics     | Informações de Fórmula 1, integração com APIs e visualização de dados.                    | [Explorar painel](https://fullstack-formula1.vercel.app/)          |
