@@ -6,7 +6,7 @@
 
 Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação.
 
-[**Aplicação na Vercel**](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [Roadmap](ROADMAP.md) · [Plano de todos os projetos](docs/PROJECTS-ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md)
+[**Aplicação na Vercel**](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![React](https://img.shields.io/badge/React-19-149eca?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square)
