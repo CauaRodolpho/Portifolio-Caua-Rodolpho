@@ -376,12 +376,6 @@ const PROJECT_CONTEXT: Record<
     role: "Front-end: catálogo, personalização e integração com API de pedidos.",
     roleEn: "Front-end: catalog, customization and order API integration.",
   },
-  Lirias: {
-    category: "Trabalho em equipe",
-    categoryEn: "Team project",
-    role: "Front-end: componentes, consistência visual e fluxos de configuração de VPS.",
-    roleEn: "Front-end: components, visual consistency and VPS configuration flows.",
-  },
   SnorksLife: {
     category: "Produto próprio · Beta",
     categoryEn: "Personal product · Beta",
@@ -479,13 +473,7 @@ export function Projects() {
                         >
                           <img
                             src={item.image}
-                            alt={
-                              item.title === "Lirias"
-                                ? pt
-                                  ? "Lirias: versão anterior da interface"
-                                  : "Lirias: earlier interface version"
-                                : `Interface · ${item.title}`
-                            }
+                            alt={`Interface · ${item.title}`}
                             loading="lazy"
                             className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
                           />

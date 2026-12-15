@@ -3,12 +3,11 @@ import { PROJECTS } from "@/data/portfolio";
 
 describe("portfolio project data", () => {
   it("keeps the curated projects and experiences", () => {
-    expect(PROJECTS).toHaveLength(7);
-    expect(PROJECTS.map((project) => project.title)).toContain("Lirias");
+    expect(PROJECTS).toHaveLength(6);
   });
 
   it("marks confidential source repositories as private", () => {
-    for (const title of ["SnorksLife", "Ateliê AnaCraft", "Lirias"]) {
+    for (const title of ["SnorksLife", "Ateliê AnaCraft"]) {
       expect(PROJECTS.find((project) => project.title === title)?.privateCode).toBe(true);
     }
   });

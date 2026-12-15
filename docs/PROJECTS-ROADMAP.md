@@ -53,4 +53,4 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 
 ## Escopo
 
-Os seis aplicativos publicados e o portfólio recebem README, modelo/guia e roadmap. LIRIAS 2.0 não foi incluído: não aparece na interface publicada observada nem tem Vercel dessa versão confirmada. O README do perfil pessoal do GitHub não foi alterado.
+Os seis aplicativos publicados e o portfólio recebem README, modelo/guia e roadmap. O README do perfil pessoal do GitHub não foi alterado.
