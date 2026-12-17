@@ -20,6 +20,7 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { PROJECTS } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { responsiveProjectImage } from "@/lib/images";
 
 type Project = (typeof PROJECTS)[number];
 
@@ -180,7 +181,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 {activeSlide && (
                   <div ref={visual} className="absolute inset-0">
                     <img
-                      src={activeSlide.src}
+                      {...responsiveProjectImage(activeSlide.src)}
+                      sizes="(min-width: 1024px) 70vw, 100vw"
                       draggable={false}
                       alt={`${activeSlide.label} — ${project.title}`}
                       className={`absolute inset-0 size-full ${(activeSlide.fit ?? project.imageFit) === "contain" ? "object-contain" : "object-cover"}`}
@@ -472,9 +474,11 @@ export function Projects() {
                           className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           <img
-                            src={item.image}
+                            {...responsiveProjectImage(item.image)}
+                            sizes="(min-width: 768px) 50vw, 100vw"
                             alt={`Interface · ${item.title}`}
                             loading="lazy"
+                            decoding="async"
                             className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
                           />
                         </button>

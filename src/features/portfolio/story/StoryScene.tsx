@@ -232,7 +232,9 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     >
       <img
         className="story-landscape"
-        src="/scene/aincrad-enhanced.png"
+        src="/scene/aincrad-enhanced-1672.webp"
+        srcSet="/scene/aincrad-enhanced-960.webp 960w, /scene/aincrad-enhanced-1672.webp 1672w"
+        sizes="100vw"
         alt=""
         width={1672}
         height={941}
@@ -242,7 +244,15 @@ export function StoryScene({ start = true }: { start?: boolean }) {
       <div className="story-vignette" aria-hidden="true" />
       <div className="story-exit" aria-hidden="true" />
       <div className="story-character" aria-hidden="true">
-        <img src="/scene/character.png" alt="" width={1024} height={1536} fetchPriority="high" />
+        <img
+          src="/scene/character-1024.webp"
+          srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
+          sizes="(min-width: 768px) 38vw, 90vw"
+          alt=""
+          width={1024}
+          height={1536}
+          fetchPriority="high"
+        />
       </div>
       <div className="story-intro">
         <div className="story-meta">
