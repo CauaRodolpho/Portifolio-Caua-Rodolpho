@@ -78,7 +78,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior com projetos em React, TypeScript, Next.js e Tailwind CSS.",
+          "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior com projetos em React, TypeScript, Node.js e Tailwind CSS.",
       },
       { name: "author", content: "Cauã da Silva Rodolpho" },
       { property: "og:title", content: "Cauã Rodolpho — Desenvolvedor Front-End Júnior" },

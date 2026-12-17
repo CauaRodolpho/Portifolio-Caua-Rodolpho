@@ -32,24 +32,10 @@ const translations: Record<string, string> = {
   Sobre: "About",
   Projetos: "Projects",
   Habilidades: "Skills",
-  Jornada: "Journey",
-  Certificações: "Certifications",
   Contato: "Contact",
   "Desenvolvedor Front-End Júnior": "Junior Front-End Developer",
-  "React · TypeScript · Experiências digitais": "React · TypeScript · Digital experiences",
   "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, Next.js, TypeScript e Tailwind CSS.":
     "Front-End Developer focused on creating modern, responsive, high-performance interfaces using React, Next.js, TypeScript, and Tailwind CSS.",
-  "Busco minha primeira oportunidade para contribuir com produtos reais e evoluir junto a um time de tecnologia.":
-    "I am seeking my first opportunity to contribute to real products and grow alongside a technology team.",
-  "Ver projetos": "View projects",
-  "Baixar currículo": "Download résumé",
-  "Resumo de habilidades": "Skills overview",
-  Praticando: "Practicing",
-  Estudando: "Learning",
-  "Ver todas as habilidades": "View all skills",
-  "Projetos em destaque": "Featured projects",
-  "Autenticação e gestão Full Stack": "Full Stack authentication and user management",
-  "Produtividade integrada à IA": "AI-powered productivity",
   "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.":
     "Formula 1 data with standings, a race calendar, and freely selected driver comparisons.",
   "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.":
@@ -71,88 +57,16 @@ const translations: Record<string, string> = {
     "Data validation and partial failure handling",
   "Projeto independente para praticar Angular e integração Full Stack com dados esportivos. A evolução reuniu API própria, fontes externas, análises de resultados, testes e publicação na Vercel.":
     "An independent project to practice Angular and Full Stack integration with sports data. Its development brought together a custom API, external sources, result analysis, tests, and Vercel deployment.",
-  "Pilotos e classificação": "Drivers and standings",
-  "Calendário e circuitos": "Calendar and circuits",
-  "Dashboards personalizáveis": "Customizable dashboards",
-  "Explorar projetos": "Explore projects",
   "Disponível para oportunidades": "Available for opportunities",
-  Localização: "Location",
-  "Foco atual": "Current focus",
-  "Continue explorando": "Keep exploring",
-  "LOG 01 · Origem": "LOG 01 · Origin",
-  "A história por trás do código": "The story behind the code",
-  "Uma trajetória construída com curiosidade, prática constante e projetos que mostram cada etapa da minha evolução.":
-    "A journey built through curiosity, consistent practice, and projects that reflect every stage of my growth.",
-  "Minha jornada em prática": "My journey in practice",
-  "Base do Front-End": "Front-End foundation",
-  "Comecei com HTML, CSS e JavaScript, desenvolvendo páginas responsivas e aprendendo sobre estrutura semântica, estilização, DOM, eventos e consumo de APIs.":
-    "I started with HTML, CSS, and JavaScript, building responsive pages and learning semantic structure, styling, the DOM, events, and API consumption.",
-  "Interfaces com React": "Interfaces with React",
-  "Avancei para React, TypeScript e Tailwind CSS, praticando componentização, tipagem, gerenciamento de estados e organização de interfaces modernas e acessíveis.":
-    "I progressed to React, TypeScript, and Tailwind CSS, practicing component architecture, typing, state management, and the organization of modern, accessible interfaces.",
-  "Projetos que marcaram a evolução": "Projects that shaped my growth",
-  "O AuthFlow ampliou minha experiência com integração Full Stack. Com ApexMetrics, FlowTask e Ateliê AnaCraft, pratiquei diferentes desafios de arquitetura, dados e experiência Front-End.":
-    "AuthFlow expanded my experience with Full Stack integration. With ApexMetrics, FlowTask, and Ateliê AnaCraft, I practiced different challenges in architecture, data, and Front-End experience.",
-  "Aprendizado atual": "Current learning",
-  "Concluí a Formação Node.js Fundamentals pela DIO. Atualmente curso Análise e Desenvolvimento de Sistemas na UNINTER, a Formação SQL Database Specialist e inglês aplicado à tecnologia.":
-    "I completed the Node.js Fundamentals Program at DIO. I am currently studying Systems Analysis and Development at UNINTER, the SQL Database Specialist Program, and English for technology.",
-  "Direção profissional": "Professional direction",
-  "Meu foco atual é consolidar minha base em Front-End e conquistar minha primeira oportunidade na área. No longo prazo, quero evoluir como Desenvolvedor Full Stack, ampliando meus conhecimentos em back-end, APIs e bancos de dados.":
-    "My current focus is to consolidate my Front-End foundation and earn my first opportunity in the field. In the long term, I aim to grow as a Full Stack Developer by expanding my knowledge of back-end development, APIs, and databases.",
-  "Espaço reservado para a foto de Cauã Rodolpho": "Reserved space for Cauã Rodolpho's photo",
-  "Disponível para oportunidades e projetos freelance":
-    "Available for opportunities and freelance projects",
-  "Transformo estudo, curiosidade e prática em interfaces úteis, modernas e bem construídas.":
-    "I turn study, curiosity, and practice into useful, modern, well-crafted interfaces.",
-  "Linguagens no GitHub": "Languages on GitHub",
-  "Abrir perfil de Cauã Rodolpho no GitHub": "Open Cauã Rodolpho's GitHub profile",
-  Perfil: "Profile",
-  "Sincronizado com repositórios públicos": "Synced with public repositories",
-  "Consultando GitHub...": "Checking GitHub...",
-  "Exibindo dados locais de segurança": "Showing local fallback data",
-  "Indicadores do perfil": "Profile metrics",
-  "Repositórios públicos": "Public repositories",
-  Seguidores: "Followers",
-  "Projetos analisados": "Projects analyzed",
-  "Fonte dos dados": "Data source",
-  "Projetos principais": "Main projects",
   Tecnologias: "Technologies",
-  Objetivo: "Goal",
-  "1ª vaga": "First role",
-  "1a+": "1y+",
-  "1a": "1y",
   Outras: "Other",
-  "P03 · Registro de projetos": "P03 · Project log",
-  "Missões em andamento": "Active missions",
-  "AuthFlow é meu projeto Full Stack de destaque. ApexMetrics demonstra integração de APIs, enquanto FlowTask e Ateliê AnaCraft exploram aplicações de Front-End, enquanto Chronos amplia meu contato com produtividade e integrações de IA.":
-    "AuthFlow is my flagship Full Stack project. ApexMetrics demonstrates API integration, while FlowTask and Ateliê AnaCraft explore Front-End applications, while Chronos expands my experience with productivity and AI integrations.",
-  "Projetos sincronizados com o GitHub": "Projects synced with GitHub",
-  "Sincronizando projetos...": "Syncing projects...",
-  "Dados locais ativos": "Local data active",
-  "Captura de tela do projeto": "Project screenshot",
-  "Acesso demo disponível": "Demo access available",
-  estrelas: "stars",
-  "Atualizado em": "Updated",
-  "Funcionalidades em destaque": "Featured capabilities",
   Arquitetura: "Architecture",
-  "Problema resolvido": "Problem solved",
-  Aprendizados: "Key learnings",
-  "Origem e evolução": "Origin and evolution",
-  "Aula base - Front-End": "Front-End foundation lesson",
-  "Aula base - Back-End": "Back-End foundation lesson",
-  "Ver projeto": "View project",
   "Ver demonstração": "View demo",
   "Ver código": "View code",
-  Repositório: "Repository",
-  "Status da API": "API status",
-  "Abrir demonstração do projeto": "Open project demo",
-  "Abrir repositório do projeto": "Open project repository",
-  "Consultar status da API do projeto": "Check project API status",
-  "Main Quest": "Main Quest",
-  "Side Quest": "Side Quest",
   Online: "Online",
-  "In Development": "In Development",
-  Completed: "Completed",
+  "Em desenvolvimento": "In development",
+  "Beta público": "Public beta",
+  "API de LLM": "LLM API",
   "Autenticação e gestão de usuários com acesso demo, sessões JWT e painel CRUD integrado ao MongoDB.":
     "User authentication and management with demo access, JWT sessions, and a CRUD dashboard integrated with MongoDB.",
   "Aplicação Full Stack para autenticação e gerenciamento de usuários fictícios, com login, criação de conta, rotas protegidas e integração completa entre front-end, API e banco de dados.":
@@ -175,209 +89,22 @@ const translations: Record<string, string> = {
   "Layout responsivo, animações e cena Spline 3D":
     "Responsive layout, animations, and a Spline 3D scene",
   "Front-end, API e MongoDB publicados na Vercel": "Front end, API, and MongoDB deployed on Vercel",
-  "Iniciado a partir de aulas gratuitas do DevClub sobre Front-End e Back-End e ampliado por mim com novo design, TypeScript, autenticação, acesso demo, JWT, bcrypt, Zod, proteção de rotas, dashboard, animações, Spline 3D, responsividade e deploy. Usei Inteligência Artificial como apoio em planejamento, revisão e resolução de problemas.":
-    "Started from free DevClub Front-End and Back-End lessons, then substantially expanded by me with a new design, TypeScript, authentication, demo access, JWT, bcrypt, Zod, protected routes, a dashboard, animations, Spline 3D, responsiveness, and deployment. I used Artificial Intelligence as a support tool for planning, review, and problem-solving.",
-  "Aplicação web de produtividade e gestão inteligente de tempo integrada a IA.":
-    "Web application for productivity and intelligent time management powered by AI.",
-  "Integração com serviços de IA, autenticação, fluxos assíncronos tipados e evolução planejada para proteger credenciais por uma camada de servidor.":
-    "Integration with AI services, authentication, typed asynchronous flows, and a planned server layer to protect credentials.",
-  "Rotinas e produtividade sem apoio inteligente para organizar o tempo.":
-    "Routines and productivity without intelligent support for organizing time.",
   "Integração com LLMs, tratamento de estados assíncronos e importância de proteger credenciais fora do navegador.":
     "LLM integration, asynchronous state handling, and the importance of keeping credentials outside the browser.",
   "Refino de UX do chat": "Chat UX refinement",
-  "Automação de rotinas": "Routine automation",
-  "Sincronização multi-dispositivo": "Cross-device synchronization",
-  "Organização de tarefas e rotinas": "Task and routine organization",
-  "Gestão inteligente de tempo": "Intelligent time management",
   "Integração com serviços de Inteligência Artificial":
     "Integration with Artificial Intelligence services",
-  "Interface responsiva para acompanhamento da produtividade":
-    "Responsive interface for productivity tracking",
-  "Plataforma de gerenciamento de serviços em nuvem com foco em System Design Front-end.":
-    "Cloud service management platform focused on Front-End System Design.",
-  "Desacoplamento de camadas, componentes genéricos reutilizáveis e gerenciamento eficiente de estado.":
-    "Decoupled layers, reusable generic components, and efficient state management.",
-  "Dashboards de infraestrutura em nuvem pouco escaláveis e difíceis de manter.":
-    "Cloud infrastructure dashboards that are hard to scale and maintain.",
-  "Arquitetura modular escalável e layout responsivo para dashboards de alta performance.":
-    "Scalable modular architecture and responsive layouts for high-performance dashboards.",
-  "Novas seções da Home": "New home page sections",
-  "Seção de planos": "Plans section",
-  "Prévia do dashboard": "Dashboard preview",
-  "P04 · Árvore de habilidades": "P04 · Skill tree",
-  "Painel de habilidades": "Skills dashboard",
-  "Cada tecnologia é um nó da árvore: nível, tempo de treino e status de domínio.":
-    "Each technology is a node in the tree: level, practice time, and proficiency status.",
-  Consolidado: "Consolidated",
-  "Em progresso": "In progress",
-  "Semântica, acessibilidade e estrutura sólida.": "Semantics, accessibility, and solid structure.",
-  "Layout moderno, responsividade e motion.": "Modern layout, responsiveness, and motion.",
-  "ES moderno, assincronia e manipulação de dados.":
-    "Modern JavaScript, asynchronous flows, and data handling.",
-  "Tipagem estática, generics e segurança de contrato.":
-    "Static typing, generics, and contract safety.",
-  "Componentização, estado e composição de UI.":
-    "Component architecture, state, and UI composition.",
-  "Rotas, renderização híbrida e otimização.": "Routing, hybrid rendering, and optimization.",
-  "Componentes, templates, serviços e arquitetura de aplicações.":
-    "Components, templates, services, and application architecture.",
-  "Design tokens e sistemas visuais consistentes.": "Design tokens and consistent visual systems.",
-  "Estilização com escopo de componente.": "Component-scoped styling.",
-  "Timelines, ScrollTrigger e motion com propósito.":
-    "Timelines, ScrollTrigger, and purposeful motion.",
-  "Versionamento, branches e colaboração.": "Version control, branches, and collaboration.",
-  "Ferramentas de IA": "AI Tools",
-  "Assistência de código, sugestões e apoio à produtividade.":
-    "Code assistance, suggestions, and productivity support.",
-  "Planejamento, implementação, revisão e resolução de problemas.":
-    "Planning, implementation, review, and problem-solving.",
-  "Análise de código, documentação e apoio na tomada de decisões.":
-    "Code analysis, documentation, and decision-making support.",
-  "Pesquisa, ideação e apoio em tarefas de desenvolvimento.":
-    "Research, ideation, and support for development tasks.",
-  "Ferramenta de IA para apoio ao desenvolvimento": "AI tool supporting the development workflow",
-  "de estudo e prática": "of study and practice",
-  "P05 · Progressão": "P05 · Progression",
-  "Linha de evolução": "Growth timeline",
-  "Minha evolução dos fundamentos aos projetos atuais, construindo o caminho para a primeira oportunidade como Desenvolvedor Front-End.":
-    "My progress from the fundamentals to current projects, building the path toward my first opportunity as a Front-End Developer.",
-  "Próxima missão": "Next mission",
-  "Nível atual": "Current level",
-  Etapa: "Stage",
-  Fundamentos: "Fundamentals",
-  "HTML, CSS, semântica, responsividade e acessibilidade.":
-    "HTML, CSS, semantics, responsiveness, and accessibility.",
-  "Formação JavaScript Developer": "JavaScript Developer Program",
-  "Conclusão da formação da DIO com foco em DOM, eventos, assincronicidade, orientação a objetos e consumo de APIs REST.":
-    "Completed the DIO program focused on the DOM, events, asynchronous programming, object-oriented programming, and REST API consumption.",
-  "Fevereiro de 2026": "February 2026",
-  "Aprofundamento em componentes, estados, consumo de APIs e construção de interfaces modernas com React.":
-    "Deeper study of components, state, API consumption, and modern interface development with React.",
-  "Junho de 2026": "June 2026",
-  "Bootcamp da DIO com React, TypeScript e aplicação de Inteligência Artificial em um projeto prático.":
-    "DIO bootcamp covering React, TypeScript, and the application of Artificial Intelligence in a practical project.",
-  "Agosto de 2026": "August 2026",
-  "Conclusão da formação em TypeScript, arquitetura de aplicações e fundamentos de desenvolvimento front-end e back-end.":
-    "Completed the program in TypeScript, application architecture, and front-end and back-end development foundations.",
-  "Setembro de 2026": "September 2026",
-  "Projetos práticos": "Practical projects",
-  "AuthFlow, ApexMetrics, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.":
-    "AuthFlow, ApexMetrics, FlowTask, and Ateliê AnaCraft turned study into real deliverables.",
-  "IA como ferramenta de desenvolvimento": "AI as a development tool",
-  "Conclusão da Formação GitHub Copilot e evolução no uso de GitHub Copilot, ChatGPT/Codex, Claude e Gemini para estudar, planejar, revisar código e resolver problemas.":
-    "Completed the GitHub Copilot Program and advanced my use of GitHub Copilot, ChatGPT/Codex, Claude, and Gemini for learning, planning, code review, and problem-solving.",
-  "Outubro de 2026": "October 2026",
-  "Node.js e visão Full Stack": "Node.js and a Full Stack perspective",
-  "Graduação em ADS, Formação Node.js Fundamentals e evolução contínua no inglês técnico.":
-    "A Systems Analysis and Development degree, the Node.js Fundamentals Program, and continuous progress in technical English.",
-  "Primeira oportunidade Front-End Júnior": "First Junior Front-End opportunity",
-  "Aplicar o aprendizado em produtos reais e evoluir junto a um time de tecnologia.":
-    "Apply my knowledge to real products and grow alongside a technology team.",
-  "Próximo objetivo": "Next goal",
-  "P06 · Conquistas": "P06 · Achievements",
-  "Cursos e certificações": "Courses and certifications",
-  "Formações que registram minha evolução em JavaScript, React, Inteligência Artificial e desenvolvimento de projetos.":
-    "Programs that document my growth in JavaScript, React, Artificial Intelligence, and project development.",
-  "Certificação concluída": "Certification completed",
-  "Concluída em": "Completed in",
-  "Formação acadêmica": "Academic education",
-  "Graduação que estou cursando atualmente.": "My current degree program.",
-  "Tecnologia em Análise e Desenvolvimento de Sistemas":
-    "Technology in Systems Analysis and Development",
-  "Graduação voltada ao desenvolvimento de software, análise de sistemas e fundamentos de tecnologia.":
-    "A degree focused on software development, systems analysis, and technology foundations.",
-  "Outubro de 2026 — previsão de conclusão em 2029": "October 2026 — expected graduation in 2029",
-  "Formações em andamento": "Programs in progress",
-  "Conhecimentos que estou desenvolvendo atualmente.": "Knowledge I am currently developing.",
-  "Em andamento": "In progress",
-  "Formação em React Front-End com aplicação de Inteligência Artificial.":
-    "React Front-End training with applied Artificial Intelligence.",
-  "Componentização e desenvolvimento de interfaces com React.":
-    "Component architecture and interface development with React.",
-  "Fundamentos, DOM, assincronicidade e consumo de APIs.":
-    "Fundamentals, the DOM, asynchronous programming, and API consumption.",
-  "Formação TypeScript Fullstack Developer": "TypeScript Fullstack Developer Program",
-  "Formação GitHub Copilot": "GitHub Copilot Program",
-  "Formação Angular Developer": "Angular Developer Program",
   "Formação Node.js Fundamentals": "Node.js Fundamentals Program",
-  "Formação SQL Database Specialist": "SQL Database Specialist Program",
-  "Banco de dados": "Databases",
-  "SQL e bancos de dados relacionais": "SQL and relational databases",
-  "Conclusão da Formação Node.js Fundamentals pela DIO, fortalecendo a base de desenvolvimento back-end.":
-    "Completed DIO's Node.js Fundamentals Program, strengthening my back-end development foundations.",
-  "Formação SQL Database Specialist em andamento, com estudos em SQL, MySQL e modelagem de dados, junto à graduação em ADS e ao inglês técnico.":
-    "SQL Database Specialist Program in progress, studying SQL, MySQL, and data modeling alongside my degree and technical English.",
-  "Fundamentos de Node.js, módulos, npm e programação assíncrona aplicados em desafios práticos.":
-    "Node.js fundamentals, modules, npm, and asynchronous programming applied in practical challenges.",
-  "Em estudo desde novembro de 2026: SQL, MySQL, modelagem relacional, consultas, transações e recuperação de dados.":
-    "Studying since November 2026: SQL, MySQL, relational modeling, queries, transactions, and data recovery.",
-  "TypeScript, arquitetura de aplicações, front-end e fundamentos de back-end.":
-    "TypeScript, application architecture, front-end development, and back-end foundations.",
-  "Uso do GitHub Copilot como apoio ao desenvolvimento, revisão e produtividade.":
-    "Using GitHub Copilot to support development, code review, and productivity.",
-  "Imersão prática em desenvolvimento Front-End e construção de projetos.":
-    "Practical immersion in Front-End development and project building.",
-  "Arquitetura web e aplicação de Inteligência Artificial no desenvolvimento.":
-    "Web architecture and the application of Artificial Intelligence in development.",
-  "Desenvolvimento de projetos com foco em interface, animações e apresentação visual.":
-    "Project development focused on interfaces, animations, and visual presentation.",
-  "Formação técnica": "Technical training",
-  Inglês: "English",
-  "Inglês para tecnologia": "English for technology",
-  "Desenvolvimento de aplicações com Angular, TypeScript, componentes, serviços e rotas.":
-    "Application development with Angular, TypeScript, components, services, and routing.",
-  "Conclusão da formação da DIO com estudos em Angular, TypeScript, componentes, serviços, rotas e arquitetura de aplicações.":
-    "Completed the DIO program covering Angular, TypeScript, components, services, routing, and application architecture.",
-  "Formação em Angular, TypeScript, componentes, serviços, rotas e arquitetura de aplicações.":
-    "A program covering Angular, TypeScript, components, services, routing, and application architecture.",
-  "Fundamentos de Node.js, criação de APIs, módulos, desenvolvimento assíncrono e organização de aplicações back-end.":
-    "Node.js fundamentals, API development, modules, asynchronous programming, and back-end application organization.",
-  "Back-end": "Back-end",
-  "Curso de inglês com desenvolvimento progressivo de leitura, escrita, compreensão auditiva e comunicação.":
-    "English course with progressive development of reading, writing, listening comprehension, and communication.",
-  "Inglês aplicado à tecnologia, com foco em listening, speaking, reading e writing para entrevistas e ambientes profissionais.":
-    "English for technology focused on listening, speaking, reading, and writing for interviews and professional environments.",
-  "P07 · Comunicação": "P07 · Communication",
-  "Canal de comunicação aberto": "Open communication channel",
-  "Aberto a oportunidades Front-End, colaborações e novos projetos freelance.":
-    "Open to Front-End opportunities, collaborations, and new freelance projects.",
-  "aceitando missões": "accepting missions",
-  "Vamos construir algo que": "Let's build something that",
-  dure: "lasts",
-  "Disponível para oportunidades e projetos freelance. Desenvolvo landing pages, sites institucionais e interfaces responsivas, transformando ideias em experiências digitais modernas e funcionais.":
-    "Available for opportunities and freelance projects. I build landing pages, company websites, and responsive interfaces, turning ideas into modern, functional digital experiences.",
-  "Serviços freelance disponíveis": "Available freelance services",
   "Sites institucionais": "Company websites",
   "Interfaces React": "React interfaces",
   "Solicitar orçamento": "Request a quote",
   Currículo: "Résumé",
   "Baixar PDF": "Download PDF",
-  "all systems nominal": "all systems nominal",
   "SISTEMA INICIALIZADO": "SYSTEM INITIALIZED",
   "Carregando projetos e habilidades...": "Loading projects and skills...",
   "Conexão estabelecida.": "Connection established.",
   "Bem-vindo ao portfólio de Cauã Rodolpho.": "Welcome to Cauã Rodolpho's portfolio.",
   "Pular introdução": "Skip intro",
-  "Dashboards personalizáveis para acompanhar finanças, vendas e marketing.":
-    "Customizable dashboards for tracking finance, sales, and marketing.",
-  "Aplicação Front-End para criar painéis a partir de dados próprios, com gráficos, indicadores, tabelas, insights e exportações.":
-    "Front-End application for creating dashboards from personal data, with charts, metrics, tables, insights, and exports.",
-  "Aplicação organizada por domínio, com cálculos separados da interface, dados tipados e persistência versionada no navegador.":
-    "Application organized by domain, with calculations separated from the interface, typed data, and versioned browser storage.",
-  "Transformar registros próprios em indicadores úteis e personalizáveis sem exigir cadastro em um servidor.":
-    "Turn personal records into useful, customizable metrics without requiring a server account.",
-  "Modelagem de dados com TypeScript, regras de cálculo por domínio, importação e exportação de arquivos, persistência local e testes automatizados.":
-    "TypeScript data modeling, domain-specific calculations, file import and export, local persistence, and automated tests.",
-  "Restaurar backup JSON": "Restore JSON backups",
-  "Importar arquivos Excel": "Import Excel files",
-  "Sincronização opcional com API": "Optional API synchronization",
-  "Painéis de Finanças, Vendas e Marketing": "Finance, Sales, and Marketing dashboards",
-  "Criação e personalização de dashboards": "Dashboard creation and customization",
-  "Importação CSV e exportação em CSV, JSON, PNG e PDF":
-    "CSV import and export to CSV, JSON, PNG, and PDF",
-  "Testes automatizados para cálculos e persistência":
-    "Automated tests for calculations and persistence",
   "Gestão de projetos e tarefas com Kanban, revisão e perfis demonstrativos.":
     "Project and task management with Kanban, reviews, and demo profiles.",
   "Aplicação Front-End que simula o dia a dia de uma equipe de desenvolvimento, com acompanhamento de projetos, produtividade e entregas.":
@@ -395,24 +122,16 @@ const translations: Record<string, string> = {
   "Revisão de entregas conforme o perfil": "Delivery reviews based on user role",
   "Relatórios de produtividade e saúde do projeto": "Productivity and project health reports",
   "Importação e exportação de backup em JSON": "JSON backup import and export",
-  "Loja demonstrativa de artesanato personalizado, do catálogo ao checkout.":
-    "Demo store for personalized crafts, from product browsing to checkout.",
-  "Aplicação Front-End de e-commerce com busca, favoritos, carrinho, personalização de produtos e confirmação de compra demonstrativa.":
-    "Front-End e-commerce application with search, favorites, cart, product customization, and demo order confirmation.",
-  "Rotas com React Router, Context API para carrinho e favoritos e persistência local no navegador.":
-    "React Router pages, Context API for the cart and favorites, and local browser persistence.",
   "Apresentar um fluxo de compra personalizado para produtos artesanais em telas de computador e celular.":
     "Present a personalized shopping flow for handmade products on desktop and mobile.",
   "Estado compartilhado, carrinho que diferencia personalizações, filtros na URL, imagens responsivas e acessibilidade.":
     "Shared state, a cart that distinguishes customizations, URL filters, responsive images, and accessibility.",
-  "Conectar API e banco de dados": "Connect an API and database",
   "Implementar autenticação": "Implement authentication",
   "Integrar pagamento e frete": "Integrate payments and shipping",
   "Catálogo, busca e filtros por categoria": "Catalog, search, and category filters",
   "Personalização de produtos e favoritos": "Product customization and favorites",
   "Carrinho que separa itens com opções diferentes":
     "Cart that keeps differently customized items separate",
-  "Checkout demonstrativo com confirmação do pedido": "Demo checkout with order confirmation",
 };
 
 type LanguageContextValue = {

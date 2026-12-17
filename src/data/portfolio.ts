@@ -4,7 +4,7 @@ export const PROFILE = {
   status: "DISPONÍVEL PARA OPORTUNIDADES E PROJETOS",
   mission: "Evoluindo como Desenvolvedor Full Stack",
   summary:
-    "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, Next.js, TypeScript e Tailwind CSS.",
+    "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, TypeScript, Node.js e Tailwind CSS.",
 } as const;
 
 export const CONTACT_EMAIL = "cauarodolpho@gmail.com";
@@ -29,16 +29,14 @@ export const NAV_ITEMS = [
   { id: "about", label: "Sobre", code: "P02" },
   { id: "projects", label: "Projetos", code: "P03" },
   { id: "skills", label: "Habilidades", code: "P04" },
-  { id: "contact", label: "Contato", code: "P07" },
+  { id: "contact", label: "Contato", code: "P05" },
 ] as const;
 
 export type PortfolioProject = {
   privateCode?: boolean;
-  kind: "Main Quest" | "Side Quest";
   title: string;
   tagline: string;
   description?: string;
-  difficulty: string;
   status: string;
   tech: string[];
   architecture: string;
@@ -47,9 +45,6 @@ export type PortfolioProject = {
   roadmap: string[];
   highlights?: string[];
   origin?: string;
-  originLinks?: { label: string; url: string }[];
-  demoAvailable?: boolean;
-  featured?: boolean;
   image?: string;
   gallery?: { src: string; label: string; fit?: "cover" | "contain" }[];
   imageFit?: "cover" | "contain";
@@ -62,14 +57,12 @@ export type PortfolioProject = {
 
 export const PROJECTS: PortfolioProject[] = [
   {
-    kind: "Main Quest",
     title: "SnorksLife",
     privateCode: true,
     tagline:
       "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.",
     description:
       "Aplicação Full Stack em beta com tarefas, hábitos, metas, finanças, treinos e alimentação. Demonstração pública isolada com dados fictícios.",
-    difficulty: "S",
     status: "Beta público",
     tech: [
       "React",
@@ -103,15 +96,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Idealizei o produto, defini prioridades, dei feedback de usabilidade e configurei as plataformas. ChatGPT/Codex apoiou código, diagnóstico, testes e documentação. A apresentação distingue essa colaboração e não atribui autoria humana manual a todo o código.",
-    originLinks: [
-      {
-        label: "Estudo de caso: decisões, IA e limites",
-        url: "https://lifetracker-ruddy.vercel.app/case-study",
-      },
-    ],
     caseStudy: "https://lifetracker-ruddy.vercel.app/case-study",
-    demoAvailable: true,
-    featured: true,
     image: "/projects/4k/snorkslife-devices.webp",
     gallery: [
       {
@@ -136,13 +121,11 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://lifetracker-ruddy.vercel.app/demo",
   },
   {
-    kind: "Main Quest",
     title: "AuthFlow",
     tagline:
       "Autenticação e gestão de usuários com acesso demo, sessões JWT e painel CRUD integrado ao MongoDB.",
     description:
       "Aplicação Full Stack para autenticação e gerenciamento de usuários fictícios, com login, criação de conta, rotas protegidas e integração completa entre front-end, API e banco de dados.",
-    difficulty: "S+",
     status: "Online",
     tech: [
       "React",
@@ -180,18 +163,6 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Começou a partir de aulas do DevClub e evoluiu para uma aplicação Full Stack própria. Refiz a interface e ampliei o projeto com TypeScript, acesso demo, validações, rotas protegidas, dashboard, Spline 3D e deploy separado do front-end e da API.",
-    originLinks: [
-      {
-        label: "Aula base - Front-End",
-        url: "https://www.youtube.com/watch?v=_gHr2Pe5LCY",
-      },
-      {
-        label: "Aula base - Back-End",
-        url: "https://www.youtube.com/watch?v=PyrMT0GA3sE",
-      },
-    ],
-    demoAvailable: true,
-    featured: true,
     image: "/projects/4k/authflow-devices.webp",
     gallery: [
       {
@@ -222,12 +193,10 @@ export const PROJECTS: PortfolioProject[] = [
     api: "https://authflow-api-wheat.vercel.app/health",
   },
   {
-    kind: "Main Quest",
     title: "Chronos",
     tagline: "Planejamento financeiro com simulação de renda, despesas e metas, apoiado por IA.",
-    difficulty: "S",
-    status: "In Development",
-    tech: ["React", "TypeScript", "Tailwind CSS", "IA APIs (LLM Keys)"],
+    status: "Em desenvolvimento",
+    tech: ["React", "TypeScript", "Tailwind CSS", "API de LLM"],
     architecture:
       "Simulações financeiras no navegador, histórico local e integração com IA por uma API de servidor.",
     problem: "Entender quanto guardar por mês e se uma meta cabe no orçamento disponível.",
@@ -252,12 +221,10 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://chronosai-one.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "ApexMetrics",
     tagline: "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.",
     description:
       "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.",
-    difficulty: "S",
     status: "Online",
     tech: ["Angular", "TypeScript", "Node.js", "Express", "RxJS", "Vitest", "Vercel"],
     architecture:
@@ -308,12 +275,10 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://fullstack-formula1.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "FlowTask",
     tagline: "Gestão de projetos e tarefas com Kanban, revisão e perfis demonstrativos.",
     description:
       "Aplicação Front-End que simula o dia a dia de uma equipe de desenvolvimento, com acompanhamento de projetos, produtividade e entregas.",
-    difficulty: "S",
     status: "Online",
     tech: [
       "React",
@@ -355,13 +320,11 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://flowstack-ivory.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "Ateliê AnaCraft",
     privateCode: true,
     tagline: "Loja de artesanato personalizado com catálogo, pacotes e envio de pedidos.",
     description:
       "E-commerce com busca, favoritos, carrinho e personalização, conectado a uma API de catálogo e pedidos.",
-    difficulty: "S",
     status: "Online",
     tech: [
       "React",
