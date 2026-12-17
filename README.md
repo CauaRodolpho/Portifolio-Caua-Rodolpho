@@ -54,20 +54,22 @@ Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza q
 
 ## Tecnologias e decisões
 
-| Camada             | Escolha                               | Uso no projeto                                                    |
-| ------------------ | ------------------------------------- | ----------------------------------------------------------------- |
-| Interface          | React 19 e TypeScript                 | Componentes, estado e contratos de dados.                         |
-| Aplicação          | TanStack Start e Router               | Rotas, renderização no servidor e metadados.                      |
-| Estilos            | Tailwind CSS 4 e CSS por seção        | Componentes compartilhados e composição responsiva.               |
-| Movimento          | GSAP e ScrollTrigger                  | Cena da hero, revelação de conteúdo e transições dos modais.      |
-| Build e publicação | Vite 8, Nitro e Vercel                | Build da aplicação com preset de produção para Vercel.            |
-| Validação          | TypeScript, ESLint, Prettier e Vitest | Verificação estática, formatação e testes dos dados dos projetos. |
+| Camada             | Escolha                               | Uso no projeto                                                      |
+| ------------------ | ------------------------------------- | ------------------------------------------------------------------- |
+| Interface          | React 19 e TypeScript                 | Componentes, estado e contratos de dados.                           |
+| Aplicação          | TanStack Start e Router               | Rotas, renderização no servidor e metadados.                        |
+| Estilos            | Tailwind CSS 4 e CSS por seção        | Componentes compartilhados e composição responsiva.                 |
+| Movimento          | GSAP e ScrollTrigger                  | Cena da hero, revelação de conteúdo e transições dos modais.        |
+| Build e publicação | Vite 8, Nitro e Vercel                | Build da aplicação com preset de produção para Vercel.              |
+| Validação          | TypeScript, ESLint, Prettier e Vitest | Verificação estática, formatação, testes de dados e de componentes. |
 
 **Conteúdo curado:** os projetos exibidos são definidos em `src/data/portfolio.ts`. A página principal não depende de uma consulta ao GitHub para apresentar os trabalhos.
 
 **Movimento progressivo:** as animações começam após a introdução. As seções de conteúdo não prendem a rolagem e só rearmam a entrada depois de sair inteiras da tela. A versão com movimento reduzido mantém o conteúdo disponível sem essas transições.
 
-**Imagens:** os mockups em `public/projects/4k/` têm 3840 × 2160 pixels. São ampliações dos arquivos fornecidos, sem reconstrução por IA; aumentar a resolução não recupera detalhes ausentes na origem.
+**Imagens:** os mockups em `public/projects/4k/` têm 3840 × 2160 pixels e aparecem só na galeria ampliada. Os cards e a cena da hero usam variantes WebP de 512 a 1920 px com `srcset`, geradas por `python3 scripts/optimize_images.py` (originais da cena em `assets/scene/`). A primeira tela caiu de ~3,6 MB de PNG para ~250 KB.
+
+**Introdução:** roda uma vez por sessão e pode ser pulada; quem recarrega a página vai direto ao conteúdo.
 
 ## Executar localmente
 
@@ -111,24 +113,29 @@ src/
 ├── hooks/                  # Foco e animações compartilhadas
 ├── lib/                    # SEO, utilitários e gatilhos de rolagem
 ├── routes/                 # Composição da página e documento
-└── test/                   # Testes dos dados dos projetos
-public/                     # Imagens, fontes públicas e currículos
-scripts/                    # Geração dos PDFs dos currículos
+└── test/                   # Testes de dados e de componentes (Testing Library)
+assets/                     # Originais das imagens (fora do deploy)
+public/                     # Imagens otimizadas, currículos e arquivos de SEO
+scripts/                    # Geração dos currículos e das variantes de imagem
 ```
 
-O ponto de entrada da página é `src/routes/index.tsx`. Existem componentes de versões anteriores no repositório; a árvore acima destaca os usados na página atual.
+O ponto de entrada da página é `src/routes/index.tsx`.
 
-Para atualizar projetos, edite `src/data/portfolio.ts` e confira a seleção de grupos em `src/features/portfolio/projects/Projects.tsx`. Os scripts dos currículos usam Python, ReportLab e fontes Arial do Windows; são auxiliares e não fazem parte do build do site.
+Para atualizar projetos, edite `src/data/portfolio.ts` e confira a seleção de grupos em `src/features/portfolio/projects/Projects.tsx`. Os scripts usam Python com ReportLab (currículos) e Pillow (imagens); procuram Arial no Windows/macOS e Liberation Sans no Linux. São auxiliares e não fazem parte do build do site.
 
 ## Validação e limites
 
-Os testes automatizados verificam a integridade dos dados: títulos únicos, links de repositórios, indicação de código privado, contexto técnico e formato dos assets locais das galerias. Eles **não substituem testes de interface ou validação em dispositivos reais**.
+Os testes automatizados cobrem duas camadas:
+
+- **Dados:** títulos únicos, links de repositórios, código privado sinalizado, contexto técnico e existência de cada imagem e de suas variantes responsivas.
+- **Componentes (Testing Library + jsdom):** ordem dos projetos, abertura do modal, fechamento por Escape com retorno do foco, foco preso no modal, troca de idioma e introdução exibida uma vez por sessão.
+
+Eles **não substituem a validação em navegadores e dispositivos reais**.
 
 A revisão responsiva incluiu larguras de 320, 390, 768, 900, 1075 e 1440 px, orientação horizontal em 667 × 375, navegação móvel e modais. Também foram inspecionados inglês e tema claro. Essa rodada não representa cobertura de todos os navegadores, aparelhos ou tecnologias assistivas.
 
 Pontos a acompanhar:
 
-- Mockups em 4K aumentam o volume transferido; imagens responsivas com `srcset` são uma evolução possível.
 - Links e demonstrações dependem de serviços externos e podem ficar indisponíveis.
 - A API dos projetos apresentados tem seus próprios limites e regras; o portfólio não garante a disponibilidade desses serviços.
 - Não há autenticação ou banco de dados próprios na página principal do portfólio.
