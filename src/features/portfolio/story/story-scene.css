@@ -138,6 +138,23 @@
   padding-left: 0;
   font-size: 14px;
 }
+.story-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.story-stack li {
+  padding: 3px 10px;
+  border: 1px solid #22d3ee66;
+  border-radius: 999px;
+  background: #06101ccc;
+  color: #a5f3fc;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
 .story-scroll {
   position: absolute;
   left: 0;
@@ -356,5 +373,24 @@
   .story-role,
   .story-meta {
     z-index: 4;
+  }
+}
+
+/* Celular e tablet: nome inteiro à frente do personagem e apresentação legível. */
+@media (max-width: 899px) {
+  .story-name {
+    z-index: 3;
+  }
+  .story-role {
+    z-index: 4;
+    left: 0;
+    max-width: min(420px, 100%);
+    padding: 10px 12px;
+    background: #09121cdd;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  .story-role small {
+    font-size: 13px;
   }
 }

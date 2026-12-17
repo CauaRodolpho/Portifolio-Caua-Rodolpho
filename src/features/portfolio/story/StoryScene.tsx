@@ -279,6 +279,11 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           <small>
             {pt ? "Transformando ideias em interfaces." : "Turning ideas into interfaces."}
           </small>
+          <ul className="story-stack" aria-label={pt ? "Stack principal" : "Main stack"}>
+            {["React", "TypeScript", "Node.js", "Tailwind CSS"].map((tech) => (
+              <li key={tech}>{tech}</li>
+            ))}
+          </ul>
         </div>
         <a className="story-scroll" href="#about">
           ↓ <span>{pt ? "Role para me conhecer" : "Scroll to get to know me"}</span>
