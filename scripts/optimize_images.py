@@ -10,7 +10,6 @@ from PIL import Image
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 PROJECT_WIDTHS = (800, 1280, 1920)
 SCENE = {
-    "aincrad-enhanced.png": (960, 1672),
     "character.png": (512, 1024),
 }
 
