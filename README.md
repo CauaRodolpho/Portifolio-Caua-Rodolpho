@@ -6,6 +6,8 @@
 
 Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação.
 
+**Estado:** publicado na Vercel em português e inglês.
+
 [**Aplicação na Vercel**](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![React](https://img.shields.io/badge/React-19-149eca?style=flat-square)
@@ -22,16 +24,15 @@ Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o 
 
 A apresentação combina um cenário inspirado em Sword Art Online com uma composição escura, detalhes em ciano e seções de leitura mais simples. A identidade aparece na hero; projetos, habilidades e contato priorizam o conteúdo.
 
-**Estado atual:** publicado na Vercel, com conteúdo em português e inglês. Este repositório contém o portfólio; os aplicativos apresentados têm código, infraestrutura e estágios de desenvolvimento próprios.
+## Demonstração
 
-## Explore
+1. Na seção **Projetos**, abra um trabalho e consulte a galeria e as decisões técnicas.
+2. Use a demonstração para explorar o produto. Os projetos privados têm acesso restrito ao código.
+3. Alterne o idioma para conferir a versão em inglês e escolha o currículo correspondente.
 
-- [Experiência publicada](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 - [Currículo em português](public/curriculo-caua-rodolpho.pdf) · [Resume in English](public/caua-rodolpho-resume-en.pdf)
-- [Modelo de README para outros projetos](docs/README_TEMPLATE.md)
-- [Guia do padrão de documentação](docs/README_GUIDE.md)
 
-## Experiência e recursos
+## Funcionalidades
 
 - **Hero e Sobre na mesma cena:** timeline GSAP com ScrollTrigger, pin e scrub nas telas compatíveis. No celular e em telas baixas, o conteúdo segue com rolagem normal.
 - **Projetos com contexto:** capa, tecnologias, demonstração e modal com origem, funcionalidades, arquitetura e próximos passos.
@@ -95,7 +96,7 @@ A página atual não exige arquivo `.env`, chave de API ou banco de dados para i
 | `npm run check`     | Lint, tipos, testes e build em sequência.             |
 | `npm run format`    | Formatação dos arquivos com Prettier.                 |
 
-## Organização do código
+### Organização do código
 
 ```text
 src/
@@ -133,7 +134,7 @@ Pontos a acompanhar:
 - A API dos projetos apresentados tem seus próprios limites e regras; o portfólio não garante a disponibilidade desses serviços.
 - Não há autenticação ou banco de dados próprios na página principal do portfólio.
 
-## Contribuição e processo
+## Minha contribuição e aprendizados
 
 O projeto evolui a partir de referências visuais, implementação, revisão e ajustes no navegador. IA foi utilizada como apoio na implementação, documentação, diagnóstico e verificação; as descrições dos projetos procuram distinguir a contribuição pessoal e esse apoio.
 
@@ -141,7 +142,12 @@ Problemas ou sugestões podem ser relatados pelas [issues do repositório](https
 
 Não há licença de uso definida neste repositório. A disponibilidade pública do código não deve ser interpretada como autorização para reutilizar imagens, marcas ou outros materiais de terceiros.
 
-## Autor
+## Documentação dos projetos
+
+- [Modelo de README para outros projetos](docs/README_TEMPLATE.md)
+- [Guia do padrão de documentação](docs/README_GUIDE.md)
+
+## Autor e contato
 
 **Cauã Rodolpho** · Desenvolvedor Front-End Júnior
 
