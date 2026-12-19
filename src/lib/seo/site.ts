@@ -2,7 +2,7 @@ export const SITE_URL = "https://portifolio-caua-rodolpho-hazel.vercel.app/";
 export const SITE_TITLE = "Cauã Rodolpho — Desenvolvedor Front-End Júnior";
 export const SITE_DESCRIPTION =
   "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior em evolução para Full Stack. Projetos com React, TypeScript, Node.js, APIs e foco em experiência de usuário.";
-export const SOCIAL_IMAGE = `${SITE_URL}og-image.svg`;
+export const SOCIAL_IMAGE = `${SITE_URL}og-image.jpg`;
 
 export const PERSON_STRUCTURED_DATA = {
   "@context": "https://schema.org",

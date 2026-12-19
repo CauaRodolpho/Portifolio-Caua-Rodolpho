@@ -20,6 +20,7 @@ import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { PROJECTS } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { responsiveProjectImage } from "@/lib/images";
 
 type Project = (typeof PROJECTS)[number];
 
@@ -180,7 +181,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                 {activeSlide && (
                   <div ref={visual} className="absolute inset-0">
                     <img
-                      src={activeSlide.src}
+                      {...responsiveProjectImage(activeSlide.src)}
+                      sizes="(min-width: 1024px) 70vw, 100vw"
                       draggable={false}
                       alt={`${activeSlide.label} — ${project.title}`}
                       className={`absolute inset-0 size-full ${(activeSlide.fit ?? project.imageFit) === "contain" ? "object-contain" : "object-cover"}`}
@@ -384,20 +386,33 @@ const PROJECT_CONTEXT: Record<
   },
 };
 
-const PROJECT_GROUPS = [
+type ProjectGroupVariant = "technical" | "featured" | "study";
+
+const PROJECT_GROUPS: {
+  title: string;
+  titleEn: string;
+  description: string;
+  descriptionEn: string;
+  variant: ProjectGroupVariant;
+  titles: string[];
+}[] = [
+  {
+    title: "Projetos Full Stack com código aberto",
+    titleEn: "Open-source Full Stack projects",
+    description:
+      "Autenticação, integração de APIs e visualização de dados, com código público para revisão.",
+    descriptionEn:
+      "Authentication, API integration and data visualization, with public code ready for review.",
+    variant: "technical",
+    titles: ["AuthFlow", "ApexMetrics"],
+  },
   {
     title: "Experiências em destaque",
     titleEn: "Featured experiences",
     description: "Freelance e um produto próprio em evolução.",
     descriptionEn: "Freelance work and an evolving personal product.",
+    variant: "featured",
     titles: ["Ateliê AnaCraft", "SnorksLife"],
-  },
-  {
-    title: "Projetos técnicos",
-    titleEn: "Technical projects",
-    description: "Autenticação, integração de APIs e visualização de dados na prática.",
-    descriptionEn: "Authentication, API integration and data visualization in practice.",
-    titles: ["AuthFlow", "ApexMetrics"],
   },
   {
     title: "Estudos e experimentos",
@@ -405,6 +420,7 @@ const PROJECT_GROUPS = [
     description:
       "Explorações de interface e novas ferramentas, sem o mesmo peso das entregas principais.",
     descriptionEn: "Interface explorations and new tools, separate from the main projects.",
+    variant: "study",
     titles: ["Chronos", "FlowTask"],
   },
 ];
@@ -437,7 +453,7 @@ export function Projects() {
           }
         />
         <div className="space-y-14">
-          {PROJECT_GROUPS.map((group, groupIndex) => (
+          {PROJECT_GROUPS.map((group) => (
             <div key={group.title}>
               <div className="mb-6 border-b border-border pb-4">
                 <AnimatedHeading
@@ -461,9 +477,9 @@ export function Projects() {
                     <Panel
                       key={item.title}
                       corners={false}
-                      className={`project-entry flex h-full flex-col overflow-hidden${groupIndex === 2 ? " study-project" : ""}`}
+                      className={`project-entry flex h-full flex-col overflow-hidden${group.variant === "study" ? " study-project" : ""}`}
                     >
-                      {groupIndex < 2 && item.image && (
+                      {group.variant !== "study" && item.image && (
                         <button
                           data-motion="image"
                           type="button"
@@ -472,9 +488,11 @@ export function Projects() {
                           className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary"
                         >
                           <img
-                            src={item.image}
+                            {...responsiveProjectImage(item.image)}
+                            sizes="(min-width: 768px) 50vw, 100vw"
                             alt={`Interface · ${item.title}`}
                             loading="lazy"
+                            decoding="async"
                             className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
                           />
                         </button>
@@ -486,10 +504,10 @@ export function Projects() {
                               ? context.category
                               : context.categoryEn
                             : pt
-                              ? groupIndex === 1
+                              ? group.variant === "technical"
                                 ? "Projeto técnico"
                                 : "Estudo pessoal"
-                              : groupIndex === 1
+                              : group.variant === "technical"
                                 ? "Technical project"
                                 : "Personal study"}
                         </p>

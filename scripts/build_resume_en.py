@@ -10,8 +10,14 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
 ROOT = Path(__file__).resolve().parents[1]
-pdfmetrics.registerFont(TTFont("Resume", "C:/Windows/Fonts/arial.ttf"))
-pdfmetrics.registerFont(TTFont("ResumeBold", "C:/Windows/Fonts/arialbd.ttf"))
+FONT_CANDIDATES = [
+    ("C:/Windows/Fonts/arial.ttf", "C:/Windows/Fonts/arialbd.ttf"),
+    ("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"),
+    ("/Library/Fonts/Arial.ttf", "/Library/Fonts/Arial Bold.ttf"),
+]
+regular_font, bold_font = next(pair for pair in FONT_CANDIDATES if all(Path(p).exists() for p in pair))
+pdfmetrics.registerFont(TTFont("Resume", regular_font))
+pdfmetrics.registerFont(TTFont("ResumeBold", bold_font))
 pdfmetrics.registerFontFamily("Resume", normal="Resume", bold="ResumeBold")
 body = ParagraphStyle("Body", fontName="Resume", fontSize=9.5, leading=12.4, spaceAfter=4)
 heading = ParagraphStyle("Heading", parent=body, fontName="ResumeBold", fontSize=11, leading=14, spaceBefore=8, spaceAfter=5, textColor=colors.HexColor("#20334b"))
@@ -40,7 +46,7 @@ paragraph(link("github.com/CauaRodolpho", "https://github.com/CauaRodolpho") + "
 paragraph(link("portifolio-caua-rodolpho-hazel.vercel.app", "https://portifolio-caua-rodolpho-hazel.vercel.app/"), links)
 
 section("Professional Summary")
-paragraph("Systems Analysis and Development student at UNINTER seeking a first role as a junior front-end developer. Hands-on practice with React, TypeScript, responsive interfaces, API integration, and deployed full-stack projects. Previous retail experience in merchandise replenishment and stock organization.")
+paragraph("Systems Analysis and Development student at UNINTER seeking a first role as a junior front-end developer. Hands-on practice with React, TypeScript, responsive interfaces, API integration, and deployed full-stack projects. Freelance experience building an online store and previous retail experience.")
 
 section("Technical Skills")
 paragraph("<b>Front-end:</b> HTML, CSS, JavaScript, TypeScript, React, Next.js, Angular, and Tailwind CSS.<br/><b>Back-end and tools:</b> Node.js, Express, Prisma, MongoDB, PostgreSQL, Git, GitHub, Vitest, and Postman.<br/><b>Currently studying:</b> SQL and relational data modeling.")
@@ -53,6 +59,8 @@ story.append(Spacer(1, 3))
 paragraph("<b>SnorksLife | React, TypeScript, Express, Prisma, and PostgreSQL</b><br/>Conceived and guided the development of a personal organizer in public beta with tasks, habits, and goals. Set priorities, validated usability, and configured deployment, with AI assistance for code, testing, and troubleshooting. Public demo uses fictional data.<br/>" + link("lifetracker-ruddy.vercel.app", "https://lifetracker-ruddy.vercel.app/"))
 
 section("Work Experience")
+paragraph("<b>Freelance Front-End Developer · Ateliê AnaCraft | 2026</b><br/>Built the custom-order store for a personalized crafts studio: catalog with search and filters, product customization, favorites, and a cart that keeps differently customized items separate. Connected checkout to an orders API. React, TypeScript, Vite, and Tailwind CSS.<br/>" + link("loja-atelie-phi.vercel.app", "https://loja-atelie-phi.vercel.app/"))
+story.append(Spacer(1, 3))
 paragraph("<b>Stock Clerk | Feb 2025 - May 2026</b><br/>Organized and replenished merchandise and stock across supermarket departments. Supported produce, refrigerated, and frozen goods sections according to store priorities.")
 
 section("Education")

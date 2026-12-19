@@ -1,8 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
-  createRootRouteWithContext,
+  createRootRoute,
   useRouter,
   HeadContent,
   Scripts,
@@ -70,7 +69,7 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -79,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior com projetos em React, TypeScript, Next.js e Tailwind CSS.",
+          "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior com projetos em React, TypeScript, Node.js e Tailwind CSS.",
       },
       { name: "author", content: "Cauã da Silva Rodolpho" },
       { property: "og:title", content: "Cauã Rodolpho — Desenvolvedor Front-End Júnior" },
@@ -126,12 +125,5 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-    </QueryClientProvider>
-  );
+  return <Outlet />;
 }
