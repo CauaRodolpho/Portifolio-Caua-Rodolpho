@@ -145,6 +145,10 @@
     ),
     color-mix(in oklab, var(--background) 70%, var(--card, var(--background)));
 }
+.hero-portrait-parallax {
+  position: absolute;
+  inset: 0;
+}
 .hero-portrait-frame img {
   position: absolute;
   left: 50%;
@@ -152,7 +156,8 @@
   height: 100%;
   width: auto;
   max-width: none;
-  transform: translateX(-50%);
+  translate: -50% 0;
+  transform-origin: bottom center;
   object-fit: contain;
   object-position: bottom;
 }
@@ -169,7 +174,55 @@
     width: min(100%, 340px);
   }
 }
+/* Símbolos de código flutuando devagar ao fundo. */
+.hero-glyphs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-glyphs span {
+  position: absolute;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: clamp(14px, 1.4vw, 20px);
+  color: color-mix(in oklab, var(--primary) 55%, transparent);
+  opacity: 0.35;
+  animation: hero-float 12s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(-22px) rotate(6deg);
+    opacity: 0.5;
+  }
+}
+/* Personagem "respirando" dentro do painel. */
+.hero-portrait-frame img {
+  animation: hero-breathe 6s ease-in-out infinite;
+}
+@keyframes hero-breathe {
+  0%,
+  100% {
+    translate: -50% 0;
+    scale: 1;
+  }
+  50% {
+    translate: -50% -6px;
+    scale: 1.012;
+  }
+}
+@media (max-width: 767px) {
+  .hero-glyphs span:nth-child(n + 4) {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-glyphs span,
+  .hero-portrait-frame img,
   .hero-pulse::after,
   .hero-blob {
     animation: none;
