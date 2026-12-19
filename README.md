@@ -20,7 +20,7 @@ Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação
 
 Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o problema, minha contribuição, tecnologias utilizadas e limitações de cada entrega. O objetivo é permitir que quem avalia meu trabalho conheça as interfaces e entenda as decisões por trás delas.
 
-A apresentação segue um único sistema visual: fundo escuro com grade, detalhes em ciano e painéis com cantos de HUD. A hero usa a mesma linguagem das demais seções, com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
+A apresentação segue um único sistema visual: fundo escuro com grade, detalhes em ciano e painéis com cantos de HUD. A hero usa a mesma linguagem das demais seções sobre um gradiente granulado em movimento lento (CSS e ruído SVG, sem WebGL), com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
 
 **Estado atual:** publicado na Vercel, com conteúdo em português e inglês. Este repositório contém o portfólio; os aplicativos apresentados têm código, infraestrutura e estágios de desenvolvimento próprios.
 

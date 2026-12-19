@@ -55,8 +55,12 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
-        <div className="hero-glow pointer-events-none absolute inset-0" />
+        <div className="hero-gradient" aria-hidden="true">
+          <span className="hero-blob hero-blob-a" />
+          <span className="hero-blob hero-blob-b" />
+          <span className="hero-blob hero-blob-c" />
+        </div>
+        <div className="hero-grain" aria-hidden="true" />
 
         <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
@@ -142,7 +146,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
 
           <figure className="hero-portrait hud-panel hud-corner">
             <div className="hero-portrait-frame">
-              <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
+              <div className="hero-grain" aria-hidden="true" />
               <img
                 src="/scene/character-1024.webp"
                 srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
