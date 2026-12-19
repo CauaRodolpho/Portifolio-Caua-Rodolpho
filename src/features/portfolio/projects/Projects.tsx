@@ -11,6 +11,7 @@ import {
   Layers,
   Route,
   Server,
+  Star,
   X,
 } from "lucide-react";
 import { Section, SectionHeader, Panel } from "@/components/ui/portfolio";
@@ -407,12 +408,12 @@ const PROJECT_GROUPS: {
     titles: ["AuthFlow", "ApexMetrics"],
   },
   {
-    title: "Experiências em destaque",
-    titleEn: "Featured experiences",
-    description: "Freelance e um produto próprio em evolução.",
-    descriptionEn: "Freelance work and an evolving personal product.",
+    title: "Experiência freelance",
+    titleEn: "Freelance work",
+    description: "Loja publicada para um cliente real, com catálogo e envio de pedidos.",
+    descriptionEn: "A store shipped for a real client, with a catalog and order submission.",
     variant: "featured",
-    titles: ["Ateliê AnaCraft", "SnorksLife"],
+    titles: ["Ateliê AnaCraft"],
   },
   {
     title: "Estudos e experimentos",
@@ -424,6 +425,119 @@ const PROJECT_GROUPS: {
     titles: ["Chronos", "FlowTask"],
   },
 ];
+
+const FLAGSHIP_TITLE = "SnorksLife";
+
+function FlagshipProject({ onOpen }: { onOpen: (project: Project) => void }) {
+  const { language } = useLanguage();
+  const pt = language === "pt";
+  const project = PROJECTS.find((item) => item.title === FLAGSHIP_TITLE);
+  if (!project?.image) return null;
+  const points = pt
+    ? [
+        "Seis módulos em um só app: tarefas, hábitos, metas, finanças, treinos e alimentação.",
+        "API Express com Prisma e PostgreSQL, login por cookie e dados isolados por conta.",
+        "PWA instalável, com demonstração pública usando dados fictícios.",
+        "48 testes com Vitest e integração contínua no GitHub Actions.",
+      ]
+    : [
+        "Six modules in one app: tasks, habits, goals, finances, workouts and nutrition.",
+        "Express API with Prisma and PostgreSQL, cookie-based login and per-account data isolation.",
+        "Installable PWA, with a public demo using fictional data.",
+        "48 Vitest tests and continuous integration on GitHub Actions.",
+      ];
+  const stack = ["React", "TypeScript", "Node.js", "Express", "Prisma", "PostgreSQL", "PWA"];
+
+  return (
+    <Panel className="flagship-project mb-14 overflow-hidden">
+      <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+        <button
+          data-motion="image"
+          type="button"
+          onClick={() => onOpen(project)}
+          aria-label={pt ? `Conhecer ${project.title}` : `Explore ${project.title}`}
+          className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary lg:aspect-auto lg:border-b-0 lg:border-r"
+        >
+          <img
+            {...responsiveProjectImage(project.image)}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            alt={`Interface · ${project.title}`}
+            loading="lazy"
+            decoding="async"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </button>
+        <div data-motion="project-copy" className="flex flex-col p-6 sm:p-8">
+          <span className="flagship-badge">
+            <Star className="size-3.5" aria-hidden="true" />
+            {pt ? "Projeto principal" : "Flagship project"}
+          </span>
+          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h4 className="font-display text-3xl font-bold">{project.title}</h4>
+            <span className="text-xs text-muted-foreground">
+              {pt ? "Beta público" : "Public beta"}
+            </span>
+          </div>
+          <p className="mt-2 text-base leading-relaxed text-foreground">
+            {pt
+              ? "Meu projeto mais completo: um organizador pessoal Full Stack que levei da ideia à publicação."
+              : "My most complete project: a Full Stack personal organizer I took from idea to launch."}
+          </p>
+          <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-muted-foreground">
+            {points.map((point) => (
+              <li key={point} className="flex gap-2.5">
+                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <ul
+            className="mt-5 flex flex-wrap gap-2"
+            aria-label={pt ? "Tecnologias principais" : "Main technologies"}
+          >
+            {stack.map((tech) => (
+              <li key={tech} className="hero-chip">
+                {tech}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+            {pt
+              ? "Idealizei o produto, defini prioridades e validei a usabilidade; o código foi desenvolvido com apoio de IA, como explico no estudo de caso."
+              : "I conceived the product, set priorities and validated usability; the code was built with AI assistance, as explained in the case study."}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">
+            {project.demo && (
+              <ActionLink href={project.demo} target="_blank" rel="noopener noreferrer">
+                {pt ? "Explorar demonstração" : "Explore demo"} <ArrowUpRight className="size-4" />
+              </ActionLink>
+            )}
+            {project.caseStudy && (
+              <ActionLink
+                href={project.caseStudy}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+              >
+                <BookOpen className="size-4" /> {pt ? "Estudo de caso" : "Case study"}
+              </ActionLink>
+            )}
+            <button
+              type="button"
+              onClick={() => onOpen(project)}
+              className="text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+            >
+              {pt ? "Sobre o projeto" : "About the project"}
+            </button>
+            <span className="text-xs text-muted-foreground">
+              {pt ? "Código privado" : "Private source"}
+            </span>
+          </div>
+        </div>
+      </div>
+    </Panel>
+  );
+}
 
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -452,6 +566,7 @@ export function Projects() {
               : "The problem, my contribution and the technologies behind each project. Explore the case studies for context and limitations."
           }
         />
+        <FlagshipProject onOpen={setSelected} />
         <div className="space-y-14">
           {PROJECT_GROUPS.map((group) => (
             <div key={group.title}>

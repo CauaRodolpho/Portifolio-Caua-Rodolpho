@@ -489,3 +489,24 @@
     display: none;
   }
 }
+
+/* Destaque do projeto principal na seção de projetos. */
+.flagship-project {
+  border-color: color-mix(in oklab, var(--primary) 45%, var(--glass-border));
+  box-shadow: 0 0 48px -18px color-mix(in oklab, var(--primary) 55%, transparent);
+}
+.flagship-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border: 1px solid color-mix(in oklab, var(--primary) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  color: var(--primary);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
