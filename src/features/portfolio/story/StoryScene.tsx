@@ -14,18 +14,6 @@ export function StoryScene({ start = true }: { start?: boolean }) {
   const { language } = useLanguage();
   const pt = language === "pt";
 
-  const facts = pt
-    ? [
-        { value: "6", label: "projetos publicados" },
-        { value: "2", label: "Full Stack com código aberto" },
-        { value: "1", label: "loja freelance no ar" },
-      ]
-    : [
-        { value: "6", label: "deployed projects" },
-        { value: "2", label: "open-source Full Stack apps" },
-        { value: "1", label: "live freelance store" },
-      ];
-
   useEffect(() => {
     if (!start || played.current) return;
     const scene = root.current;
@@ -165,14 +153,6 @@ export function StoryScene({ start = true }: { start?: boolean }) {
                 fetchPriority="high"
               />
             </div>
-            <figcaption className="hero-facts">
-              {facts.map((fact) => (
-                <div key={fact.label}>
-                  <strong>{fact.value}</strong>
-                  <span>{fact.label}</span>
-                </div>
-              ))}
-            </figcaption>
           </figure>
         </div>
       </section>

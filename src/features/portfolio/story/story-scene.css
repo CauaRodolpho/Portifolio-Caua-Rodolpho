@@ -78,7 +78,7 @@
 }
 .hero-portrait-frame {
   position: relative;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.8;
   overflow: hidden;
   background:
     radial-gradient(
@@ -87,7 +87,6 @@
       transparent 62%
     ),
     color-mix(in oklab, var(--background) 70%, var(--card, var(--background)));
-  border-bottom: 1px solid var(--glass-border);
 }
 .hero-portrait-frame img {
   position: absolute;
@@ -100,30 +99,6 @@
   object-fit: contain;
   object-position: bottom;
 }
-.hero-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-.hero-facts > div {
-  display: grid;
-  gap: 2px;
-  padding: 14px 16px;
-}
-.hero-facts > div + div {
-  border-left: 1px solid var(--glass-border);
-}
-.hero-facts strong {
-  font-family: var(--font-display);
-  font-size: 22px;
-  line-height: 1;
-  color: var(--primary);
-}
-.hero-facts span {
-  color: var(--muted-foreground);
-  font-size: 11px;
-  line-height: 1.35;
-}
-
 .about-section {
   padding-top: 48px;
 }
@@ -135,14 +110,6 @@
   }
   .hero-portrait {
     width: min(100%, 340px);
-  }
-}
-@media (max-width: 479px) {
-  .hero-facts > div {
-    padding: 12px 10px;
-  }
-  .hero-facts strong {
-    font-size: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
