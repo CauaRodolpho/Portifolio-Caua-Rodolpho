@@ -433,6 +433,9 @@ function FlagshipProject({ onOpen }: { onOpen: (project: Project) => void }) {
   const pt = language === "pt";
   const project = PROJECTS.find((item) => item.title === FLAGSHIP_TITLE);
   if (!project?.image) return null;
+  // O mockup do notebook preenche bem a coluna alta sem cortar aparelhos.
+  const cover =
+    project.gallery?.find((item) => item.src.includes("notebook"))?.src ?? project.image;
   const points = pt
     ? [
         "Seis módulos em um só app: tarefas, hábitos, metas, finanças, treinos e alimentação.",
@@ -459,7 +462,7 @@ function FlagshipProject({ onOpen }: { onOpen: (project: Project) => void }) {
           className="group relative block aspect-video w-full overflow-hidden border-b border-border focus-visible:outline-2 focus-visible:outline-primary lg:aspect-auto lg:border-b-0 lg:border-r"
         >
           <img
-            {...responsiveProjectImage(project.image)}
+            {...responsiveProjectImage(cover)}
             sizes="(min-width: 1024px) 60vw, 100vw"
             alt={`Interface · ${project.title}`}
             loading="lazy"
