@@ -5,36 +5,63 @@
   min-height: 100svh;
   padding-block: 120px 72px;
 }
-
+/* Fundo em gradiente granulado (sem grade): manchas de cor desfocadas e ruído analógico. */
 .hero-gradient {
   position: absolute;
-  inset: -20px;
+  inset: -16px;
+  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 48% 75% at 76% 48%,
-    color-mix(in oklab, var(--accent) 25%, transparent),
-    transparent
-  );
-  mask-image: linear-gradient(to top, transparent, black 12%);
+  mask-image: linear-gradient(to bottom, black 52%, rgb(0 0 0 / 45%) 75%, transparent 96%);
 }
-.hero-gradient::before {
-  content: "";
+.hero > .hero-grain {
+  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+}
+.hero-blob {
   position: absolute;
-  inset: 0;
-  background: url("/scene/aurora.svg") center / 100% 100% no-repeat;
-  mask-image: linear-gradient(90deg, transparent 28%, black 61%);
-  animation: aurora-drift 14s ease-in-out infinite alternate;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.42;
+  will-change: transform;
 }
-@keyframes aurora-drift {
+.hero-blob-a {
+  width: 46vw;
+  height: 46vw;
+  right: -8vw;
+  top: 4%;
+  background: color-mix(in oklab, var(--primary) 60%, transparent);
+  animation: hero-drift-a 22s ease-in-out infinite alternate;
+}
+.hero-blob-b {
+  width: 38vw;
+  height: 38vw;
+  left: -10vw;
+  bottom: 0;
+  background: color-mix(in oklab, var(--accent) 55%, transparent);
+  opacity: 0.28;
+  animation: hero-drift-b 26s ease-in-out infinite alternate;
+}
+.hero-blob-c {
+  width: 28vw;
+  height: 28vw;
+  left: 38%;
+  top: 30%;
+  background: color-mix(in oklab, var(--accent) 48%, transparent);
+  opacity: 0.35;
+  animation: hero-drift-c 30s ease-in-out infinite alternate;
+}
+@keyframes hero-drift-a {
   to {
-    transform: scale(1.045) translateY(-1%);
+    transform: translate(-8vw, 6vw) scale(1.1);
   }
 }
-@media (max-width: 1023px) {
-  .hero-gradient::before {
-    top: 45%;
-    left: -80%;
-    mask-image: linear-gradient(transparent, black 32%);
+@keyframes hero-drift-b {
+  to {
+    transform: translate(10vw, -6vw) scale(0.92);
+  }
+}
+@keyframes hero-drift-c {
+  to {
+    transform: translate(-12vw, 8vw) scale(1.15);
   }
 }
 .hero-grain {
@@ -49,7 +76,7 @@
   mix-blend-mode: multiply;
   opacity: 0.1;
 }
-:root:not(.dark) .hero-gradient::before {
+:root:not(.dark) .hero-blob {
   opacity: 0.3;
 }
 .hero-name {
@@ -112,8 +139,15 @@
 }
 .hero-portrait-frame {
   position: relative;
-  aspect-ratio: 4 / 5.2;
-  mask-image: linear-gradient(black 80%, transparent);
+  aspect-ratio: 4 / 4.8;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 38%,
+      color-mix(in oklab, var(--primary) 22%, transparent),
+      transparent 62%
+    ),
+    color-mix(in oklab, var(--background) 70%, var(--card, var(--background)));
 }
 .hero-portrait-parallax {
   position: absolute;
@@ -124,7 +158,6 @@
   left: 50%;
   bottom: 0;
   height: 100%;
-  filter: drop-shadow(2px 0 2px color-mix(in oklab, var(--primary) 55%, transparent));
   width: auto;
   max-width: none;
   translate: -50% 0;
@@ -170,7 +203,7 @@
     opacity: 0.5;
   }
 }
-/* Personagem "respirando" sobre a aurora. */
+/* Personagem "respirando" dentro do painel. */
 .hero-portrait-frame img {
   animation: hero-breathe 6s ease-in-out infinite;
 }
@@ -195,7 +228,7 @@
   .hero-glyphs span,
   .hero-portrait-frame img,
   .hero-pulse::after,
-  .hero-gradient::before {
+  .hero-blob {
     animation: none;
   }
 }

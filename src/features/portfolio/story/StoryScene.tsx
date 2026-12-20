@@ -56,7 +56,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     return () => media.revert();
   }, [start]);
 
-  // Parallax 2D: o personagem e o fundo seguem o ponteiro em direções opostas.
+  // Parallax 2D: o painel e o fundo seguem o ponteiro em direções opostas.
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
@@ -104,7 +104,11 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <div className="hero-gradient" aria-hidden="true" />
+        <div className="hero-gradient" aria-hidden="true">
+          <span className="hero-blob hero-blob-a" />
+          <span className="hero-blob hero-blob-b" />
+          <span className="hero-blob hero-blob-c" />
+        </div>
         <div className="hero-grain" aria-hidden="true" />
         <div className="hero-glyphs" aria-hidden="true">
           {GLYPHS.map((glyph) => (
@@ -199,8 +203,9 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             </div>
           </div>
 
-          <figure className="hero-portrait">
+          <figure className="hero-portrait hud-panel hud-corner">
             <div className="hero-portrait-frame">
+              <div className="hero-grain" aria-hidden="true" />
               <div className="hero-portrait-parallax">
                 <img
                   src="/scene/character-1024.webp"
