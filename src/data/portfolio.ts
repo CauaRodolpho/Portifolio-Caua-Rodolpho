@@ -25,11 +25,11 @@ export function getGmailComposeUrl(language: "pt" | "en") {
 }
 
 export const NAV_ITEMS = [
-  { id: "profile", label: "Início", code: "P01" },
-  { id: "about", label: "Sobre", code: "P02" },
-  { id: "projects", label: "Projetos", code: "P03" },
-  { id: "skills", label: "Habilidades", code: "P04" },
-  { id: "contact", label: "Contato", code: "P07" },
+  { id: "profile", label: "Início" },
+  { id: "about", label: "Sobre" },
+  { id: "projects", label: "Projetos" },
+  { id: "skills", label: "Habilidades" },
+  { id: "contact", label: "Contato" },
 ] as const;
 
 export type SkillStatus = "Unlocked" | "Training" | "Learning" | "In Progress";

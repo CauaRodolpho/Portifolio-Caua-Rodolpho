@@ -35,7 +35,7 @@ export function Timeline() {
   const copy =
     language === "pt"
       ? {
-          code: "P05 · Mapa de progressão",
+          code: "Mapa de progressão",
           title: "Trilha de evolução",
           subtitle:
             "Cada checkpoint representa uma habilidade conquistada, um projeto construído e um novo desafio desbloqueado.",
@@ -49,7 +49,7 @@ export function Timeline() {
           continues: "A jornada continua",
         }
       : {
-          code: "P05 · Progress map",
+          code: "Progress map",
           title: "Growth trail",
           subtitle:
             "Each checkpoint represents a skill earned, a project built, and a new challenge unlocked.",

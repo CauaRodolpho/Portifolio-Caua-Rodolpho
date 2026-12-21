@@ -23,7 +23,7 @@ export function Achievements() {
     <div ref={root}>
       <Section id="certifications">
         <SectionHeader
-          code={t("P06 · Conquistas")}
+          code={t("Conquistas")}
           title={t("Cursos e certificações")}
           subtitle={t(
             "Formações que registram minha evolução em JavaScript, React, Inteligência Artificial e desenvolvimento de projetos.",

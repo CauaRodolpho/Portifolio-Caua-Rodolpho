@@ -358,3 +358,60 @@
     z-index: 4;
   }
 }
+/* Modo claro: transição mais longa da cena escura para o fundo claro */
+:root:not(.dark) .story-exit {
+  height: clamp(200px, 32vh, 340px);
+}
+:root:not(.dark) .story-scene::before {
+  height: 260px;
+}
+
+/* Modo claro: cena "diurna", com véu claro sobre o céu e texto escuro,
+   para a hero combinar com o fundo claro do restante do site */
+:root:not(.dark) .story-scene {
+  background: var(--background);
+  color: #10202e;
+  --scene-cyan: #0b7fa3;
+}
+:root:not(.dark) .story-shade {
+  background: #eef5fa;
+  opacity: 0.58;
+}
+:root:not(.dark) .story-vignette {
+  background:
+    linear-gradient(0deg, var(--background) 0%, transparent 34%, rgb(244 248 251 / 0.55) 100%),
+    linear-gradient(90deg, rgb(244 248 251 / 0.75), transparent 42%, rgb(244 248 251 / 0.5));
+}
+:root:not(.dark) .story-meta span:last-child {
+  color: #2d5466;
+}
+:root:not(.dark) .story-eyebrow {
+  color: #0b7fa3;
+}
+:root:not(.dark) .story-role small {
+  color: #3f5161;
+}
+:root:not(.dark) .story-scroll span {
+  color: #1f2f3d;
+}
+:root:not(.dark) .story-about p {
+  color: #2c3b48;
+}
+:root:not(.dark) .story-scene :focus-visible {
+  outline-color: #0b7fa3;
+}
+@media (max-width: 899px), (max-height: 699px) {
+  :root:not(.dark) .story-scene::after {
+    background: linear-gradient(transparent, rgb(244 248 251 / 0.95) 90px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.dark) .story-about::before {
+    background: rgb(244 248 251 / 0.92);
+  }
+}
+@media (max-width: 599px) {
+  :root:not(.dark) .story-role {
+    background: rgb(244 248 251 / 0.88);
+  }
+}

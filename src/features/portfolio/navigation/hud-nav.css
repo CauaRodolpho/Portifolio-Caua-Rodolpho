@@ -4,6 +4,10 @@
   --muted-foreground: #c1cfdd;
   --border: #506477;
   --primary: #40d5ef;
+  --nav-glass: color-mix(in srgb, var(--background) 28%, transparent);
+  --nav-glass-border: color-mix(in srgb, var(--border) 35%, transparent);
+  --nav-menu: #09121cf5;
+  --nav-shadow: none;
   color: var(--foreground);
   overflow-anchor: none;
   transition:
@@ -39,8 +43,9 @@
     flex-direction: column;
     align-items: stretch;
     padding: 12px;
-    background: #09121cf5;
-    border: 1px solid #506477;
+    background: var(--nav-menu);
+    border: 1px solid var(--nav-glass-border);
+    box-shadow: var(--nav-shadow);
     border-radius: 8px;
     max-height: calc(100dvh - 110px);
     overflow-y: auto;
@@ -56,10 +61,29 @@
   }
 }
 .story-hud-nav > .hud-panel {
-  background: color-mix(in srgb, var(--background) 28%, transparent);
-  border-color: color-mix(in srgb, var(--border) 35%, transparent);
+  background: var(--nav-glass);
+  border-color: var(--nav-glass-border);
   backdrop-filter: blur(8px);
-  box-shadow: none;
+  box-shadow: var(--nav-shadow);
+}
+/* Modo claro: vidro claro com texto escuro, legível sobre a cena e sobre o fundo claro */
+:root:not(.dark) .story-hud-nav {
+  --background: #ffffff;
+  --foreground: #13202c;
+  --muted-foreground: #4a5b6b;
+  --border: #c9d5e0;
+  --primary: #0b7fa3;
+  --nav-glass: rgb(255 255 255 / 0.9);
+  --nav-glass-border: rgb(255 255 255 / 0.9);
+  --nav-menu: rgb(255 255 255 / 0.97);
+  --nav-shadow: 0 10px 30px -12px rgb(9 18 28 / 0.35);
+}
+:root:not(.dark) .story-hud-nav > .hud-panel {
+  backdrop-filter: blur(14px) saturate(160%);
+}
+:root:not(.dark) .story-hud-nav > .hud-panel::before,
+:root:not(.dark) .story-hud-nav > .hud-panel::after {
+  display: none;
 }
 .story-hud-nav.is-hidden {
   translate: 0 -150%;

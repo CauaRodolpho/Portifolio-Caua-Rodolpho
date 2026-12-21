@@ -122,7 +122,7 @@ const translations: Record<string, string> = {
   "1a+": "1y+",
   "1a": "1y",
   Outras: "Other",
-  "P03 · Registro de projetos": "P03 · Project log",
+  "Registro de projetos": "Project log",
   "Missões em andamento": "Active missions",
   "AuthFlow é meu projeto Full Stack de destaque. ApexMetrics demonstra integração de APIs, enquanto FlowTask e Ateliê AnaCraft exploram aplicações de Front-End, enquanto Chronos amplia meu contato com produtividade e integrações de IA.":
     "AuthFlow is my flagship Full Stack project. ApexMetrics demonstrates API integration, while FlowTask and Ateliê AnaCraft explore Front-End applications, while Chronos expands my experience with productivity and AI integrations.",
@@ -205,7 +205,7 @@ const translations: Record<string, string> = {
   "Novas seções da Home": "New home page sections",
   "Seção de planos": "Plans section",
   "Prévia do dashboard": "Dashboard preview",
-  "P04 · Árvore de habilidades": "P04 · Skill tree",
+  "Árvore de habilidades": "Skill tree",
   "Painel de habilidades": "Skills dashboard",
   "Cada tecnologia é um nó da árvore: nível, tempo de treino e status de domínio.":
     "Each technology is a node in the tree: level, practice time, and proficiency status.",
@@ -238,7 +238,7 @@ const translations: Record<string, string> = {
     "Research, ideation, and support for development tasks.",
   "Ferramenta de IA para apoio ao desenvolvimento": "AI tool supporting the development workflow",
   "de estudo e prática": "of study and practice",
-  "P05 · Progressão": "P05 · Progression",
+  Progressão: "Progression",
   "Linha de evolução": "Growth timeline",
   "Minha evolução dos fundamentos aos projetos atuais, construindo o caminho para a primeira oportunidade como Desenvolvedor Front-End.":
     "My progress from the fundamentals to current projects, building the path toward my first opportunity as a Front-End Developer.",
@@ -275,7 +275,7 @@ const translations: Record<string, string> = {
   "Aplicar o aprendizado em produtos reais e evoluir junto a um time de tecnologia.":
     "Apply my knowledge to real products and grow alongside a technology team.",
   "Próximo objetivo": "Next goal",
-  "P06 · Conquistas": "P06 · Achievements",
+  Conquistas: "Achievements",
   "Cursos e certificações": "Courses and certifications",
   "Formações que registram minha evolução em JavaScript, React, Inteligência Artificial e desenvolvimento de projetos.":
     "Programs that document my growth in JavaScript, React, Artificial Intelligence, and project development.",
@@ -338,7 +338,7 @@ const translations: Record<string, string> = {
     "English course with progressive development of reading, writing, listening comprehension, and communication.",
   "Inglês aplicado à tecnologia, com foco em listening, speaking, reading e writing para entrevistas e ambientes profissionais.":
     "English for technology focused on listening, speaking, reading, and writing for interviews and professional environments.",
-  "P07 · Comunicação": "P07 · Communication",
+  Comunicação: "Communication",
   "Canal de comunicação aberto": "Open communication channel",
   "Aberto a oportunidades Front-End, colaborações e novos projetos freelance.":
     "Open to Front-End opportunities, collaborations, and new freelance projects.",

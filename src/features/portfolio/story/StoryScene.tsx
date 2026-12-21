@@ -122,7 +122,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               scrub: 0.5,
             },
           })
-          .to(".story-exit", { opacity: 1, duration: 1, ease: "none" }, 0)
+          .to(".story-exit", { opacity: 1, duration: 0.55, ease: "none" }, 0)
           .to(".story-character", { autoAlpha: 0, y: -28, duration: 0.65 }, 0)
           .to(
             ".story-about-letter",
