@@ -277,10 +277,10 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               </>
             ) : (
               <>
-                I study Systems Analysis and Development at UNINTER and I’m learning Node.js and
-                SQL on the way to Full Stack. I’m looking for my{" "}
-                <strong>first junior front-end role</strong>, to learn fast and contribute from
-                week one.
+                I study Systems Analysis and Development at UNINTER and I’m learning Node.js and SQL
+                on the way to Full Stack. I’m looking for my{" "}
+                <strong>first junior front-end role</strong>, to learn fast and contribute from week
+                one.
               </>
             )}
           </p>
