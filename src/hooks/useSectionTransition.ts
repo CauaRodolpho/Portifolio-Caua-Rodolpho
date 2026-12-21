@@ -54,19 +54,6 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
               { scaleX: 0 },
               { scaleX: 1, duration: 1, ease: "power3.inOut" },
             );
-          } else if (kind === "label") {
-            // Terminal-style: the section code is uncovered one character at a time.
-            const characters = Math.max(1, (element.textContent ?? "").length);
-            timeline.fromTo(
-              element,
-              { clipPath: "inset(0 100% 0 0)" },
-              {
-                clipPath: "inset(0 0% 0 0)",
-                duration: Math.min(0.9, characters * 0.035),
-                ease: `steps(${characters})`,
-                clearProps: "clipPath",
-              },
-            );
           } else if (kind === "badges") {
             timeline.fromTo(
               element.children,

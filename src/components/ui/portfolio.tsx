@@ -37,9 +37,7 @@ export function SectionHeader({
     <div data-reveal className="mb-12">
       <div className="flex items-center gap-3">
         <span className="motion-pulse-dot size-1.5 rounded-full bg-primary shadow-[0_0_12px_currentColor]" />
-        <span data-motion="label" className="hud-label">
-          {code}
-        </span>
+        <span className="hud-label">{code}</span>
         <span
           data-motion="rule"
           data-header-rule
