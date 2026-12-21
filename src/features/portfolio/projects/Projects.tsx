@@ -461,6 +461,7 @@ export function Projects() {
                     <Panel
                       key={item.title}
                       corners={false}
+                      spotlight={groupIndex < 2}
                       className={`project-entry flex h-full flex-col overflow-hidden${groupIndex === 2 ? " study-project" : ""}`}
                     >
                       {groupIndex < 2 && item.image && (
@@ -504,6 +505,7 @@ export function Projects() {
                           {context ? (pt ? context.role : context.roleEn) : t(item.tagline)}
                         </p>
                         <div
+                          data-motion="badges"
                           className="my-5 flex flex-wrap gap-2"
                           aria-label={pt ? "Tecnologias principais" : "Main technologies"}
                         >
@@ -515,7 +517,7 @@ export function Projects() {
                           <button
                             type="button"
                             onClick={() => setSelected(item)}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                            className="motion-arrow inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary"
                           >
                             {pt ? "Sobre o projeto" : "About the project"}{" "}
                             <ArrowUpRight className="size-4" />
