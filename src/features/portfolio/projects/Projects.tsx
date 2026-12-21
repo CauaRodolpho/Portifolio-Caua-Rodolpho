@@ -561,7 +561,7 @@ export function Projects() {
     <>
       <Section id="projects">
         <SectionHeader
-          code={pt ? "P03 · Trabalho aplicado" : "P03 · Applied work"}
+          code={pt ? "Trabalho aplicado" : "Applied work"}
           title={pt ? "Projetos e experiências" : "Projects and experience"}
           subtitle={
             pt

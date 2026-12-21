@@ -126,7 +126,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             <div data-hero-fade className="flex items-center gap-3">
               <span className="hero-pulse" aria-hidden="true" />
               <span className="hud-label">
-                {pt ? "P01 · Disponível para oportunidades" : "P01 · Open to opportunities"}
+                {pt ? "Disponível para oportunidades" : "Open to opportunities"}
               </span>
               <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
             </div>
@@ -224,7 +224,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
 
       <Section id="about" className="about-section">
         <SectionHeader
-          code={pt ? "P02 · Sobre mim" : "P02 · About me"}
+          code={pt ? "Sobre mim" : "About me"}
           title={
             pt
               ? "Curioso por natureza. Desenvolvedor na prática."
