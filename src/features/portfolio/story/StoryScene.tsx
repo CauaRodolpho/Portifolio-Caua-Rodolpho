@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "@/components/language-provider";
+import { ACHIEVEMENTS, PROJECTS } from "@/data/portfolio";
 import "./story-scene.css";
 
 export function StoryScene({ start = true }: { start?: boolean }) {
@@ -12,6 +13,16 @@ export function StoryScene({ start = true }: { start?: boolean }) {
   const aboutTitle = pt
     ? "Curioso por natureza. Desenvolvedor na prática."
     : "Curious by nature. A developer through practice.";
+  const resumeFilename = pt ? "curriculo-caua-rodolpho.pdf" : "caua-rodolpho-resume-en.pdf";
+  const resumeHref = `/${resumeFilename}`;
+  const aboutStats = [
+    { value: String(PROJECTS.length), label: pt ? "projetos no portfólio" : "portfolio projects" },
+    {
+      value: String(ACHIEVEMENTS.filter((item) => item.institution === "DIO").length),
+      label: pt ? "formações concluídas na DIO" : "DIO programs completed",
+    },
+    { value: "1", label: pt ? "loja real no ar" : "live client store" },
+  ];
 
   useEffect(() => {
     if (!start) return;
@@ -48,7 +59,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         gsap.set(character, { xPercent: -50, x: 0 });
         gsap.set(about, { autoAlpha: 0, y: 36 });
         gsap.set(".story-about-letter", { yPercent: 65, opacity: 0 });
-        gsap.set(".story-about p", { y: 16, opacity: 0 });
+        gsap.set(".story-about-reveal", { y: 16, opacity: 0 });
         about.inert = true;
         const timeline = gsap.timeline({
           scrollTrigger: {
@@ -102,7 +113,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             0.48,
           )
           .to(
-            ".story-about p",
+            ".story-about-reveal",
             {
               y: 0,
               opacity: 1,
@@ -291,21 +302,68 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             ))}
           </span>
         </h2>
-        <p>
-          {pt
-            ? "Sou o Cauã, desenvolvedor front-end e estudante de Análise e Desenvolvimento de Sistemas na UNINTER."
-            : "I’m Cauã, a front-end developer studying Systems Analysis and Development at UNINTER."}
+        <p className="story-about-lead story-about-reveal">
+          {pt ? (
+            <>
+              Sou o Cauã, <strong>desenvolvedor front-end</strong>. Gosto de pegar uma ideia e
+              transformá-la em uma interface rápida, acessível e agradável de usar.
+            </>
+          ) : (
+            <>
+              I’m Cauã, a <strong>front-end developer</strong>. I like taking an idea and turning it
+              into an interface that is fast, accessible and pleasant to use.
+            </>
+          )}
         </p>
-        <p>
-          {pt
-            ? "Comecei com HTML, CSS e JavaScript e avancei para React, TypeScript e Tailwind CSS. Nos projetos, pratico componentização, integração com APIs e interfaces responsivas."
-            : "I started with HTML, CSS and JavaScript, then moved into React, TypeScript and Tailwind CSS. My projects give me practice with components, API integration and responsive interfaces."}
+        <p className="story-about-reveal">
+          {pt ? (
+            <>
+              No dia a dia uso <strong>React, TypeScript e Tailwind CSS</strong>. Já coloquei no ar
+              o <strong>Ateliê AnaCraft</strong>, uma loja feita para um ateliê de verdade, e uso
+              meus projetos para praticar o que um time espera: componentes reutilizáveis,
+              integração com APIs, responsividade e deploy.
+            </>
+          ) : (
+            <>
+              Day to day I work with <strong>React, TypeScript and Tailwind CSS</strong>. I shipped{" "}
+              <strong>Ateliê AnaCraft</strong>, a store built for a real craft studio, and I use my
+              projects to practice what a team expects: reusable components, API integration,
+              responsive layouts and deployment.
+            </>
+          )}
         </p>
-        <p>
-          {pt
-            ? "Concluí a Formação Node.js Fundamentals pela DIO e sigo estudando SQL e inglês. Busco minha primeira oportunidade para contribuir com um time e evoluir em direção ao desenvolvimento Full Stack."
-            : "I completed DIO’s Node.js Fundamentals program and continue studying SQL and English. I’m looking for my first opportunity to contribute to a team and grow into Full Stack development."}
+        <p className="story-about-reveal">
+          {pt ? (
+            <>
+              Curso ADS na UNINTER e estudo Node.js e SQL rumo ao Full Stack. Busco minha{" "}
+              <strong>primeira vaga como dev front-end júnior</strong>, para aprender rápido e
+              contribuir desde a primeira semana.
+            </>
+          ) : (
+            <>
+              I study Systems Analysis and Development at UNINTER and I’m learning Node.js and SQL
+              on the way to Full Stack. I’m looking for my{" "}
+              <strong>first junior front-end role</strong>, to learn fast and contribute from week
+              one.
+            </>
+          )}
         </p>
+        <dl className="story-about-stats story-about-reveal">
+          {aboutStats.map((stat) => (
+            <div key={stat.label}>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="story-about-actions story-about-reveal">
+          <a className="story-about-cta" href="#projects">
+            {pt ? "Ver projetos" : "See projects"} <span aria-hidden="true">→</span>
+          </a>
+          <a className="story-about-link" href={resumeHref} download={resumeFilename}>
+            {pt ? "Baixar currículo" : "Download résumé"}
+          </a>
+        </div>
       </section>
     </section>
   );
