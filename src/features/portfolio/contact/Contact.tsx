@@ -1,7 +1,7 @@
-import { Github, Linkedin, Mail, MessageCircle, FileText, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, MessageCircle, FileText, ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/ui/portfolio";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
-import { CONTACT_EMAIL, getGmailComposeUrl, PROFILE } from "@/data/portfolio";
+import { CONTACT_EMAIL, getContactMessage, getEmailUrl, PROFILE } from "@/data/portfolio";
 import { useLanguage } from "@/components/language-provider";
 import "./contact-editorial.css";
 
@@ -10,7 +10,7 @@ const CHANNELS = [
     label: "LinkedIn",
     value: "in/cauã-rodolpho",
     icon: Linkedin,
-    href: "https://www.linkedin.com/in/cauã-rodolpho/",
+    href: "https://www.linkedin.com/in/cau%C3%A3-rodolpho/",
   },
   {
     label: "GitHub",
@@ -19,16 +19,10 @@ const CHANNELS = [
     href: "https://github.com/CauaRodolpho",
   },
   {
-    label: "Gmail",
-    value: CONTACT_EMAIL,
-    icon: Mail,
-    href: "",
-  },
-  {
     label: "WhatsApp",
-    value: "Solicitar orçamento",
+    value: "Enviar mensagem",
     icon: MessageCircle,
-    href: "https://wa.me/5516996247033?text=Olá%20Cauã!%20Gostaria%20de%20conversar%20sobre%20um%20projeto.",
+    href: "https://wa.me/5516996247033",
   },
   {
     label: "Currículo",
@@ -58,9 +52,7 @@ export function Contact() {
             data-motion="link"
             data-magnetic="0.18"
             className="contact-main-email"
-            href={getGmailComposeUrl(language)}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={getEmailUrl(language)}
           >
             {CONTACT_EMAIL}
             <ArrowUpRight aria-hidden="true" />
@@ -76,9 +68,13 @@ export function Contact() {
           className="contact-directory"
           aria-label={pt ? "Outras formas de contato" : "Other ways to connect"}
         >
-          {CHANNELS.filter((channel) => channel.label !== "Gmail").map((channel) => {
+          {CHANNELS.map((channel) => {
             const isResume = channel.label === "Currículo";
-            const href = isResume ? resumeHref : channel.href;
+            const href = isResume
+              ? resumeHref
+              : channel.label === "WhatsApp"
+                ? `${channel.href}?text=${encodeURIComponent(getContactMessage(language))}`
+                : channel.href;
             return (
               <li key={channel.label}>
                 <a

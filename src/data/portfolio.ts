@@ -1,27 +1,16 @@
-export const PROFILE = {
-  name: "Cauã Rodolpho",
-  role: "Desenvolvedor Front-End Júnior",
-  status: "DISPONÍVEL PARA OPORTUNIDADES E PROJETOS",
-  mission: "Evoluindo como Desenvolvedor Full Stack",
-  summary:
-    "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, TypeScript, Node.js e Tailwind CSS.",
-} as const;
+export const PROFILE = { name: "Cauã Rodolpho" } as const;
 
 export const CONTACT_EMAIL = "cauarodolpho@gmail.com";
 
-export function getGmailComposeUrl(language: "pt" | "en") {
-  const params = new URLSearchParams({
-    view: "cm",
-    fs: "1",
-    to: CONTACT_EMAIL,
-    su: language === "pt" ? "Contato pelo portfólio" : "Portfolio contact",
-    body:
-      language === "pt"
-        ? "Olá, Cauã! Gostaria de conversar sobre uma oportunidade ou projeto."
-        : "Hello, Cauã! I would like to discuss an opportunity or project.",
-  });
+export function getContactMessage(language: "pt" | "en") {
+  return language === "pt"
+    ? "Olá, Cauã! Vi seu portfólio e gostaria de conversar sobre uma oportunidade."
+    : "Hello, Cauã! I saw your portfolio and would like to talk about an opportunity.";
+}
 
-  return `https://mail.google.com/mail/?${params.toString()}`;
+export function getEmailUrl(language: "pt" | "en") {
+  const subject = language === "pt" ? "Contato pelo portfólio" : "Portfolio contact";
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(getContactMessage(language))}`;
 }
 
 export const NAV_ITEMS = [

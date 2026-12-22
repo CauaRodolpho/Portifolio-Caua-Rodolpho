@@ -30,12 +30,12 @@ export function ActionLink({
   return (
     <a
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 font-mono text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "inline-flex items-center justify-center gap-2 rounded-lg min-h-11 px-4 py-2.5 font-mono text-[13px] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         variant === "primary" &&
-          "border border-primary/45 bg-primary/10 text-primary hover:-translate-y-0.5 hover:bg-primary/15",
+          "border border-primary bg-primary font-medium text-primary-foreground hover:-translate-y-0.5 hover:bg-primary/90",
         variant === "secondary" &&
-          "border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground",
-        variant === "ghost" && "px-2 text-muted-foreground hover:text-foreground",
+          "border border-border bg-background/80 text-foreground hover:border-primary/40 hover:text-foreground",
+        variant === "ghost" && "min-w-11 px-2 text-muted-foreground hover:text-foreground",
         className,
       )}
       {...props}

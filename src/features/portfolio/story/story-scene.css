@@ -5,64 +5,63 @@
   min-height: 100svh;
   padding-block: 120px 72px;
 }
-/* Fundo em gradiente granulado (sem grade): manchas de cor desfocadas e ruído analógico. */
-.hero-gradient {
+/* Fundo da hero: luz na água em WebGL (HeroWater). O gradiente aparece se não houver WebGL. */
+.hero-water {
   position: absolute;
-  inset: -16px;
-  overflow: hidden;
+  inset: 0;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, black 52%, rgb(0 0 0 / 45%) 75%, transparent 96%);
+  background: radial-gradient(
+    ellipse at 82% 34%,
+    color-mix(in oklab, var(--primary) 26%, transparent),
+    transparent 62%
+  );
+  mask-image: linear-gradient(to bottom, black 62%, transparent 98%);
 }
-.hero > .hero-grain {
-  mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+.hero-water.is-live {
+  background: none;
 }
-.hero-blob {
+.hero-water canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* A coluna do texto recebe pouca luz; o lado da ilustração recebe toda. */
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 16%) 0%, rgb(0 0 0 / 16%) 49%, black 70%);
+}
+@media (max-width: 1023px) {
+  /* Texto em cima, ilustração embaixo: a luz forte fica no topo e em volta do painel. */
+  .hero-water canvas {
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 90%) 0,
+      rgb(0 0 0 / 80%) 60px,
+      rgb(0 0 0 / 16%) 112px,
+      rgb(0 0 0 / 16%) 500px,
+      black 720px
+    );
+  }
+}
+.hero-water-toggle {
   position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--glass-border);
   border-radius: 999px;
-  filter: blur(90px);
-  opacity: 0.42;
-  will-change: transform;
+  background: var(--glass-bg);
+  color: var(--foreground);
+  cursor: pointer;
 }
-.hero-blob-a {
-  width: 46vw;
-  height: 46vw;
-  right: -8vw;
-  top: 4%;
-  background: color-mix(in oklab, var(--primary) 60%, transparent);
-  animation: hero-drift-a 22s ease-in-out infinite alternate;
+/* Sem WebGL não há movimento para pausar. */
+.hero-water:not(.is-live) + .hero-water-toggle {
+  display: none;
 }
-.hero-blob-b {
-  width: 38vw;
-  height: 38vw;
-  left: -10vw;
-  bottom: 0;
-  background: color-mix(in oklab, var(--accent) 55%, transparent);
-  opacity: 0.28;
-  animation: hero-drift-b 26s ease-in-out infinite alternate;
-}
-.hero-blob-c {
-  width: 28vw;
-  height: 28vw;
-  left: 38%;
-  top: 30%;
-  background: color-mix(in oklab, var(--accent) 48%, transparent);
-  opacity: 0.35;
-  animation: hero-drift-c 30s ease-in-out infinite alternate;
-}
-@keyframes hero-drift-a {
-  to {
-    transform: translate(-8vw, 6vw) scale(1.1);
-  }
-}
-@keyframes hero-drift-b {
-  to {
-    transform: translate(10vw, -6vw) scale(0.92);
-  }
-}
-@keyframes hero-drift-c {
-  to {
-    transform: translate(-12vw, 8vw) scale(1.15);
-  }
+.hero-water-toggle svg {
+  width: 16px;
+  height: 16px;
 }
 .hero-grain {
   position: absolute;
@@ -76,9 +75,6 @@
   mix-blend-mode: multiply;
   opacity: 0.1;
 }
-:root:not(.dark) .hero-blob {
-  opacity: 0.3;
-}
 .hero-name {
   font-size: clamp(52px, 8.4vw, 112px);
   line-height: 0.95;
@@ -86,7 +82,9 @@
 .hero-word {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.06em;
+  /* Espaço para a perna do "p" não ser cortada pela máscara da animação. */
+  padding-bottom: 0.22em;
+  margin-bottom: -0.16em;
 }
 .hero-word + .hero-word {
   color: transparent;
@@ -125,7 +123,7 @@
   padding: 4px 12px;
   border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
   border-radius: 999px;
-  background: color-mix(in oklab, var(--primary) 8%, transparent);
+  background: color-mix(in oklab, var(--primary) 6%, var(--background));
   color: var(--primary);
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: 12px;
@@ -178,31 +176,6 @@
     width: min(100%, 340px);
   }
 }
-/* Símbolos de código flutuando devagar ao fundo. */
-.hero-glyphs {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.hero-glyphs span {
-  position: absolute;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: clamp(14px, 1.4vw, 20px);
-  color: color-mix(in oklab, var(--primary) 55%, transparent);
-  opacity: 0.35;
-  animation: hero-float 12s ease-in-out infinite;
-}
-@keyframes hero-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translateY(-22px) rotate(6deg);
-    opacity: 0.5;
-  }
-}
 /* Personagem "respirando" dentro do painel. */
 .hero-portrait-frame img {
   animation: hero-breathe 6s ease-in-out infinite;
@@ -218,18 +191,13 @@
     scale: 1.012;
   }
 }
-@media (max-width: 767px) {
-  .hero-glyphs span:nth-child(n + 4) {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-glyphs span,
   .hero-portrait-frame img,
-  .hero-pulse::after,
-  .hero-blob {
+  .hero-pulse::after {
     animation: none;
+  }
+  .hero-water-toggle {
+    display: none;
   }
 }
 

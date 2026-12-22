@@ -1,25 +1,19 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowDown, FileText, Github, Linkedin } from "lucide-react";
+import { ArrowDown, FileText, Github, Linkedin, Pause, Play } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Section, SectionHeader } from "@/components/ui/portfolio";
 import { ActionLink } from "@/components/ui/button";
 import { PROJECTS } from "@/data/portfolio";
+import { HeroWater } from "./HeroWater";
 import "./story-scene.css";
 
 const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
-const GLYPHS = [
-  { text: "</>", x: "8%", y: "18%", delay: "0s" },
-  { text: "{ }", x: "46%", y: "12%", delay: "-4s" },
-  { text: "=>", x: "54%", y: "78%", delay: "-8s" },
-  { text: "( )", x: "88%", y: "86%", delay: "-2s" },
-  { text: "[ ]", x: "34%", y: "92%", delay: "-6s" },
-  { text: "&&", x: "92%", y: "14%", delay: "-10s" },
-];
 
 export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const played = useRef(false);
+  const [waterPlaying, setWaterPlaying] = useState(true);
   const { language } = useLanguage();
   const pt = language === "pt";
   const aboutStats = [
@@ -62,7 +56,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     return () => media.revert();
   }, [start]);
 
-  // Parallax 2D: o painel e o fundo seguem o ponteiro em direções opostas.
+  // Parallax 2D: a ilustração acompanha o ponteiro; a água reage dentro do HeroWater.
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
@@ -70,29 +64,21 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
       const hero = scene.querySelector<HTMLElement>(".hero");
       const portrait = scene.querySelector<HTMLElement>(".hero-portrait-parallax");
-      const gradient = scene.querySelector<HTMLElement>(".hero-gradient");
-      const glyphs = scene.querySelector<HTMLElement>(".hero-glyphs");
-      if (!hero || !portrait || !gradient || !glyphs) return;
-      const moves = [
-        [portrait, 14],
-        [gradient, -24],
-        [glyphs, 30],
-      ] as const;
-      const setters = moves.map(([element, depth]) => ({
-        x: gsap.quickTo(element, "x", { duration: 0.8, ease: "power3.out" }),
-        y: gsap.quickTo(element, "y", { duration: 0.8, ease: "power3.out" }),
-        depth,
-      }));
+      if (!hero || !portrait) return;
+      const depth = 14;
+      const x = gsap.quickTo(portrait, "x", { duration: 0.8, ease: "power3.out" });
+      const y = gsap.quickTo(portrait, "y", { duration: 0.8, ease: "power3.out" });
       const onMove = (event: PointerEvent) => {
         const rect = hero.getBoundingClientRect();
         const dx = (event.clientX - rect.left) / rect.width - 0.5;
         const dy = (event.clientY - rect.top) / rect.height - 0.5;
-        setters.forEach(({ x, y, depth }) => {
-          x(dx * depth);
-          y(dy * depth);
-        });
+        x(dx * depth);
+        y(dy * depth);
       };
-      const onLeave = () => setters.forEach(({ x, y }) => (x(0), y(0)));
+      const onLeave = () => {
+        x(0);
+        y(0);
+      };
       hero.addEventListener("pointermove", onMove);
       hero.addEventListener("pointerleave", onLeave);
       return () => {
@@ -110,22 +96,23 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <div className="hero-gradient" aria-hidden="true">
-          <span className="hero-blob hero-blob-a" />
-          <span className="hero-blob hero-blob-b" />
-          <span className="hero-blob hero-blob-c" />
-        </div>
-        <div className="hero-grain" aria-hidden="true" />
-        <div className="hero-glyphs" aria-hidden="true">
-          {GLYPHS.map((glyph) => (
-            <span
-              key={glyph.text}
-              style={{ left: glyph.x, top: glyph.y, animationDelay: glyph.delay }}
-            >
-              {glyph.text}
-            </span>
-          ))}
-        </div>
+        <HeroWater playing={waterPlaying} />
+        <button
+          type="button"
+          className="hero-water-toggle"
+          onClick={() => setWaterPlaying((value) => !value)}
+          aria-label={
+            waterPlaying
+              ? pt
+                ? "Pausar animação do fundo"
+                : "Pause background animation"
+              : pt
+                ? "Retomar animação do fundo"
+                : "Resume background animation"
+          }
+        >
+          {waterPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        </button>
 
         <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div>
