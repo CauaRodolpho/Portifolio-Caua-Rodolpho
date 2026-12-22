@@ -22,7 +22,7 @@ Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação
 
 Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o problema, minha contribuição, tecnologias utilizadas e limitações de cada entrega. O objetivo é permitir que quem avalia meu trabalho conheça as interfaces e entenda as decisões por trás delas.
 
-A apresentação segue um único sistema visual: detalhes em ciano e painéis com cantos de HUD. O fundo da hero é uma simulação de luz atravessando a água (cáusticas), escrita em WebGL sem biblioteca, que reage ao mouse e muda com o tema, com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
+A apresentação segue um único sistema visual: detalhes em ciano e painéis com cantos de HUD. O fundo da hero é um feixe de fibras ópticas em 3D, escrito em WebGL sem biblioteca, que gira e se abre com o mouse e muda com o tema, com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
 
 ## Demonstração
 
@@ -72,7 +72,7 @@ Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza q
 
 **Introdução:** roda uma vez por sessão e pode ser pulada; quem recarrega a página vai direto ao conteúdo.
 
-**Fundo da hero:** o shader em `src/features/portfolio/story/hero-water-shader.ts` calcula onde os raios de luz se cruzam depois da superfície da água. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos pixels, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
+**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
 
 ## Executar localmente
 

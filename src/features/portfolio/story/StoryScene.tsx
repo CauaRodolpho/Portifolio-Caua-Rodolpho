@@ -5,7 +5,7 @@ import { useLanguage } from "@/components/language-provider";
 import { Section, SectionHeader } from "@/components/ui/portfolio";
 import { ActionLink } from "@/components/ui/button";
 import { PROJECTS } from "@/data/portfolio";
-import { HeroWater } from "./HeroWater";
+import { HeroFibers } from "./HeroFibers";
 import "./story-scene.css";
 
 const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
@@ -13,7 +13,7 @@ const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
 export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const played = useRef(false);
-  const [waterPlaying, setWaterPlaying] = useState(true);
+  const [backgroundPlaying, setBackgroundPlaying] = useState(true);
   const { language } = useLanguage();
   const pt = language === "pt";
   const aboutStats = [
@@ -47,7 +47,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           )
           .from(
             ".hero-portrait",
-            { y: 28, opacity: 0, duration: 0.9, clearProps: "transform,opacity" },
+            { y: 28, opacity: 0, duration: 0.9, clearProps: "opacity" },
             0.15,
           );
       },
@@ -56,7 +56,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     return () => media.revert();
   }, [start]);
 
-  // Parallax 2D: a ilustração acompanha o ponteiro; a água reage dentro do HeroWater.
+  // O painel gira em 3D e a ilustração se desloca com o ponteiro; as fibras reagem dentro do HeroFibers.
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
@@ -64,7 +64,11 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
       const hero = scene.querySelector<HTMLElement>(".hero");
       const portrait = scene.querySelector<HTMLElement>(".hero-portrait-parallax");
-      if (!hero || !portrait) return;
+      const panel = scene.querySelector<HTMLElement>(".hero-portrait");
+      if (!hero || !portrait || !panel) return;
+      gsap.set(panel, { transformPerspective: 900 });
+      const turnX = gsap.quickTo(panel, "rotationX", { duration: 0.9, ease: "power3.out" });
+      const turnY = gsap.quickTo(panel, "rotationY", { duration: 0.9, ease: "power3.out" });
       const depth = 14;
       const x = gsap.quickTo(portrait, "x", { duration: 0.8, ease: "power3.out" });
       const y = gsap.quickTo(portrait, "y", { duration: 0.8, ease: "power3.out" });
@@ -74,10 +78,14 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         const dy = (event.clientY - rect.top) / rect.height - 0.5;
         x(dx * depth);
         y(dy * depth);
+        turnX(dy * -10);
+        turnY(dx * 14);
       };
       const onLeave = () => {
         x(0);
         y(0);
+        turnX(0);
+        turnY(0);
       };
       hero.addEventListener("pointermove", onMove);
       hero.addEventListener("pointerleave", onLeave);
@@ -96,13 +104,13 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <HeroWater playing={waterPlaying} />
+        <HeroFibers playing={backgroundPlaying} />
         <button
           type="button"
-          className="hero-water-toggle"
-          onClick={() => setWaterPlaying((value) => !value)}
+          className="hero-fibers-toggle"
+          onClick={() => setBackgroundPlaying((value) => !value)}
           aria-label={
-            waterPlaying
+            backgroundPlaying
               ? pt
                 ? "Pausar animação do fundo"
                 : "Pause background animation"
@@ -111,7 +119,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
                 : "Resume background animation"
           }
         >
-          {waterPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </button>
 
         <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">

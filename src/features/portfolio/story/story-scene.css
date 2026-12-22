@@ -5,42 +5,57 @@
   min-height: 100svh;
   padding-block: 120px 72px;
 }
-/* Fundo da hero: luz na água em WebGL (HeroWater). O gradiente aparece se não houver WebGL. */
-.hero-water {
+/* Fundo da hero: fibras ópticas em WebGL (HeroFibers). O gradiente dá a névoa e fica sozinho sem WebGL. */
+.hero-fibers {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: radial-gradient(
     ellipse at 82% 34%,
-    color-mix(in oklab, var(--primary) 26%, transparent),
+    color-mix(in oklab, var(--primary) 16%, transparent),
     transparent 62%
   );
   mask-image: linear-gradient(to bottom, black 62%, transparent 98%);
 }
-.hero-water.is-live {
-  background: none;
-}
-.hero-water canvas {
+.hero-fibers canvas {
   display: block;
   width: 100%;
   height: 100%;
   /* A coluna do texto recebe pouca luz; o lado da ilustração recebe toda. */
   mask-image: linear-gradient(to right, rgb(0 0 0 / 16%) 0%, rgb(0 0 0 / 16%) 49%, black 70%);
 }
+@media (max-width: 1279px) {
+  .hero-fibers canvas {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 14%) 0%, rgb(0 0 0 / 14%) 56%, black 78%);
+  }
+}
 @media (max-width: 1023px) {
   /* Texto em cima, ilustração embaixo: a luz forte fica no topo e em volta do painel. */
-  .hero-water canvas {
+  .hero-fibers canvas {
     mask-image: linear-gradient(
       to bottom,
       rgb(0 0 0 / 90%) 0,
       rgb(0 0 0 / 80%) 60px,
       rgb(0 0 0 / 16%) 112px,
-      rgb(0 0 0 / 16%) 500px,
-      black 720px
+      rgb(0 0 0 / 16%) 560px,
+      black 760px
     );
   }
 }
-.hero-water-toggle {
+/* Tablet: o parágrafo desce mais que no celular, então a faixa apagada é maior. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-fibers canvas {
+    mask-image: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 90%) 0,
+      rgb(0 0 0 / 80%) 60px,
+      rgb(0 0 0 / 10%) 112px,
+      rgb(0 0 0 / 10%) 640px,
+      black 860px
+    );
+  }
+}
+.hero-fibers-toggle {
   position: absolute;
   right: 20px;
   bottom: 20px;
@@ -56,10 +71,10 @@
   cursor: pointer;
 }
 /* Sem WebGL não há movimento para pausar. */
-.hero-water:not(.is-live) + .hero-water-toggle {
+.hero-fibers:not(.is-live) + .hero-fibers-toggle {
   display: none;
 }
-.hero-water-toggle svg {
+.hero-fibers-toggle svg {
   width: 16px;
   height: 16px;
 }
@@ -196,7 +211,7 @@
   .hero-pulse::after {
     animation: none;
   }
-  .hero-water-toggle {
+  .hero-fibers-toggle {
     display: none;
   }
 }
