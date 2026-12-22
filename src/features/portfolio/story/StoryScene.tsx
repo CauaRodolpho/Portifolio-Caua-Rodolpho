@@ -18,7 +18,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
   const pt = language === "pt";
   const aboutStats = [
     { value: String(PROJECTS.length), label: pt ? "projetos no portfólio" : "portfolio projects" },
-    { value: "9", label: pt ? "formações concluídas na DIO" : "DIO programs completed" },
+    { value: "7", label: pt ? "formações concluídas na DIO" : "DIO programs completed" },
     { value: "1", label: pt ? "loja real no ar" : "live client store" },
   ];
 
