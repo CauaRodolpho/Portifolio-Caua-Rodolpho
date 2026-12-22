@@ -2,7 +2,7 @@
 
 **Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
-[Aplicação na Vercel](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
+[Aplicação na Vercel](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md)
 
 Fazer cada apresentação corresponder à versão realmente publicada e manter documentação, evidências e navegação consistentes.
 
@@ -87,4 +87,4 @@ Lint, TypeScript, 6 testes e build passaram.
 
 Galeria/toque, zoom e matriz completa precisam de homologação física. Não houve alteração do README de perfil GitHub.
 
-Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.
+Os itens sem aceite integral permanecem abertos.

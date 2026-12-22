@@ -56,6 +56,7 @@ export function Contact() {
           </p>
           <a
             data-motion="link"
+            data-magnetic="0.18"
             className="contact-main-email"
             href={getGmailComposeUrl(language)}
             target="_blank"

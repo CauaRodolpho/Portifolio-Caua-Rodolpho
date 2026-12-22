@@ -1,0 +1,147 @@
+/* Page-wide motion layer. Everything here is decorative and turned off for reduced motion. */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--primary) 30%, transparent),
+    var(--primary) 60%,
+    color-mix(in oklab, var(--accent) 80%, var(--primary))
+  );
+  box-shadow: 0 0 12px color-mix(in oklab, var(--primary) 60%, transparent);
+  transition: opacity 0.3s ease;
+}
+
+/* Project cards: pointer-following glow and a light tilt (driven by MotionEffects). */
+[data-spotlight] {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  isolation: isolate;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#projects [data-spotlight].project-entry {
+  transition:
+    box-shadow 0.4s ease,
+    translate 0.4s ease;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    color-mix(in oklab, var(--primary) 20%, transparent),
+    transparent 62%
+  );
+  transition: opacity 0.35s ease;
+}
+[data-spotlight].is-spotlit {
+  translate: 0 -4px;
+  box-shadow:
+    0 24px 60px -28px color-mix(in oklab, var(--primary) 45%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--primary) 22%, transparent);
+}
+[data-spotlight].is-spotlit::after {
+  opacity: 1;
+}
+
+/* Project image: wipe-in with a slow settle. GSAP sets the start state. */
+[data-motion="image"] img {
+  will-change: transform;
+}
+
+/* Section header rule draws itself; the status dot breathes. */
+[data-header-rule] {
+  transform-origin: left;
+}
+.motion-pulse-dot {
+  position: relative;
+}
+.motion-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1px solid var(--primary);
+  opacity: 0;
+  animation: motion-dot-ping 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+@keyframes motion-dot-ping {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Links: arrows nudge toward where they lead. */
+.motion-arrow svg,
+.contact-main-email svg,
+.contact-directory a > svg {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.motion-arrow:hover svg,
+.motion-arrow:focus-visible svg,
+.contact-main-email:hover svg,
+.contact-main-email:focus-visible svg,
+.contact-directory a:hover > svg,
+.contact-directory a:focus-visible > svg {
+  transform: translate(3px, -3px);
+}
+
+/* Contact rows: an underline sweeps across on hover. */
+.contact-directory a {
+  position: relative;
+}
+.contact-directory a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.contact-directory a:hover::after,
+.contact-directory a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.contact-channel {
+  transition: translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.contact-directory a:hover .contact-channel {
+  translate: 6px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  [data-spotlight]::after,
+  .motion-pulse-dot::after,
+  .contact-directory a::after {
+    display: none;
+  }
+  [data-spotlight].is-spotlit,
+  .contact-directory a:hover .contact-channel {
+    translate: none;
+  }
+}

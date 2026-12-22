@@ -29,7 +29,45 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
             defaults: { duration: 0.6, ease: "power2.out" },
           });
           if (kind === "image") {
-            timeline.fromTo(element, { opacity: 0 }, { opacity: 1, duration: 0.55 });
+            // Wipe the screenshot open from the bottom while it settles from a slight zoom.
+            timeline.fromTo(
+              element,
+              { clipPath: "inset(0 0 100% 0)" },
+              {
+                clipPath: "inset(0 0 0% 0)",
+                duration: 0.9,
+                ease: "power4.inOut",
+                clearProps: "clipPath",
+              },
+            );
+            const image = element.querySelector("img");
+            if (image)
+              timeline.fromTo(
+                image,
+                { scale: 1.12 },
+                { scale: 1, duration: 1.3, ease: "power3.out", clearProps: "transform" },
+                0,
+              );
+          } else if (kind === "rule") {
+            timeline.fromTo(
+              element,
+              { scaleX: 0 },
+              { scaleX: 1, duration: 1, ease: "power3.inOut" },
+            );
+          } else if (kind === "badges") {
+            timeline.fromTo(
+              element.children,
+              { opacity: 0, y: 8, scale: 0.92 },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.4,
+                stagger: 0.05,
+                ease: "back.out(2)",
+                clearProps: "transform",
+              },
+            );
           } else if (kind === "project-copy") {
             timeline.fromTo(
               element.children,

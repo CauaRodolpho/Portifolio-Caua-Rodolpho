@@ -1,9 +1,23 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PROJECTS } from "@/data/portfolio";
 
 describe("portfolio project data", () => {
-  it("keeps the curated projects and experiences", () => {
-    expect(PROJECTS).toHaveLength(6);
+  it("has a generated responsive variant for every 4K mockup", () => {
+    PROJECTS.flatMap((project) => [project.image, ...(project.gallery ?? []).map((g) => g.src)])
+      .filter((src): src is string => Boolean(src?.startsWith("/projects/4k/")))
+      .forEach((src) => {
+        const name = src.replace("/projects/4k/", "").replace(".webp", "");
+        for (const width of [800, 1280, 1920]) {
+          expect(existsSync(`public/projects/sizes/${name}-${width}.webp`)).toBe(true);
+        }
+      });
+  });
+
+  it("points every local image to a file that exists", () => {
+    PROJECTS.flatMap((project) => [project.image, ...(project.gallery ?? []).map((g) => g.src)])
+      .filter((src): src is string => Boolean(src?.startsWith("/")))
+      .forEach((src) => expect(existsSync(`public${src}`)).toBe(true));
   });
 
   it("marks confidential source repositories as private", () => {

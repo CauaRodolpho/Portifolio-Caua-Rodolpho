@@ -7,6 +7,7 @@ import { HudNav } from "@/features/portfolio/navigation/HudNav";
 import { StoryScene } from "@/features/portfolio/story/StoryScene";
 import { Projects } from "@/features/portfolio/projects/Projects";
 import { MotionReady } from "@/components/motion-ready";
+import { MotionEffects } from "@/components/motion-effects";
 import {
   PERSON_STRUCTURED_DATA,
   SITE_DESCRIPTION,
@@ -71,6 +72,7 @@ function Index() {
             inert={!booted}
           >
             <div className="pointer-events-none fixed inset-0 scanlines opacity-[0.05]" />
+            <MotionEffects />
             <HudNav />
             <StoryScene start={booted} />
             <Projects />

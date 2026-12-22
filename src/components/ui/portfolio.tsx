@@ -7,12 +7,21 @@ export function Panel({
   children,
   className,
   corners = true,
+  spotlight = false,
 }: {
   children: ReactNode;
   className?: string;
   corners?: boolean;
+  spotlight?: boolean;
 }) {
-  return <div className={cn("hud-panel", corners && "hud-corner", className)}>{children}</div>;
+  return (
+    <div
+      data-spotlight={spotlight || undefined}
+      className={cn("hud-panel", corners && "hud-corner", className)}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function SectionHeader({
@@ -27,9 +36,13 @@ export function SectionHeader({
   return (
     <div data-reveal className="mb-12">
       <div className="flex items-center gap-3">
-        <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_currentColor]" />
+        <span className="motion-pulse-dot size-1.5 rounded-full bg-primary shadow-[0_0_12px_currentColor]" />
         <span className="hud-label">{code}</span>
-        <span className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent" />
+        <span
+          data-motion="rule"
+          data-header-rule
+          className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent"
+        />
       </div>
       <AnimatedHeading
         className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-semibold"

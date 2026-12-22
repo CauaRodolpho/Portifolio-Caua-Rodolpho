@@ -4,7 +4,7 @@ export const PROFILE = {
   status: "DISPONÍVEL PARA OPORTUNIDADES E PROJETOS",
   mission: "Evoluindo como Desenvolvedor Full Stack",
   summary:
-    "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, Next.js, TypeScript e Tailwind CSS.",
+    "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, TypeScript, Node.js e Tailwind CSS.",
 } as const;
 
 export const CONTACT_EMAIL = "cauarodolpho@gmail.com";
@@ -25,219 +25,18 @@ export function getGmailComposeUrl(language: "pt" | "en") {
 }
 
 export const NAV_ITEMS = [
-  { id: "profile", label: "Início", code: "P01" },
-  { id: "about", label: "Sobre", code: "P02" },
-  { id: "projects", label: "Projetos", code: "P03" },
-  { id: "skills", label: "Habilidades", code: "P04" },
-  { id: "contact", label: "Contato", code: "P07" },
+  { id: "profile", label: "Início" },
+  { id: "about", label: "Sobre" },
+  { id: "projects", label: "Projetos" },
+  { id: "skills", label: "Habilidades" },
+  { id: "contact", label: "Contato" },
 ] as const;
-
-export type SkillStatus = "Unlocked" | "Training" | "Learning" | "In Progress";
-
-export const SKILLS: {
-  name: string;
-  level: number;
-  status: SkillStatus;
-  category: string;
-  startedAt?: string;
-  desc: string;
-}[] = [
-  {
-    name: "HTML5",
-    level: 95,
-    status: "Unlocked",
-    category: "Core",
-    startedAt: "2025-12-01",
-    desc: "Semântica, acessibilidade e estrutura sólida.",
-  },
-  {
-    name: "CSS3",
-    level: 90,
-    status: "Unlocked",
-    category: "Core",
-    startedAt: "2025-12-01",
-    desc: "Layout moderno, responsividade e motion.",
-  },
-  {
-    name: "JavaScript (ES6+)",
-    level: 80,
-    status: "Unlocked",
-    category: "Core",
-    startedAt: "2026-02-01",
-    desc: "ES moderno, assincronia e manipulação de dados.",
-  },
-  {
-    name: "TypeScript",
-    level: 72,
-    status: "Training",
-    category: "Language",
-    startedAt: "2026-06-01",
-    desc: "Tipagem estática, generics e segurança de contrato.",
-  },
-  {
-    name: "React.js",
-    level: 75,
-    status: "Training",
-    category: "Framework",
-    startedAt: "2026-04-01",
-    desc: "Componentização, estado e composição de UI.",
-  },
-  {
-    name: "Next.js",
-    level: 65,
-    status: "Learning",
-    category: "Framework",
-    startedAt: "2026-06-01",
-    desc: "Rotas, renderização híbrida e otimização.",
-  },
-  {
-    name: "Angular",
-    level: 35,
-    status: "Learning",
-    category: "Framework",
-    startedAt: "2026-10-01",
-    desc: "Componentes, templates, serviços e arquitetura de aplicações.",
-  },
-  {
-    name: "Tailwind CSS",
-    level: 85,
-    status: "Training",
-    category: "Styling",
-    startedAt: "2026-06-01",
-    desc: "Design tokens e sistemas visuais consistentes.",
-  },
-  {
-    name: "Styled Components",
-    level: 65,
-    status: "Training",
-    category: "Styling",
-    startedAt: "2026-04-01",
-    desc: "Estilização com escopo de componente.",
-  },
-  {
-    name: "GSAP",
-    level: 60,
-    status: "Learning",
-    category: "Motion",
-    startedAt: "2026-04-01",
-    desc: "Timelines, ScrollTrigger e motion com propósito.",
-  },
-  {
-    name: "Node.js",
-    level: 35,
-    status: "Learning",
-    category: "Runtime",
-    desc: "Módulos, programação assíncrona e desenvolvimento de APIs.",
-  },
-  {
-    name: "Vite",
-    level: 75,
-    status: "Training",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Ambiente de desenvolvimento e builds rápidos para aplicações web.",
-  },
-  {
-    name: "Git",
-    level: 75,
-    status: "Unlocked",
-    category: "Ferramentas e fluxo de trabalho",
-    startedAt: "2026-02-01",
-    desc: "Versionamento, branches e organização do histórico do código.",
-  },
-  {
-    name: "GitHub",
-    level: 75,
-    status: "Unlocked",
-    category: "Ferramentas e fluxo de trabalho",
-    startedAt: "2026-02-01",
-    desc: "Repositórios, colaboração e acompanhamento de projetos.",
-  },
-  {
-    name: "VS Code",
-    level: 90,
-    status: "Unlocked",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Editor principal para desenvolvimento, depuração e produtividade.",
-  },
-  {
-    name: "Figma",
-    level: 55,
-    status: "Learning",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Leitura de layouts, prototipação e colaboração visual.",
-  },
-  {
-    name: "Vercel",
-    level: 75,
-    status: "Training",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Deploy, previews e acompanhamento de aplicações web.",
-  },
-  {
-    name: "npm",
-    level: 70,
-    status: "Training",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Gerenciamento de pacotes e scripts de projetos JavaScript.",
-  },
-  {
-    name: "pnpm",
-    level: 70,
-    status: "Training",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Instalação eficiente de dependências e gestão de workspaces.",
-  },
-  {
-    name: "Postman",
-    level: 55,
-    status: "Learning",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Testes, documentação e validação de APIs.",
-  },
-  {
-    name: "Docker",
-    level: 45,
-    status: "Learning",
-    category: "Ferramentas e fluxo de trabalho",
-    desc: "Ambientes isolados e serviços locais reproduzíveis.",
-  },
-  {
-    name: "GitHub Copilot",
-    level: 70,
-    status: "Training",
-    category: "Ferramentas de IA",
-    desc: "Assistência de código, sugestões e apoio à produtividade.",
-  },
-  {
-    name: "ChatGPT / Codex",
-    level: 75,
-    status: "Training",
-    category: "Ferramentas de IA",
-    desc: "Planejamento, implementação, revisão e resolução de problemas.",
-  },
-  {
-    name: "Claude",
-    level: 65,
-    status: "Training",
-    category: "Ferramentas de IA",
-    desc: "Análise de código, documentação e apoio na tomada de decisões.",
-  },
-  {
-    name: "Gemini",
-    level: 65,
-    status: "Training",
-    category: "Ferramentas de IA",
-    desc: "Pesquisa, ideação e apoio em tarefas de desenvolvimento.",
-  },
-];
 
 export type PortfolioProject = {
   privateCode?: boolean;
-  kind: "Main Quest" | "Side Quest";
   title: string;
   tagline: string;
   description?: string;
-  difficulty: string;
   status: string;
   tech: string[];
   architecture: string;
@@ -246,9 +45,6 @@ export type PortfolioProject = {
   roadmap: string[];
   highlights?: string[];
   origin?: string;
-  originLinks?: { label: string; url: string }[];
-  demoAvailable?: boolean;
-  featured?: boolean;
   image?: string;
   gallery?: { src: string; label: string; fit?: "cover" | "contain" }[];
   imageFit?: "cover" | "contain";
@@ -261,14 +57,12 @@ export type PortfolioProject = {
 
 export const PROJECTS: PortfolioProject[] = [
   {
-    kind: "Main Quest",
     title: "SnorksLife",
     privateCode: true,
     tagline:
       "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.",
     description:
       "Aplicação Full Stack em beta com tarefas, hábitos, metas, finanças, treinos e alimentação. Demonstração pública isolada com dados fictícios.",
-    difficulty: "S",
     status: "Beta público",
     tech: [
       "React",
@@ -302,15 +96,7 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Idealizei o produto, defini prioridades, dei feedback de usabilidade e configurei as plataformas. ChatGPT/Codex apoiou código, diagnóstico, testes e documentação. A apresentação distingue essa colaboração e não atribui autoria humana manual a todo o código.",
-    originLinks: [
-      {
-        label: "Estudo de caso: decisões, IA e limites",
-        url: "https://lifetracker-ruddy.vercel.app/case-study",
-      },
-    ],
     caseStudy: "https://lifetracker-ruddy.vercel.app/case-study",
-    demoAvailable: true,
-    featured: true,
     image: "/projects/4k/snorkslife-devices.webp",
     gallery: [
       {
@@ -335,13 +121,11 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://lifetracker-ruddy.vercel.app/demo",
   },
   {
-    kind: "Main Quest",
     title: "AuthFlow",
     tagline:
       "Autenticação e gestão de usuários com acesso demo, sessões JWT e painel CRUD integrado ao MongoDB.",
     description:
       "Aplicação Full Stack para autenticação e gerenciamento de usuários fictícios, com login, criação de conta, rotas protegidas e integração completa entre front-end, API e banco de dados.",
-    difficulty: "S+",
     status: "Online",
     tech: [
       "React",
@@ -379,18 +163,6 @@ export const PROJECTS: PortfolioProject[] = [
     ],
     origin:
       "Começou a partir de aulas do DevClub e evoluiu para uma aplicação Full Stack própria. Refiz a interface e ampliei o projeto com TypeScript, acesso demo, validações, rotas protegidas, dashboard, Spline 3D e deploy separado do front-end e da API.",
-    originLinks: [
-      {
-        label: "Aula base - Front-End",
-        url: "https://www.youtube.com/watch?v=_gHr2Pe5LCY",
-      },
-      {
-        label: "Aula base - Back-End",
-        url: "https://www.youtube.com/watch?v=PyrMT0GA3sE",
-      },
-    ],
-    demoAvailable: true,
-    featured: true,
     image: "/projects/4k/authflow-devices.webp",
     gallery: [
       {
@@ -421,12 +193,10 @@ export const PROJECTS: PortfolioProject[] = [
     api: "https://authflow-api-wheat.vercel.app/health",
   },
   {
-    kind: "Main Quest",
     title: "Chronos",
     tagline: "Planejamento financeiro com simulação de renda, despesas e metas, apoiado por IA.",
-    difficulty: "S",
-    status: "In Development",
-    tech: ["React", "TypeScript", "Tailwind CSS", "IA APIs (LLM Keys)"],
+    status: "Em desenvolvimento",
+    tech: ["React", "TypeScript", "Tailwind CSS", "API de LLM"],
     architecture:
       "Simulações financeiras no navegador, histórico local e integração com IA por uma API de servidor.",
     problem: "Entender quanto guardar por mês e se uma meta cabe no orçamento disponível.",
@@ -451,12 +221,10 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://chronosai-one.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "ApexMetrics",
     tagline: "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.",
     description:
       "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.",
-    difficulty: "S",
     status: "Online",
     tech: ["Angular", "TypeScript", "Node.js", "Express", "RxJS", "Vitest", "Vercel"],
     architecture:
@@ -507,12 +275,10 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://fullstack-formula1.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "FlowTask",
     tagline: "Gestão de projetos e tarefas com Kanban, revisão e perfis demonstrativos.",
     description:
       "Aplicação Front-End que simula o dia a dia de uma equipe de desenvolvimento, com acompanhamento de projetos, produtividade e entregas.",
-    difficulty: "S",
     status: "Online",
     tech: [
       "React",
@@ -554,13 +320,11 @@ export const PROJECTS: PortfolioProject[] = [
     demo: "https://flowstack-ivory.vercel.app/",
   },
   {
-    kind: "Main Quest",
     title: "Ateliê AnaCraft",
     privateCode: true,
     tagline: "Loja de artesanato personalizado com catálogo, pacotes e envio de pedidos.",
     description:
       "E-commerce com busca, favoritos, carrinho e personalização, conectado a uma API de catálogo e pedidos.",
-    difficulty: "S",
     status: "Online",
     tech: [
       "React",
@@ -619,194 +383,4 @@ export const PROJECTS: PortfolioProject[] = [
     github: "https://github.com/CauaRodolpho/Loja-Atelie",
     demo: "https://loja-atelie-phi.vercel.app/",
   },
-];
-
-export const TIMELINE = [
-  {
-    level: "Level 1",
-    title: "Fundamentos",
-    desc: "HTML, CSS, semântica, responsividade e acessibilidade.",
-    period: "2024 — 2025",
-  },
-  {
-    level: "Level 2",
-    title: "Formação JavaScript Developer",
-    desc: "Conclusão da formação da DIO com foco em DOM, eventos, assincronicidade, orientação a objetos e consumo de APIs REST.",
-    period: "Fevereiro de 2026",
-  },
-  {
-    level: "Level 3",
-    title: "Formação React Developer - DIO",
-    desc: "Aprofundamento em componentes, estados, consumo de APIs e construção de interfaces modernas com React.",
-    period: "Junho de 2026",
-  },
-  {
-    level: "Level 4",
-    title: "Santander 2026 - AI React Front-End",
-    desc: "Bootcamp da DIO com React, TypeScript e aplicação de Inteligência Artificial em um projeto prático.",
-    period: "Agosto de 2026",
-  },
-  {
-    level: "Level 5",
-    title: "Formação TypeScript Fullstack Developer",
-    desc: "Conclusão da formação em TypeScript, arquitetura de aplicações e fundamentos de desenvolvimento front-end e back-end.",
-    period: "Setembro de 2026",
-  },
-  {
-    level: "Level 6",
-    title: "Projetos práticos",
-    desc: "AuthFlow, ApexMetrics, FlowTask e Ateliê AnaCraft transformaram estudos em entregas reais.",
-    period: "2026",
-  },
-  {
-    level: "Level 7",
-    title: "IA como ferramenta de desenvolvimento",
-    desc: "Conclusão da Formação GitHub Copilot e evolução no uso de GitHub Copilot, ChatGPT/Codex, Claude e Gemini para estudar, planejar, revisar código e resolver problemas.",
-    period: "Outubro de 2026",
-  },
-  {
-    level: "Level 8",
-    title: "Formação Angular Developer",
-    desc: "Conclusão da formação da DIO com estudos em Angular, TypeScript, componentes, serviços, rotas e arquitetura de aplicações.",
-    period: "Outubro de 2026",
-  },
-  {
-    level: "Level 9",
-    title: "Node.js e visão Full Stack",
-    desc: "Conclusão da Formação Node.js Fundamentals pela DIO, fortalecendo a base de desenvolvimento back-end.",
-    period: "Novembro de 2026",
-  },
-  {
-    level: "Current",
-    title: "SQL e bancos de dados relacionais",
-    desc: "Formação SQL Database Specialist em andamento, com estudos em SQL, MySQL e modelagem de dados, junto à graduação em ADS e ao inglês técnico.",
-    period: "Em andamento",
-  },
-  {
-    level: "Next",
-    title: "Primeira oportunidade Front-End Júnior",
-    desc: "Aplicar o aprendizado em produtos reais e evoluir junto a um time de tecnologia.",
-    period: "Próximo objetivo",
-  },
-];
-
-export const ACHIEVEMENTS = [
-  {
-    title: "Formação Node.js Fundamentals",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-11",
-    desc: "Fundamentos de Node.js, módulos, npm e programação assíncrona aplicados em desafios práticos.",
-  },
-  {
-    title: "Santander 2026 - AI React Front-End",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-08",
-    desc: "Formação em React Front-End com aplicação de Inteligência Artificial.",
-  },
-  {
-    title: "Formação React Developer - DIO",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-06",
-    desc: "Componentização e desenvolvimento de interfaces com React.",
-  },
-  {
-    title: "Formação JavaScript Developer - DIO",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-02",
-    desc: "Fundamentos, DOM, assincronicidade e consumo de APIs.",
-  },
-  {
-    title: "Formação TypeScript Fullstack Developer",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-09",
-    desc: "TypeScript, arquitetura de aplicações, front-end e fundamentos de back-end.",
-  },
-  {
-    title: "Formação GitHub Copilot",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-10",
-    desc: "Uso do GitHub Copilot como apoio ao desenvolvimento, revisão e produtividade.",
-  },
-  {
-    title: "Formação Angular Developer",
-    state: "Unlocked",
-    institution: "DIO",
-    completedAt: "2026-10",
-    desc: "Formação em Angular, TypeScript, componentes, serviços, rotas e arquitetura de aplicações.",
-  },
-  {
-    title: "Imersão Dev do Futuro - Dev em Dobro",
-    state: "Unlocked",
-    institution: "Dev em Dobro",
-    completedAt: "2026-05",
-    desc: "Imersão prática em desenvolvimento Front-End e construção de projetos.",
-  },
-  {
-    title: "Imersão Arquitetura Web com IA - Alura",
-    state: "Unlocked",
-    institution: "Alura",
-    completedAt: "2026-07",
-    desc: "Arquitetura web e aplicação de Inteligência Artificial no desenvolvimento.",
-  },
-  {
-    title: "DevArt: Projetos de Alto Valor",
-    state: "Unlocked",
-    institution: "Dev em Dobro",
-    completedAt: "2026-02",
-    desc: "Desenvolvimento de projetos com foco em interface, animações e apresentação visual.",
-  },
-] as const;
-
-export const EDUCATION = [
-  {
-    title: "Tecnologia em Análise e Desenvolvimento de Sistemas",
-    institution: "UNINTER",
-    state: "Training",
-    period: "Outubro de 2026 — previsão de conclusão em 2029",
-    desc: "Graduação voltada ao desenvolvimento de software, análise de sistemas e fundamentos de tecnologia.",
-  },
-] as const;
-
-export const COURSES_IN_PROGRESS = [
-  {
-    title: "Formação SQL Database Specialist",
-    state: "Training",
-    institution: "DIO",
-    category: "Banco de dados",
-    desc: "Em estudo desde novembro de 2026: SQL, MySQL, modelagem relacional, consultas, transações e recuperação de dados.",
-  },
-  {
-    title: "New U-best",
-    state: "Training",
-    institution: "UNINTER",
-    category: "Inglês",
-    desc: "Curso de inglês com desenvolvimento progressivo de leitura, escrita, compreensão auditiva e comunicação.",
-  },
-  {
-    title: "English4Tech",
-    state: "Training",
-    institution: "DIO",
-    category: "Inglês para tecnologia",
-    desc: "Inglês aplicado à tecnologia, com foco em listening, speaking, reading e writing para entrevistas e ambientes profissionais.",
-  },
-] as const;
-
-export const STATS = [
-  { label: "Projetos principais", value: "6" },
-  { label: "Tecnologias", value: "10" },
-  { label: "Objetivo", value: "1ª vaga" },
-];
-
-export const LANGUAGES = [
-  { name: "TypeScript", pct: 42 },
-  { name: "JavaScript", pct: 26 },
-  { name: "CSS", pct: 18 },
-  { name: "HTML", pct: 9 },
-  { name: "Other", pct: 5 },
 ];

@@ -3,12 +3,10 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
-import tsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
-    tsconfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
       importProtection: {
         behavior: "error",
@@ -24,6 +22,7 @@ export default defineConfig(({ command }) => ({
     viteReact(),
   ],
   resolve: {
-    dedupe: ["react", "react-dom", "@tanstack/react-query", "@tanstack/react-router"],
+    tsconfigPaths: true,
+    dedupe: ["react", "react-dom", "@tanstack/react-router"],
   },
 }));
