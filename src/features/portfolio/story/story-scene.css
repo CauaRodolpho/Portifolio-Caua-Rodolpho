@@ -29,29 +29,25 @@
     mask-image: linear-gradient(to right, rgb(0 0 0 / 14%) 0%, rgb(0 0 0 / 14%) 56%, black 78%);
   }
 }
-@media (max-width: 1023px) {
-  /* Texto em cima, ilustração embaixo: a luz forte fica no topo e em volta do painel. */
-  .hero-fibers canvas {
-    mask-image: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 90%) 0,
-      rgb(0 0 0 / 80%) 60px,
-      rgb(0 0 0 / 16%) 112px,
-      rgb(0 0 0 / 16%) 560px,
-      black 760px
-    );
-  }
-}
-/* Tablet: o parágrafo desce mais que no celular, então a faixa apagada é maior. */
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-fibers canvas {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 9%) 0%, rgb(0 0 0 / 9%) 58%, black 80%);
+  }
+}
+@media (max-width: 639px) {
+  /* Celular: a luz forte fica atrás do personagem, no topo, e some antes do texto. */
+  .hero-fibers {
+    background: radial-gradient(
+      ellipse 90% 340px at 50% 260px,
+      color-mix(in oklab, var(--primary) 20%, transparent),
+      transparent
+    );
+  }
+  .hero-fibers canvas {
     mask-image: linear-gradient(
       to bottom,
-      rgb(0 0 0 / 90%) 0,
-      rgb(0 0 0 / 80%) 60px,
-      rgb(0 0 0 / 10%) 112px,
-      rgb(0 0 0 / 10%) 640px,
-      black 860px
+      black min(34svh, 290px),
+      rgb(0 0 0 / 12%) min(54svh, 440px)
     );
   }
 }
@@ -177,14 +173,79 @@
 }
 
 @media (max-width: 1023px) {
+  .hero-portrait {
+    height: min(66svh, 620px);
+  }
+}
+/* Celular: pôster. O personagem abre a tela, de meio corpo, e o nome entra sobre a base dele. */
+@media (max-width: 639px) {
   .hero {
-    min-height: auto;
-    padding-block: 112px 48px;
+    align-items: start;
+    padding-block: 76px 40px;
+  }
+  .hero-inner {
+    gap: 0;
   }
   .hero-portrait {
-    height: auto;
-    width: min(100%, 380px);
-    margin-bottom: -48px;
+    order: -1;
+    width: min(100%, 340px);
+    height: min(44svh, 380px);
+    margin: 0 0 -16px;
+    aspect-ratio: auto;
+  }
+  .hero-portrait img {
+    object-fit: cover;
+    object-position: top;
+    mask-image: linear-gradient(to bottom, black 58%, transparent 92%);
+  }
+  /* Botões logo depois do cargo: aparecem sem precisar rolar. */
+  .hero-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .hero-copy > .hero-about,
+  .hero-copy > .hero-stack {
+    order: 1;
+  }
+  .hero-copy .hud-label {
+    white-space: nowrap;
+    letter-spacing: 0.14em;
+    color: var(--foreground);
+  }
+  .hero-role {
+    margin-top: 8px;
+    font-size: clamp(17px, 5.2vw, 22px);
+  }
+  .hero-name {
+    margin-top: 14px;
+    font-size: clamp(34px, 11.9vw, 60px);
+  }
+  .hero-word {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .hero-word + .hero-word {
+    margin-left: 0.2em;
+  }
+  .hero-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .hero-actions > :nth-child(-n + 2) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+  .hero-fibers-toggle {
+    top: 92px;
+    right: 16px;
+    bottom: auto;
+  }
+}
+@media (max-width: 359px) {
+  .hero-actions > :nth-child(-n + 2) {
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

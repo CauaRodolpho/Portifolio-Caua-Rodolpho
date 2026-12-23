@@ -125,8 +125,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </button>
 
-        <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <div>
+        <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          <div className="hero-copy">
             <div data-hero-fade className="flex items-center gap-3">
               <span className="hero-pulse" aria-hidden="true" />
               <span className="hud-label">
@@ -150,13 +150,16 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               ))}
             </h1>
 
-            <p data-hero-fade className="mt-5 font-display text-xl text-foreground sm:text-2xl">
+            <p
+              data-hero-fade
+              className="hero-role mt-5 font-display text-xl text-foreground sm:text-2xl"
+            >
               {pt ? "Desenvolvedor Front-End Júnior" : "Junior Front-End Developer"}
             </p>
 
             <p
               data-hero-fade
-              className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
+              className="hero-about mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
             >
               {pt
                 ? "Construo interfaces responsivas e acessíveis com React e TypeScript, integradas a APIs próprias em Node.js. Todos os projetos abaixo estão publicados e prontos para testar."
@@ -165,7 +168,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
 
             <ul
               data-hero-fade
-              className="mt-6 flex flex-wrap gap-2"
+              className="hero-stack mt-6 flex flex-wrap gap-2"
               aria-label={pt ? "Stack principal" : "Main stack"}
             >
               {STACK.map((tech) => (
@@ -175,7 +178,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               ))}
             </ul>
 
-            <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-hero-fade className="hero-actions mt-8 flex flex-wrap items-center gap-3">
               <ActionLink href="#projects">
                 {pt ? "Ver projetos" : "See projects"} <ArrowDown className="size-4" />
               </ActionLink>
@@ -186,24 +189,26 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               >
                 <FileText className="size-4" /> {pt ? "Baixar currículo" : "Download resume"}
               </ActionLink>
-              <ActionLink
-                href="https://github.com/CauaRodolpho"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                aria-label="GitHub"
-              >
-                <Github className="size-5" />
-              </ActionLink>
-              <ActionLink
-                href="https://www.linkedin.com/in/cau%C3%A3-rodolpho/"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="size-5" />
-              </ActionLink>
+              <div className="flex items-center gap-1">
+                <ActionLink
+                  href="https://github.com/CauaRodolpho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  aria-label="GitHub"
+                >
+                  <Github className="size-5" />
+                </ActionLink>
+                <ActionLink
+                  href="https://www.linkedin.com/in/cau%C3%A3-rodolpho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="size-5" />
+                </ActionLink>
+              </div>
             </div>
           </div>
 

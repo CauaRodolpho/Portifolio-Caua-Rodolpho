@@ -136,11 +136,11 @@ export function HeroFibers({ playing, start = true }: { playing: boolean; start?
     };
     const draw = () => {
       if (lost) return;
-      const wide = width >= 1024;
+      const wide = width >= 640;
       gl.uniform2f(uniforms.view, width, height);
-      // Tela larga: cabo atrás da ilustração. Estreita: a ilustração fica embaixo.
-      gl.uniform2f(uniforms.center, wide ? 0.42 : 0.1, wide ? 0.08 : -0.38);
-      gl.uniform1f(uniforms.scale, wide ? Math.min(width, 1700) * 0.19 : 200);
+      // Tela larga: cabo atrás da ilustração. Celular: atrás do personagem, no topo.
+      gl.uniform2f(uniforms.center, wide ? 0.42 : 0.1, wide ? 0.08 : 1 - 500 / height);
+      gl.uniform1f(uniforms.scale, wide ? Math.min(width, 1700) * 0.19 : 150);
       gl.uniform1f(uniforms.time, time);
       gl.uniform1f(uniforms.light, light);
       gl.uniform1f(uniforms.reveal, reveal * (2 - reveal));
