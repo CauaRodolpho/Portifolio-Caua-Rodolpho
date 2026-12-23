@@ -1,10 +1,61 @@
+import { SITE_DESCRIPTION } from "@/lib/seo/site";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Language = "pt" | "en";
 
 const STORAGE_KEY = "portfolio:language";
 
-const translations: Record<string, string> = {
+// eslint-disable-next-line react-refresh/only-export-components
+export const translations: Record<string, string> = {
+  "Software de organização pessoal, da ideia à publicação, com engenharia assistida por IA.":
+    "Personal organization software, from idea to launch, with AI-assisted engineering.",
+  "Aplicação Full Stack em beta com tarefas, hábitos, metas, finanças, treinos e alimentação. Demonstração pública isolada com dados fictícios.":
+    "Full Stack application in beta with tasks, habits, goals, finances, workouts and nutrition. Isolated public demo with fictional data.",
+  "Frontend React na Vercel, proxy de mesma origem, API Express no Render e Prisma/PostgreSQL no Neon. Monólito modular; escala horizontal ainda exige coordenação compartilhada.":
+    "React front end on Vercel, same-origin proxy, Express API on Render and Prisma/PostgreSQL on Neon. Modular monolith; horizontal scaling still requires shared coordination.",
+  "Reunir registros da rotina sem exigir o uso de todos os módulos e transformar uma ideia própria em produto publicado.":
+    "Bring daily records together without requiring every module, and turn an idea of my own into a published product.",
+  "Condução de desenvolvimento com IA, autenticação por cookie, isolamento por conta, migrations, testes reais, PWA e diagnóstico de deploy. Evidências e limitações documentadas.":
+    "Leading AI-assisted development, cookie authentication, per-account isolation, migrations, real tests, PWA and deployment troubleshooting. Evidence and limitations are documented.",
+  "Idealizei o produto, defini prioridades, dei feedback de usabilidade e configurei as plataformas. ChatGPT/Codex apoiou código, diagnóstico, testes e documentação. A apresentação distingue essa colaboração e não atribui autoria humana manual a todo o código.":
+    "I conceived the product, set priorities, gave usability feedback and configured the platforms. ChatGPT/Codex supported code, troubleshooting, tests and documentation. The presentation makes this collaboration clear and does not claim all the code was written by hand.",
+  "SnorksLife · interfaces em notebook, tablet e celular":
+    "SnorksLife · interfaces on laptop, tablet and phone",
+  "SnorksLife · visão geral no notebook": "SnorksLife · overview on laptop",
+  "SnorksLife · apresentação das interfaces em celulares": "SnorksLife · interfaces on phones",
+  "Começou a partir de aulas do DevClub e evoluiu para uma aplicação Full Stack própria. Refiz a interface e ampliei o projeto com TypeScript, acesso demo, validações, rotas protegidas, dashboard, Spline 3D e deploy separado do front-end e da API.":
+    "It started from DevClub lessons and grew into a Full Stack application of my own. I rebuilt the interface and extended the project with TypeScript, demo access, validation, protected routes, a dashboard, Spline 3D and separate front-end and API deployments.",
+  "AuthFlow · notebook, tablet e celular": "AuthFlow · laptop, tablet and phone",
+  "AuthFlow · autenticação no notebook": "AuthFlow · authentication on laptop",
+  "AuthFlow · autenticação no celular": "AuthFlow · authentication on phone",
+  "AuthFlow · painel de usuários no tablet": "AuthFlow · user dashboard on tablet",
+  "ApexMetrics · notebook, tablet e celular": "ApexMetrics · laptop, tablet and phone",
+  "ApexMetrics · apresentação no notebook": "ApexMetrics · home page on laptop",
+  "ApexMetrics · estatísticas no tablet": "ApexMetrics · statistics on tablet",
+  "ApexMetrics · painel no celular": "ApexMetrics · dashboard on phone",
+  "Criado para simular o fluxo real de uma equipe de desenvolvimento em um único ambiente demonstrativo. O projeto evoluiu com perfis de acesso, Kanban, revisão de entregas, relatórios, validação de backups e persistência local.":
+    "Built to simulate a development team's real workflow in a single demo environment. The project grew with access profiles, Kanban, delivery reviews, reports, backup validation and local persistence.",
+  "Visão geral": "Overview",
+  "Dashboard e Kanban": "Dashboard and Kanban",
+  "Relatórios do projeto": "Project reports",
+  "AnaCraft · notebook, tablet e celular": "AnaCraft · laptop, tablet and phone",
+  "AnaCraft · página inicial no notebook": "AnaCraft · home page on laptop",
+  "AnaCraft · apresentação do ateliê no tablet": "AnaCraft · studio introduction on tablet",
+  "AnaCraft · catálogo no celular": "AnaCraft · catalog on phone",
+  "Validação de utilidade com pessoas reais": "Usefulness validation with real people",
+  "Backup automático de produção e alertas": "Automated production backups and alerts",
+  "Paginação e coordenação antes de múltiplas instâncias":
+    "Pagination and coordination before running multiple instances",
+  "48 testes Vitest, 5 testes Node e 39 verificações de integração/recuperação na rodada documentada":
+    "48 Vitest tests, 5 Node tests and 39 integration/recovery checks in the documented run",
+  "Demonstração com dados fictícios e sem conta compartilhada":
+    "Demo with fictional data and no shared account",
+  "Assistente determinístico com Gemini opcional e confirmação de ações":
+    "Deterministic assistant with optional Gemini and action confirmation",
+  "Histórico de uso da IA, decisões e evidências reproduzíveis":
+    "Record of AI usage, decisions and reproducible evidence",
+  "Ensaio local de carga e restauração sintética, sem extrapolar capacidade de produção":
+    "Local load test and synthetic restore, without extrapolating to production capacity",
   "Planejamento financeiro com simulação de renda, despesas e metas, apoiado por IA.":
     "Financial planning with income, expense and goal simulations, supported by AI.",
   "Simulações financeiras no navegador, histórico local e integração com IA por uma API de servidor.":
@@ -34,8 +85,6 @@ const translations: Record<string, string> = {
   Habilidades: "Skills",
   Contato: "Contact",
   "Desenvolvedor Front-End Júnior": "Junior Front-End Developer",
-  "Desenvolvedor Front-End com foco na criação de interfaces modernas, responsivas e de alta performance, utilizando React, Next.js, TypeScript e Tailwind CSS.":
-    "Front-End Developer focused on creating modern, responsive, high-performance interfaces using React, Next.js, TypeScript, and Tailwind CSS.",
   "Dados da Fórmula 1 com classificação, calendário e comparação livre entre pilotos.":
     "Formula 1 data with standings, a race calendar, and freely selected driver comparisons.",
   "Aplicação Full Stack em Angular e Node.js/Express com catálogo próprio de equipes e circuitos, dados da Jolpica e fotos da OpenF1.":
@@ -94,10 +143,9 @@ const translations: Record<string, string> = {
   "Refino de UX do chat": "Chat UX refinement",
   "Integração com serviços de Inteligência Artificial":
     "Integration with Artificial Intelligence services",
-  "Formação Node.js Fundamentals": "Node.js Fundamentals Program",
   "Sites institucionais": "Company websites",
   "Interfaces React": "React interfaces",
-  "Solicitar orçamento": "Request a quote",
+  "Enviar mensagem": "Send a message",
   Currículo: "Résumé",
   "Baixar PDF": "Download PDF",
   "SISTEMA INICIALIZADO": "SYSTEM INITIALIZED",
@@ -162,7 +210,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (description) {
       description.content =
         language === "pt"
-          ? "Portfólio de Cauã Rodolpho, Desenvolvedor Front-End Júnior em evolução para Full Stack."
+          ? SITE_DESCRIPTION
           : "Portfolio of Cauã Rodolpho, a Junior Front-End Developer growing toward Full Stack development.";
     }
   }, [language]);

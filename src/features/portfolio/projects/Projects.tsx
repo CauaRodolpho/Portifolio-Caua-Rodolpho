@@ -44,12 +44,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         ? [
             {
               src: project.image,
-              label: language === "pt" ? "Interface" : "Interface",
+              label: `Interface · ${project.title}`,
               fit: project.imageFit,
             },
           ]
         : []),
-    [language, project.gallery, project.image, project.imageFit],
+    [project.gallery, project.image, project.imageFit, project.title],
   );
   const activeSlide = slides[slide];
   const isWideMockup = ["SnorksLife", "Ateliê AnaCraft", "ApexMetrics", "AuthFlow"].includes(
@@ -185,7 +185,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                       {...responsiveProjectImage(activeSlide.src)}
                       sizes="(min-width: 1024px) 70vw, 100vw"
                       draggable={false}
-                      alt={`${activeSlide.label} — ${project.title}`}
+                      alt={t(activeSlide.label)}
                       className={`absolute inset-0 size-full ${(activeSlide.fit ?? project.imageFit) === "contain" ? "object-contain" : "object-cover"}`}
                     />
                     {project.imageFit !== "contain" && (
@@ -222,8 +222,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
             {hasMultipleSlides && (
               <div
-                className="mt-3 flex justify-center gap-2"
-                role="tablist"
+                className="project-gallery-dots mt-3 flex justify-center gap-2"
+                role="group"
                 aria-label={language === "pt" ? "Imagens do projeto" : "Project images"}
               >
                 {slides.map((item, index) => (
@@ -231,8 +231,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
                     key={`${item.src}-${item.label}`}
                     type="button"
                     onClick={() => goToSlide(index)}
-                    aria-label={item.label}
-                    aria-selected={slide === index}
+                    aria-label={t(item.label)}
+                    aria-current={slide === index ? "true" : undefined}
                     className={`h-1.5 rounded-full transition-all duration-300 ${slide === index ? "w-8 bg-primary shadow-[0_0_12px_var(--primary)]" : "w-3 bg-border hover:bg-muted-foreground"}`}
                   />
                 ))}
@@ -586,7 +586,9 @@ export function Projects() {
                   {pt ? group.description : group.descriptionEn}
                 </p>
               </div>
-              <div className="grid gap-6 md:grid-cols-2">
+              <div
+                className={`grid gap-6${group.titles.length > 1 ? " md:grid-cols-2" : " project-group-single"}`}
+              >
                 {group.titles.map((title) => {
                   const item = PROJECTS.find((project) => project.title === title);
                   if (!item) return null;

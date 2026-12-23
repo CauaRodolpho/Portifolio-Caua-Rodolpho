@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { translations } from "@/components/language-provider";
 import { PROJECTS } from "@/data/portfolio";
 
 describe("portfolio project data", () => {
@@ -24,6 +25,22 @@ describe("portfolio project data", () => {
     for (const title of ["SnorksLife", "Ateliê AnaCraft"]) {
       expect(PROJECTS.find((project) => project.title === title)?.privateCode).toBe(true);
     }
+  });
+
+  it("has an English version for every project text", () => {
+    const missing = PROJECTS.flatMap((project) => [
+      project.tagline,
+      project.status,
+      project.architecture,
+      project.problem,
+      project.learnings,
+      ...(project.description ? [project.description] : []),
+      ...(project.origin ? [project.origin] : []),
+      ...project.roadmap,
+      ...(project.highlights ?? []),
+      ...(project.gallery ?? []).map((item) => item.label),
+    ]).filter((text) => !(text in translations));
+    expect(missing).toEqual([]);
   });
 
   it("uses a unique title for every project", () => {

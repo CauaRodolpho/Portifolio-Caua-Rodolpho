@@ -1,8 +1,8 @@
 .skills-section {
-  width: min(1200px, calc(100% - 96px));
+  width: min(72rem, calc(100% - 48px));
   margin-inline: auto;
   padding-block: 100px;
-  scroll-margin-top: 30px;
+  scroll-margin-top: 40px;
 }
 .skills-section .section-heading {
   display: flex;
@@ -28,7 +28,6 @@
 }
 @media (max-width: 768px) {
   .skills-section {
-    width: calc(100% - 40px);
     padding-block: 65px;
   }
   .skills-section .section-heading {

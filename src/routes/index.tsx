@@ -39,6 +39,8 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: SOCIAL_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: SITE_TITLE },
+      { property: "og:site_name", content: "Cauã Rodolpho" },
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },

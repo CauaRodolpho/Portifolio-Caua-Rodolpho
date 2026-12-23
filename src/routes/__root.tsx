@@ -8,6 +8,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { THEME_SCRIPT } from "@/lib/theme-script";
 import appCss from "../styles/globals.css?url";
 
 function NotFoundComponent() {
@@ -112,9 +113,14 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <HeadContent />
+        {/* Sem JavaScript a introdução não termina: mostra o conteúdo direto. */}
+        <noscript>
+          <style>{`[data-boot-root]{display:none!important}main{opacity:1!important}`}</style>
+        </noscript>
       </head>
       <body>
         {children}

@@ -10,7 +10,7 @@ export function HudNav() {
   const { theme, toggle } = useTheme();
   const { language, toggleLanguage, t } = useLanguage();
   const [active, setActive] = useState<string>("profile");
-  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -21,33 +21,10 @@ export function HudNav() {
   }, []);
 
   useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const scene = document.querySelector<HTMLElement>(".story-scene");
-      const about = document.getElementById("about");
-      if (!scene || !about) return;
-      const origin = scene.parentElement?.classList.contains("pin-spacer")
-        ? scene.parentElement
-        : scene;
-      const start = origin.getBoundingClientRect().top + window.scrollY;
-      setHidden(
-        scene.classList.contains("is-animated")
-          ? window.scrollY > start + window.innerHeight * 0.25
-          : about.getBoundingClientRect().top < window.innerHeight * 0.65,
-      );
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   useEffect(() => {
@@ -72,8 +49,7 @@ export function HudNav() {
     <nav
       ref={ref}
       aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}
-      className={`story-hud-nav fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(94%,940px)]${hidden ? " is-hidden" : ""}${menuOpen ? " is-menu-open" : ""}`}
-      inert={hidden}
+      className={`story-hud-nav fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(94%,940px)]${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}
     >
       <div className="hud-panel hud-corner flex items-center justify-between gap-2 px-3 py-2">
         <a

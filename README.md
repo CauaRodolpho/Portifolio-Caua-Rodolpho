@@ -22,7 +22,7 @@ Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação
 
 Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o problema, minha contribuição, tecnologias utilizadas e limitações de cada entrega. O objetivo é permitir que quem avalia meu trabalho conheça as interfaces e entenda as decisões por trás delas.
 
-A apresentação segue um único sistema visual: fundo escuro com grade, detalhes em ciano e painéis com cantos de HUD. A hero usa a mesma linguagem das demais seções sobre um gradiente granulado em movimento lento (CSS e ruído SVG, sem WebGL), com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
+A apresentação segue um único sistema visual: detalhes em ciano e painéis com cantos de HUD. O fundo da hero é um feixe de fibras ópticas em 3D, escrito em WebGL sem biblioteca, que gira e se abre com o mouse e muda com o tema, com nome, stack, chamadas para projetos e currículo e um painel com a ilustração.
 
 ## Demonstração
 
@@ -71,6 +71,8 @@ Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza q
 **Imagens:** os mockups em `public/projects/4k/` têm 3840 × 2160 pixels e aparecem só na galeria ampliada. Os cards e a ilustração da hero usam variantes WebP de 512 a 1920 px com `srcset`, geradas por `python3 scripts/optimize_images.py` (original da ilustração em `assets/scene/`). A primeira tela caiu de ~3,6 MB de PNG para ~100 KB.
 
 **Introdução:** roda uma vez por sessão e pode ser pulada; quem recarrega a página vai direto ao conteúdo.
+
+**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
 
 ## Executar localmente
 
