@@ -22,7 +22,7 @@ Interfaces, projetos e a trajetória de um desenvolvedor front-end em formação
 
 Este é meu portfólio pessoal: uma seleção de trabalhos com contexto sobre o problema, minha contribuição, tecnologias utilizadas e limitações de cada entrega. O objetivo é permitir que quem avalia meu trabalho conheça as interfaces e entenda as decisões por trás delas.
 
-A apresentação segue um único sistema visual: detalhes em ciano e painéis com cantos de HUD. O fundo da hero são fitas de fibras ópticas em 3D, escritas em WebGL sem biblioteca, que giram e se abrem com o mouse e mudam com o tema. Na frente ficam nome, stack, chamadas para projetos e currículo e a ilustração em estilo anime, com o nome em katakana por trás.
+A apresentação segue um único sistema visual: detalhes em ciano e painéis com cantos de HUD. O fundo da hero são fitas de fibras ópticas em 3D, escritas em WebGL sem biblioteca, que giram e se abrem com o mouse e mudam com o tema. Na frente ficam nome, stack, chamadas para projetos e currículo e a ilustração em estilo anime.
 
 ## Demonstração
 
@@ -72,7 +72,7 @@ Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza q
 
 **Introdução:** roda uma vez por sessão e pode ser pulada; quem recarrega a página vai direto ao conteúdo.
 
-**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS. O katakana de `HeroKana.tsx` é um contorno em SVG gerado da fonte [Dela Gothic One](https://fonts.google.com/specimen/Dela+Gothic+One) (licença OFL).
+**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
 
 ## Executar localmente
 

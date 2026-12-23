@@ -147,15 +147,6 @@
     transparent
   );
 }
-.hero-kana {
-  position: absolute;
-  top: 4%;
-  right: -7%;
-  height: 86%;
-  fill: color-mix(in oklab, var(--primary) 16%, transparent);
-  stroke: color-mix(in oklab, var(--primary) 60%, transparent);
-  stroke-width: 7;
-}
 .hero-slash {
   position: absolute;
   top: 44%;
@@ -194,10 +185,6 @@
     height: auto;
     width: min(100%, 380px);
     margin-bottom: -48px;
-  }
-  .hero-kana {
-    right: -4%;
-    height: 76%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,6 @@ import { Section, SectionHeader } from "@/components/ui/portfolio";
 import { ActionLink } from "@/components/ui/button";
 import { PROJECTS } from "@/data/portfolio";
 import { HeroFibers } from "./HeroFibers";
-import { HeroKana } from "./HeroKana";
 import "./story-scene.css";
 
 const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
@@ -51,15 +50,10 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             { y: 48, opacity: 0, duration: 1.1, clearProps: "transform,opacity" },
             0.35,
           )
-          // Corte de espada: a luz cruza a tela, abre o nome em japonês e some.
+          // Corte de espada: a luz cruza a tela e some.
           .set(".hero-slash", { opacity: 1 }, 0.1)
           .fromTo(".hero-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.in" }, 0.1)
-          .to(".hero-slash", { scaleY: 0, opacity: 0, duration: 0.55, ease: "power2.out" }, 0.46)
-          .from(
-            ".hero-kana",
-            { clipPath: "inset(0 0 100% 0)", duration: 0.8, clearProps: "clipPath" },
-            0.44,
-          );
+          .to(".hero-slash", { scaleY: 0, opacity: 0, duration: 0.55, ease: "power2.out" }, 0.46);
       },
       scene,
     );
@@ -214,7 +208,6 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           </div>
 
           <figure className="hero-portrait">
-            <HeroKana />
             <div className="hero-portrait-parallax">
               <img
                 src="/scene/character-1024.webp"
