@@ -30,12 +30,19 @@ describe("Site header", () => {
   it("closes the mobile menu with Escape and returns focus to its button", async () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Abrir menu" }));
-    expect(document.documentElement.classList.contains("nav-open")).toBe(true);
     await user.keyboard("{Escape}");
     const button = screen.getByRole("button", { name: "Abrir menu" });
     expect(button.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(button);
-    expect(document.documentElement.classList.contains("nav-open")).toBe(false);
+  });
+
+  it("closes the mobile menu when the page outside is pressed", async () => {
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: "Abrir menu" }));
+    await user.click(document.body);
+    expect(screen.getByRole("button", { name: "Abrir menu" }).getAttribute("aria-expanded")).toBe(
+      "false",
+    );
   });
 
   it("closes the mobile menu after choosing a section", async () => {

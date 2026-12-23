@@ -15,7 +15,7 @@ export function HudNav() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Menu aberto cobre a tela: a página para de rolar atrás dele, e Esc ou a tela larga o fecham.
+  // Menu do celular: Esc, toque fora ou a tela larga o fecham.
   useEffect(() => {
     if (!menuOpen) return;
     const wide = window.matchMedia("(min-width: 768px)");
@@ -25,11 +25,14 @@ export function HudNav() {
       close();
       ref.current?.querySelector<HTMLElement>(".site-nav-toggle")?.focus();
     };
-    document.documentElement.classList.add("nav-open");
+    const onPointer = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) close();
+    };
+    window.addEventListener("pointerdown", onPointer);
     window.addEventListener("keydown", onKey);
     wide.addEventListener("change", close);
     return () => {
-      document.documentElement.classList.remove("nav-open");
+      window.removeEventListener("pointerdown", onPointer);
       window.removeEventListener("keydown", onKey);
       wide.removeEventListener("change", close);
     };

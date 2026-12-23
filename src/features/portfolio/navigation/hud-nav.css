@@ -166,114 +166,110 @@
   }
 }
 
-/* Celular: marca, botão e um menu de tela cheia. */
+/* Celular: barra fina e um menu compacto, que não cobre a página. */
 @media (max-width: 767px) {
-  .nav-open {
-    overflow: hidden;
-  }
   .site-nav-bar,
   .is-scrolled .site-nav-bar {
-    height: 64px;
+    position: relative;
+    gap: 12px;
+    height: 52px;
+    padding-inline: 20px;
+  }
+  .site-nav-brand {
+    gap: 10px;
+  }
+  .site-nav-mark {
+    width: 34px;
+    height: 26px;
+    font-size: 12px;
   }
   /* O nome já é o título da hero; no topo ele só entra depois de rolar. */
   .site-nav-name {
+    font-size: 14px;
     opacity: 0;
     translate: -8px 0;
     transition:
       opacity 0.25s ease,
       translate 0.25s ease;
   }
-  :is(.is-scrolled, .is-menu-open) .site-nav-name {
+  .is-scrolled .site-nav-name {
     opacity: 1;
     translate: 0;
   }
   .site-nav-toggle {
-    position: relative;
-    z-index: 1;
     display: grid;
     place-content: center;
-    gap: 7px;
-    width: 48px;
-    height: 48px;
-    margin-right: -10px;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
   }
   .site-nav-toggle span {
-    width: 26px;
+    width: 22px;
     height: 2px;
     background: var(--foreground);
     transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .site-nav-toggle span:last-child {
-    width: 18px;
+    width: 15px;
     justify-self: end;
     background: var(--primary);
   }
   .is-menu-open .site-nav-toggle span:first-child {
-    transform: translateY(4.5px) rotate(45deg);
+    transform: translateY(4px) rotate(45deg);
   }
   .is-menu-open .site-nav-toggle span:last-child {
-    width: 26px;
-    transform: translateY(-4.5px) rotate(-45deg);
-  }
-  .site-nav-brand {
-    position: relative;
-    z-index: 1;
+    width: 22px;
+    transform: translateY(-4px) rotate(-45deg);
   }
   .site-nav-panel {
-    position: fixed;
-    inset: 0;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 12px;
     flex-direction: column;
     align-items: stretch;
-    justify-content: space-between;
-    gap: 24px;
-    height: 100dvh;
-    padding: 104px 24px max(28px, env(safe-area-inset-bottom));
+    gap: 0;
+    width: 200px;
+    max-height: calc(100dvh - 72px);
+    padding: 6px;
     overflow-y: auto;
-    background:
-      radial-gradient(
-        ellipse at 100% 0%,
-        color-mix(in oklab, var(--primary) 22%, transparent),
-        transparent 60%
-      ),
-      var(--background);
-    /* O painel abre num corte diagonal. */
-    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    border: 1px solid color-mix(in oklab, var(--primary) 30%, var(--border));
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--background) 96%, var(--primary));
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 55%);
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top right;
     visibility: hidden;
     transition:
-      clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1),
-      visibility 0s 0.45s;
+      opacity 0.18s ease,
+      transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+      visibility 0s 0.22s;
   }
   .is-menu-open .site-nav-panel {
-    clip-path: polygon(0 0, 100% 0, 100% 130%, 0 160%);
+    opacity: 1;
+    transform: none;
     visibility: visible;
-    transition:
-      clip-path 0.55s cubic-bezier(0.7, 0, 0.2, 1),
-      visibility 0s;
+    transition-delay: 0s;
   }
   .site-nav-links {
     flex-direction: column;
   }
-  .site-nav-links li + li {
-    border-top: 1px solid var(--border);
-  }
   .site-nav-links a {
-    min-height: 64px;
-    padding-inline: 0;
-    font-family: var(--font-display);
-    font-size: 28px;
-    font-weight: 600;
+    padding-inline: 12px;
+    border-radius: 9px;
+    font-size: 15px;
   }
   .site-nav-links a[aria-current="true"] {
-    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 14%, transparent);
   }
   .site-nav-actions {
-    gap: 12px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--border);
   }
   .site-nav-actions button {
     flex: 1;
-    min-height: 52px;
-    border: 1px solid var(--border);
-    color: var(--foreground);
   }
 }
 @media (prefers-reduced-motion: reduce) {

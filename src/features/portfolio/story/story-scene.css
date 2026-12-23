@@ -181,7 +181,7 @@
 @media (max-width: 639px) {
   .hero {
     align-items: start;
-    padding-block: 76px 40px;
+    padding-block: 60px 40px;
   }
   .hero-inner {
     gap: 0;
@@ -238,7 +238,7 @@
     padding-inline: 8px;
   }
   .hero-fibers-toggle {
-    top: 92px;
+    top: 72px;
     right: 16px;
     bottom: auto;
   }
