@@ -149,9 +149,9 @@
 }
 .hero-kana {
   position: absolute;
-  top: 5%;
+  top: 4%;
   right: -7%;
-  height: 78%;
+  height: 86%;
   fill: color-mix(in oklab, var(--primary) 16%, transparent);
   stroke: color-mix(in oklab, var(--primary) 60%, transparent);
   stroke-width: 7;
@@ -194,6 +194,10 @@
     height: auto;
     width: min(100%, 380px);
     margin-bottom: -48px;
+  }
+  .hero-kana {
+    right: -4%;
+    height: 76%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
