@@ -34,11 +34,11 @@ export function AnimatedHeading({
         const animation = gsap.fromTo(
           element.querySelectorAll("[data-heading-word]"),
           {
-            clipPath: masked ? "inset(0 100% 0 0)" : "none",
+            yPercent: masked ? 110 : 0,
             opacity: masked ? 1 : 0,
           },
           {
-            clipPath: masked ? "inset(0 0% 0 0)" : "none",
+            yPercent: 0,
             opacity: 1,
             paused: true,
             duration: masked ? 0.65 : 0.4,
@@ -60,7 +60,7 @@ export function AnimatedHeading({
       <span aria-hidden="true">
         {text.split(" ").map((word, index) => (
           <span key={index}>
-            <span className="inline-block overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]">
+            <span className="inline-block overflow-hidden align-bottom pb-[0.18em] -mb-[0.18em]">
               <span data-heading-word className="inline-block">
                 {word}
               </span>

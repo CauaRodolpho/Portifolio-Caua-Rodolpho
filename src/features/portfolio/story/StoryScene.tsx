@@ -6,6 +6,7 @@ import { Section, SectionHeader } from "@/components/ui/portfolio";
 import { ActionLink } from "@/components/ui/button";
 import { PROJECTS } from "@/data/portfolio";
 import { HeroFibers } from "./HeroFibers";
+import { HeroKana } from "./HeroKana";
 import "./story-scene.css";
 
 const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
@@ -46,9 +47,18 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             0.25,
           )
           .from(
-            ".hero-portrait",
-            { y: 28, opacity: 0, duration: 0.9, clearProps: "opacity" },
-            0.15,
+            ".hero-portrait-parallax",
+            { y: 48, opacity: 0, duration: 1.1, clearProps: "transform,opacity" },
+            0.35,
+          )
+          // Corte de espada: a luz cruza a tela, abre o nome em japonês e some.
+          .set(".hero-slash", { opacity: 1 }, 0.1)
+          .fromTo(".hero-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.in" }, 0.1)
+          .to(".hero-slash", { scaleY: 0, opacity: 0, duration: 0.55, ease: "power2.out" }, 0.46)
+          .from(
+            ".hero-kana",
+            { clipPath: "inset(0 0 100% 0)", duration: 0.8, clearProps: "clipPath" },
+            0.44,
           );
       },
       scene,
@@ -56,7 +66,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     return () => media.revert();
   }, [start]);
 
-  // O painel gira em 3D e a ilustração se desloca com o ponteiro; as fibras reagem dentro do HeroFibers.
+  // A ilustração acompanha o ponteiro com um giro leve em 3D; os fios reagem dentro do HeroFibers.
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
@@ -64,12 +74,11 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
       const hero = scene.querySelector<HTMLElement>(".hero");
       const portrait = scene.querySelector<HTMLElement>(".hero-portrait-parallax");
-      const panel = scene.querySelector<HTMLElement>(".hero-portrait");
-      if (!hero || !portrait || !panel) return;
-      gsap.set(panel, { transformPerspective: 900 });
-      const turnX = gsap.quickTo(panel, "rotationX", { duration: 0.9, ease: "power3.out" });
-      const turnY = gsap.quickTo(panel, "rotationY", { duration: 0.9, ease: "power3.out" });
-      const depth = 14;
+      if (!hero || !portrait) return;
+      gsap.set(portrait, { transformPerspective: 900 });
+      const turnX = gsap.quickTo(portrait, "rotationX", { duration: 0.9, ease: "power3.out" });
+      const turnY = gsap.quickTo(portrait, "rotationY", { duration: 0.9, ease: "power3.out" });
+      const depth = 26;
       const x = gsap.quickTo(portrait, "x", { duration: 0.8, ease: "power3.out" });
       const y = gsap.quickTo(portrait, "y", { duration: 0.8, ease: "power3.out" });
       const onMove = (event: PointerEvent) => {
@@ -78,8 +87,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         const dy = (event.clientY - rect.top) / rect.height - 0.5;
         x(dx * depth);
         y(dy * depth);
-        turnX(dy * -10);
-        turnY(dx * 14);
+        turnX(dy * -3);
+        turnY(dx * 7);
       };
       const onLeave = () => {
         x(0);
@@ -104,7 +113,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <HeroFibers playing={backgroundPlaying} />
+        <HeroFibers playing={backgroundPlaying} start={start} />
         <button
           type="button"
           className="hero-fibers-toggle"
@@ -204,21 +213,20 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             </div>
           </div>
 
-          <figure className="hero-portrait hud-panel hud-corner">
-            <div className="hero-portrait-frame">
-              <div className="hero-grain" aria-hidden="true" />
-              <div className="hero-portrait-parallax">
-                <img
-                  src="/scene/character-1024.webp"
-                  srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
-                  sizes="(min-width: 1024px) 420px, 70vw"
-                  alt={pt ? "Ilustração de Cauã Rodolpho" : "Illustration of Cauã Rodolpho"}
-                  width={1024}
-                  height={1536}
-                  fetchPriority="high"
-                />
-              </div>
+          <figure className="hero-portrait">
+            <HeroKana />
+            <div className="hero-portrait-parallax">
+              <img
+                src="/scene/character-1024.webp"
+                srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
+                sizes="(min-width: 1024px) 560px, 80vw"
+                alt={pt ? "Ilustração de Cauã Rodolpho" : "Illustration of Cauã Rodolpho"}
+                width={1024}
+                height={1536}
+                fetchPriority="high"
+              />
             </div>
+            <span className="hero-slash" aria-hidden="true" />
           </figure>
         </div>
       </section>

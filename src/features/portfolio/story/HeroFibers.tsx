@@ -4,6 +4,8 @@ import { FRAGMENT_SHADER, VERTEX_SHADER } from "./hero-fibers-shader";
 
 const STILL_TIME = 14; // instante mostrado quando não há movimento
 const SLOW_FRAME = 30; // ms: acima disso, a resolução cai
+const BANDS = 3;
+const REVEAL_SECONDS = 1.6;
 const SEGMENTS = 160; // até 203 fibras cabem no índice de 16 bits
 
 /** Fitas de todas as fibras em um buffer só: a forma é calculada no vertex shader. */
@@ -13,8 +15,9 @@ function createFibers(count: number) {
   let v = 0;
   let i = 0;
   for (let fiber = 0; fiber < count; fiber += 1) {
-    // Sequência de baixa discrepância: espalha as fibras sem repetir e sem Math.random.
-    const seedA = (0.5 + fiber * 0.754877666) % 1;
+    // Três fitas com os fios em ordem; o sorteio (baixa discrepância) só varia luz e ritmo.
+    const perBand = count / BANDS;
+    const seedA = Math.floor(fiber / perBand) + ((fiber % perBand) + 0.5) / perBand;
     const seedB = (0.5 + fiber * 0.569840296) % 1;
     const first = fiber * (SEGMENTS + 1) * 2;
     for (let step = 0; step <= SEGMENTS; step += 1) {
@@ -51,19 +54,21 @@ function createProgram(gl: WebGLRenderingContext) {
 }
 
 /**
- * Fundo da hero: feixe de fibras ópticas em 3D. Sem WebGL, o gradiente de `.hero-fibers` continua no lugar.
+ * Fundo da hero: fitas de fibras ópticas em 3D. Sem WebGL, o gradiente de `.hero-fibers` continua no lugar.
+ * `start` dispara a entrada, em que os fios se desenham.
  * `playing` falso (botão de pausa) e `prefers-reduced-motion` mostram um quadro parado.
  */
-export function HeroFibers({ playing }: { playing: boolean }) {
+export function HeroFibers({ playing, start = true }: { playing: boolean; start?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
-  const state = useRef({ playing, light: theme === "light" ? 1 : 0, refresh: () => {} });
+  const state = useRef({ playing, start, light: theme === "light" ? 1 : 0, refresh: () => {} });
 
   useEffect(() => {
     state.current.playing = playing;
+    state.current.start = start;
     state.current.light = theme === "light" ? 1 : 0;
     state.current.refresh();
-  }, [playing, theme]);
+  }, [playing, start, theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -81,7 +86,7 @@ export function HeroFibers({ playing }: { playing: boolean }) {
 
     gl.useProgram(program);
     const coarse = window.matchMedia("(pointer: coarse)").matches;
-    const { vertices, indices } = createFibers(coarse ? 90 : 170);
+    const { vertices, indices } = createFibers(coarse ? 90 : 168);
     const vertexBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
@@ -99,6 +104,7 @@ export function HeroFibers({ playing }: { playing: boolean }) {
       scale: uniform("u_scale"),
       time: uniform("u_time"),
       light: uniform("u_light"),
+      reveal: uniform("u_reveal"),
       tilt: uniform("u_tilt"),
       pointer: uniform("u_pointer"),
     };
@@ -113,6 +119,7 @@ export function HeroFibers({ playing }: { playing: boolean }) {
     let quality = 1;
     let light = shared.light;
     let time = STILL_TIME;
+    let reveal = 0;
     let last = 0;
     let frame = 0;
     let visible = true;
@@ -132,10 +139,11 @@ export function HeroFibers({ playing }: { playing: boolean }) {
       const wide = width >= 1024;
       gl.uniform2f(uniforms.view, width, height);
       // Tela larga: cabo atrás da ilustração. Estreita: a ilustração fica embaixo.
-      gl.uniform2f(uniforms.center, wide ? 0.36 : 0.2, wide ? 0.02 : -0.42);
-      gl.uniform1f(uniforms.scale, wide ? Math.min(width, 1700) * 0.17 : 190);
+      gl.uniform2f(uniforms.center, wide ? 0.42 : 0.1, wide ? 0.08 : -0.38);
+      gl.uniform1f(uniforms.scale, wide ? Math.min(width, 1700) * 0.19 : 200);
       gl.uniform1f(uniforms.time, time);
       gl.uniform1f(uniforms.light, light);
+      gl.uniform1f(uniforms.reveal, reveal * (2 - reveal));
       // Balanço próprio, para a profundidade aparecer também no toque.
       gl.uniform2f(
         uniforms.tilt,
@@ -171,6 +179,7 @@ export function HeroFibers({ playing }: { playing: boolean }) {
       const step = Math.min(delta, 60) / 1000;
       const ease = 1 - Math.exp(-step * 5);
       time += step;
+      if (shared.start) reveal = Math.min(1, reveal + step / REVEAL_SECONDS);
       light += (shared.light - light) * ease;
       pointer.x += (pointer.targetX - pointer.x) * ease;
       pointer.y += (pointer.targetY - pointer.y) * ease;
@@ -187,6 +196,8 @@ export function HeroFibers({ playing }: { playing: boolean }) {
         frame = requestAnimationFrame(tick);
       } else {
         light = shared.light;
+        // Parado de propósito (pausa ou movimento reduzido): mostra os fios completos.
+        if (!shared.playing || reduced.matches) reveal = 1;
         draw();
       }
     };
