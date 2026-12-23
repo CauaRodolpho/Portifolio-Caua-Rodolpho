@@ -46,17 +46,21 @@ export function StoryScene({ start = true }: { start?: boolean }) {
             0.25,
           )
           .from(
-            ".hero-portrait",
-            { y: 28, opacity: 0, duration: 0.9, clearProps: "opacity" },
-            0.15,
-          );
+            ".hero-portrait-parallax",
+            { y: 48, opacity: 0, duration: 1.1, clearProps: "transform,opacity" },
+            0.35,
+          )
+          // Corte de espada: a luz cruza a tela e some.
+          .set(".hero-slash", { opacity: 1 }, 0.1)
+          .fromTo(".hero-slash", { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: "expo.in" }, 0.1)
+          .to(".hero-slash", { scaleY: 0, opacity: 0, duration: 0.55, ease: "power2.out" }, 0.46);
       },
       scene,
     );
     return () => media.revert();
   }, [start]);
 
-  // O painel gira em 3D e a ilustração se desloca com o ponteiro; as fibras reagem dentro do HeroFibers.
+  // A ilustração acompanha o ponteiro com um giro leve em 3D; os fios reagem dentro do HeroFibers.
   useEffect(() => {
     const scene = root.current;
     if (!scene) return;
@@ -64,12 +68,11 @@ export function StoryScene({ start = true }: { start?: boolean }) {
     media.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
       const hero = scene.querySelector<HTMLElement>(".hero");
       const portrait = scene.querySelector<HTMLElement>(".hero-portrait-parallax");
-      const panel = scene.querySelector<HTMLElement>(".hero-portrait");
-      if (!hero || !portrait || !panel) return;
-      gsap.set(panel, { transformPerspective: 900 });
-      const turnX = gsap.quickTo(panel, "rotationX", { duration: 0.9, ease: "power3.out" });
-      const turnY = gsap.quickTo(panel, "rotationY", { duration: 0.9, ease: "power3.out" });
-      const depth = 14;
+      if (!hero || !portrait) return;
+      gsap.set(portrait, { transformPerspective: 900 });
+      const turnX = gsap.quickTo(portrait, "rotationX", { duration: 0.9, ease: "power3.out" });
+      const turnY = gsap.quickTo(portrait, "rotationY", { duration: 0.9, ease: "power3.out" });
+      const depth = 26;
       const x = gsap.quickTo(portrait, "x", { duration: 0.8, ease: "power3.out" });
       const y = gsap.quickTo(portrait, "y", { duration: 0.8, ease: "power3.out" });
       const onMove = (event: PointerEvent) => {
@@ -78,8 +81,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         const dy = (event.clientY - rect.top) / rect.height - 0.5;
         x(dx * depth);
         y(dy * depth);
-        turnX(dy * -10);
-        turnY(dx * 14);
+        turnX(dy * -3);
+        turnY(dx * 7);
       };
       const onLeave = () => {
         x(0);
@@ -104,7 +107,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <HeroFibers playing={backgroundPlaying} />
+        <HeroFibers playing={backgroundPlaying} start={start} />
         <button
           type="button"
           className="hero-fibers-toggle"
@@ -122,8 +125,8 @@ export function StoryScene({ start = true }: { start?: boolean }) {
           {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </button>
 
-        <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-          <div>
+        <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+          <div className="hero-copy">
             <div data-hero-fade className="flex items-center gap-3">
               <span className="hero-pulse" aria-hidden="true" />
               <span className="hud-label">
@@ -147,13 +150,16 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               ))}
             </h1>
 
-            <p data-hero-fade className="mt-5 font-display text-xl text-foreground sm:text-2xl">
+            <p
+              data-hero-fade
+              className="hero-role mt-5 font-display text-xl text-foreground sm:text-2xl"
+            >
               {pt ? "Desenvolvedor Front-End Júnior" : "Junior Front-End Developer"}
             </p>
 
             <p
               data-hero-fade
-              className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
+              className="hero-about mt-4 max-w-xl text-base leading-relaxed text-muted-foreground"
             >
               {pt
                 ? "Construo interfaces responsivas e acessíveis com React e TypeScript, integradas a APIs próprias em Node.js. Todos os projetos abaixo estão publicados e prontos para testar."
@@ -162,7 +168,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
 
             <ul
               data-hero-fade
-              className="mt-6 flex flex-wrap gap-2"
+              className="hero-stack mt-6 flex flex-wrap gap-2"
               aria-label={pt ? "Stack principal" : "Main stack"}
             >
               {STACK.map((tech) => (
@@ -172,7 +178,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               ))}
             </ul>
 
-            <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-3">
+            <div data-hero-fade className="hero-actions mt-8 flex flex-wrap items-center gap-3">
               <ActionLink href="#projects">
                 {pt ? "Ver projetos" : "See projects"} <ArrowDown className="size-4" />
               </ActionLink>
@@ -183,42 +189,42 @@ export function StoryScene({ start = true }: { start?: boolean }) {
               >
                 <FileText className="size-4" /> {pt ? "Baixar currículo" : "Download resume"}
               </ActionLink>
-              <ActionLink
-                href="https://github.com/CauaRodolpho"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                aria-label="GitHub"
-              >
-                <Github className="size-5" />
-              </ActionLink>
-              <ActionLink
-                href="https://www.linkedin.com/in/cau%C3%A3-rodolpho/"
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="ghost"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="size-5" />
-              </ActionLink>
+              <div className="flex items-center gap-1">
+                <ActionLink
+                  href="https://github.com/CauaRodolpho"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  aria-label="GitHub"
+                >
+                  <Github className="size-5" />
+                </ActionLink>
+                <ActionLink
+                  href="https://www.linkedin.com/in/cau%C3%A3-rodolpho/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="ghost"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="size-5" />
+                </ActionLink>
+              </div>
             </div>
           </div>
 
-          <figure className="hero-portrait hud-panel hud-corner">
-            <div className="hero-portrait-frame">
-              <div className="hero-grain" aria-hidden="true" />
-              <div className="hero-portrait-parallax">
-                <img
-                  src="/scene/character-1024.webp"
-                  srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
-                  sizes="(min-width: 1024px) 420px, 70vw"
-                  alt={pt ? "Ilustração de Cauã Rodolpho" : "Illustration of Cauã Rodolpho"}
-                  width={1024}
-                  height={1536}
-                  fetchPriority="high"
-                />
-              </div>
+          <figure className="hero-portrait">
+            <div className="hero-portrait-parallax">
+              <img
+                src="/scene/character-1024.webp"
+                srcSet="/scene/character-512.webp 512w, /scene/character-1024.webp 1024w"
+                sizes="(min-width: 1024px) 560px, 80vw"
+                alt={pt ? "Ilustração de Cauã Rodolpho" : "Illustration of Cauã Rodolpho"}
+                width={1024}
+                height={1536}
+                fetchPriority="high"
+              />
             </div>
+            <span className="hero-slash" aria-hidden="true" />
           </figure>
         </div>
       </section>

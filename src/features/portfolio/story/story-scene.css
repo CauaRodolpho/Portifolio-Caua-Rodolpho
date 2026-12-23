@@ -29,29 +29,25 @@
     mask-image: linear-gradient(to right, rgb(0 0 0 / 14%) 0%, rgb(0 0 0 / 14%) 56%, black 78%);
   }
 }
-@media (max-width: 1023px) {
-  /* Texto em cima, ilustração embaixo: a luz forte fica no topo e em volta do painel. */
-  .hero-fibers canvas {
-    mask-image: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 90%) 0,
-      rgb(0 0 0 / 80%) 60px,
-      rgb(0 0 0 / 16%) 112px,
-      rgb(0 0 0 / 16%) 560px,
-      black 760px
-    );
-  }
-}
-/* Tablet: o parágrafo desce mais que no celular, então a faixa apagada é maior. */
 @media (min-width: 640px) and (max-width: 1023px) {
   .hero-fibers canvas {
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 9%) 0%, rgb(0 0 0 / 9%) 58%, black 80%);
+  }
+}
+@media (max-width: 639px) {
+  /* Celular: a luz forte fica atrás do personagem, no topo, e some antes do texto. */
+  .hero-fibers {
+    background: radial-gradient(
+      ellipse 90% 340px at 50% 260px,
+      color-mix(in oklab, var(--primary) 20%, transparent),
+      transparent
+    );
+  }
+  .hero-fibers canvas {
     mask-image: linear-gradient(
       to bottom,
-      rgb(0 0 0 / 90%) 0,
-      rgb(0 0 0 / 80%) 60px,
-      rgb(0 0 0 / 10%) 112px,
-      rgb(0 0 0 / 10%) 640px,
-      black 860px
+      black min(34svh, 290px),
+      rgb(0 0 0 / 12%) min(54svh, 440px)
     );
   }
 }
@@ -78,18 +74,6 @@
   width: 16px;
   height: 16px;
 }
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.16;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-:root:not(.dark) .hero-grain {
-  mix-blend-mode: multiply;
-  opacity: 0.1;
-}
 .hero-name {
   font-size: clamp(52px, 8.4vw, 112px);
   line-height: 0.95;
@@ -100,10 +84,6 @@
   /* Espaço para a perna do "p" não ser cortada pela máscara da animação. */
   padding-bottom: 0.22em;
   margin-bottom: -0.16em;
-}
-.hero-word + .hero-word {
-  color: transparent;
-  -webkit-text-stroke: 1.5px color-mix(in oklab, var(--primary) 80%, var(--foreground));
 }
 .hero-letter {
   display: inline-block;
@@ -144,70 +124,131 @@
   font-size: 12px;
 }
 
+/* Personagem recortado, em pé na base da hero, com a luz das fibras por trás. */
 .hero-portrait {
-  margin: 0;
-  overflow: hidden;
-  justify-self: center;
-  width: min(100%, 440px);
-}
-.hero-portrait-frame {
   position: relative;
-  aspect-ratio: 4 / 4.8;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 38%,
-      color-mix(in oklab, var(--primary) 22%, transparent),
-      transparent 62%
-    ),
-    color-mix(in oklab, var(--background) 70%, var(--card, var(--background)));
+  align-self: end;
+  justify-self: center;
+  height: min(86svh, 860px);
+  margin: 0 0 -72px;
+  aspect-ratio: 1024 / 1536;
+}
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: -4% -22% 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--primary) 30%, transparent),
+    transparent
+  );
+}
+.hero-slash {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 150vw;
+  height: 10px;
+  margin-left: -75vw;
+  opacity: 0;
+  rotate: -28deg;
+  transform-origin: right;
+  pointer-events: none;
+  clip-path: polygon(0 50%, 62% 0, 100% 50%, 62% 100%);
+  background: linear-gradient(to right, transparent, var(--primary) 30%, white 62%, var(--primary));
 }
 .hero-portrait-parallax {
   position: absolute;
   inset: 0;
+  /* Fora da imagem: dentro dela, a máscara cortaria o brilho rente ao cabelo. */
+  filter: drop-shadow(0 0 16px color-mix(in oklab, var(--primary) 45%, transparent));
 }
-.hero-portrait-frame img {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
+.hero-portrait img {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: none;
-  translate: -50% 0;
-  transform-origin: bottom center;
-  object-fit: contain;
-  object-position: bottom;
+  mask-image: linear-gradient(to bottom, black 74%, transparent 98%);
 }
 .about-section {
   padding-top: 48px;
 }
 
 @media (max-width: 1023px) {
+  .hero-portrait {
+    height: min(66svh, 620px);
+  }
+}
+/* Celular: pôster. O personagem abre a tela, de meio corpo, e o nome entra sobre a base dele. */
+@media (max-width: 639px) {
   .hero {
-    min-height: auto;
-    padding-block: 112px 48px;
+    align-items: start;
+    padding-block: 60px 40px;
+  }
+  .hero-inner {
+    gap: 0;
   }
   .hero-portrait {
+    order: -1;
     width: min(100%, 340px);
+    height: min(44svh, 380px);
+    margin: 0 0 -16px;
+    aspect-ratio: auto;
+  }
+  .hero-portrait img {
+    object-fit: cover;
+    object-position: top;
+    mask-image: linear-gradient(to bottom, black 58%, transparent 92%);
+  }
+  /* Botões logo depois do cargo: aparecem sem precisar rolar. */
+  .hero-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .hero-copy > .hero-about,
+  .hero-copy > .hero-stack {
+    order: 1;
+  }
+  .hero-copy .hud-label {
+    white-space: nowrap;
+    letter-spacing: 0.14em;
+    color: var(--foreground);
+  }
+  .hero-role {
+    margin-top: 8px;
+    font-size: clamp(17px, 5.2vw, 22px);
+  }
+  .hero-name {
+    margin-top: 14px;
+    font-size: clamp(34px, 11.9vw, 60px);
+  }
+  .hero-word {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .hero-word + .hero-word {
+    margin-left: 0.2em;
+  }
+  .hero-actions {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .hero-actions > :nth-child(-n + 2) {
+    flex: 1 1 auto;
+    padding-inline: 8px;
+  }
+  .hero-fibers-toggle {
+    top: 72px;
+    right: 16px;
+    bottom: auto;
   }
 }
-/* Personagem "respirando" dentro do painel. */
-.hero-portrait-frame img {
-  animation: hero-breathe 6s ease-in-out infinite;
-}
-@keyframes hero-breathe {
-  0%,
-  100% {
-    translate: -50% 0;
-    scale: 1;
-  }
-  50% {
-    translate: -50% -6px;
-    scale: 1.012;
+@media (max-width: 359px) {
+  .hero-actions > :nth-child(-n + 2) {
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-portrait-frame img,
   .hero-pulse::after {
     animation: none;
   }

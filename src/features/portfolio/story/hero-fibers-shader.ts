@@ -1,14 +1,14 @@
 /**
- * Feixe de fibras ópticas em 3D.
+ * Fitas de fibras ópticas em 3D.
  *
- * Cada fibra é uma fita fina que acompanha uma curva no espaço. O vertex shader
+ * Os fios correm lado a lado em três fitas que se torcem no espaço. O vertex shader
  * calcula a curva, gira a cena conforme o ponteiro, projeta em perspectiva e abre
  * as fibras em volta do mouse. O fragment shader desenha o fio e os pulsos de luz.
  */
 export const VERTEX_SHADER = `
 precision highp float;
 
-attribute vec4 a_fiber; // x: posição ao longo da fibra (0-1), y: lado da fita, z e w: sorteio da fibra
+attribute vec4 a_fiber; // x: posição ao longo do fio (0-1), y: lado do traço, z: fita + posição nela, w: sorteio
 
 uniform vec2 u_view;    // tamanho da hero em px de CSS
 uniform vec2 u_center;  // centro da cena, em coordenadas de tela (-1 a 1)
@@ -25,16 +25,16 @@ varying float v_near;
 varying float v_thin;
 
 vec3 curve(float t) {
-  float x = mix(-4.6, 4.6, t);
-  // O feixe aperta em alguns pontos e se abre em outros, como um cabo torcido.
-  float open = 0.13 + 1.05 * pow(abs(sin(x * 0.62 + 0.75 + u_time * 0.05)), 1.6);
-  float radius = open * (0.25 + 0.75 * sqrt(a_fiber.z));
-  float angle = a_fiber.w * 6.28318 + x * 0.95 + u_time * 0.16;
-  float wander = 0.07 * sin(x * 2.1 + a_fiber.w * 40.0 + u_time * 0.5);
+  // Parte inteira do sorteio: em qual fita o fio está. Fração: a posição dele na largura da fita.
+  float band = floor(a_fiber.z);
+  float lane = fract(a_fiber.z) * 2.0 - 1.0;
+  float x = mix(-4.8, 4.8, t);
+  float spread = 0.62 + 0.34 * sin(x * 0.55 + band * 2.4 + u_time * 0.09);
+  float twist = x * 0.5 + band * 2.0 + lane * 0.45 + u_time * 0.11;
   return vec3(
     x,
-    0.42 * sin(x * 0.8 - 0.5 + u_time * 0.08) + (radius + wander) * cos(angle),
-    0.7 * cos(x * 0.7 + 0.3) + (radius + wander) * sin(angle)
+    0.55 * sin(x * 0.62 + band * 1.5 + u_time * 0.1) + lane * spread * cos(twist),
+    0.8 * cos(x * 0.5 + band * 2.2) + lane * spread * sin(twist)
   );
 }
 
@@ -55,7 +55,7 @@ vec3 project(vec3 p) {
 
 vec3 bend(vec3 p) {
   vec2 away = p.xy - u_pointer.xy;
-  p.xy += away * u_pointer.z * 1.5 * exp(-dot(away, away) / 20000.0);
+  p.xy += away * u_pointer.z * 0.85 * exp(-dot(away, away) / 42000.0);
   return p;
 }
 
@@ -83,6 +83,7 @@ export const FRAGMENT_SHADER = `
 precision highp float;
 
 uniform float u_time;
+uniform float u_reveal; // 0 a 1: quanto dos fios já foi desenhado na entrada
 uniform float u_light; // 0 = tema escuro, 1 = tema claro
 
 varying float v_side;
@@ -98,21 +99,22 @@ void main() {
   float glow = pow(1.0 - across, 2.0);
 
   // Pulsos: cabeça acesa e rastro que se apaga, cada fibra no seu ritmo.
-  float speed = 0.05 + 0.07 * fract(v_seed.x * 7.13);
+  float speed = 0.05 + 0.07 * fract(v_seed.y * 7.13);
   float phase = fract(v_t * 1.5 - u_time * speed + v_seed.y * 13.7);
-  float pulse = pow(phase, 14.0) * smoothstep(1.0, 0.992, phase);
-  pulse *= step(0.35, fract(v_seed.x * 31.7));
+  float pulse = pow(phase, 18.0) * smoothstep(1.0, 0.992, phase);
+  pulse *= step(0.62, fract(v_seed.y * 31.7));
 
   float ends = smoothstep(0.0, 0.12, v_t) * smoothstep(1.0, 0.88, v_t);
-  float thread = (0.08 + 0.62 * v_depth * v_depth) * (0.6 + 0.4 * fract(v_seed.y * 5.3)) * v_thin;
+  ends *= smoothstep(0.0, 0.25, u_reveal * 1.25 - v_t);
+  float thread = (0.08 + 0.62 * v_depth * v_depth) * (0.75 + 0.25 * fract(v_seed.y * 5.3)) * v_thin;
   float energy = (thread * core + pulse * (core + 0.7 * glow) * (0.5 + 1.2 * v_depth)
     + v_near * core * 0.4) * ends;
 
   vec3 cyan = vec3(0.10, 0.84, 0.95);
   vec3 blue = vec3(0.05, 0.40, 1.0);
-  vec3 tint = mix(blue, cyan, clamp(fract(v_seed.x * 3.7) * 1.1 + v_near, 0.0, 1.0));
+  vec3 tint = mix(blue, cyan, clamp(fract(v_seed.x) * 1.1 + v_near, 0.0, 1.0));
   vec3 darkColor = mix(tint, vec3(0.86, 0.99, 1.0), clamp(pulse * core, 0.0, 0.85)) * energy;
-  vec3 ink = mix(vec3(0.0, 0.60, 0.80), vec3(0.02, 0.34, 0.86), fract(v_seed.x * 3.7));
+  vec3 ink = mix(vec3(0.0, 0.60, 0.80), vec3(0.02, 0.34, 0.86), fract(v_seed.x));
 
   // Escuro soma luz; claro funciona como tinta.
   float a = clamp(energy, 0.0, 1.0);

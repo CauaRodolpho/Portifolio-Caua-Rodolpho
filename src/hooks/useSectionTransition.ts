@@ -35,8 +35,8 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
               { clipPath: "inset(0 0 100% 0)" },
               {
                 clipPath: "inset(0 0 0% 0)",
-                duration: 0.9,
-                ease: "power4.inOut",
+                duration: 0.7,
+                ease: "power3.out",
                 clearProps: "clipPath",
               },
             );
@@ -45,7 +45,7 @@ export function useSectionTransition(sectionRef: RefObject<HTMLElement | null>) 
               timeline.fromTo(
                 image,
                 { scale: 1.12 },
-                { scale: 1, duration: 1.3, ease: "power3.out", clearProps: "transform" },
+                { scale: 1, duration: 1, ease: "power3.out", clearProps: "transform" },
                 0,
               );
           } else if (kind === "rule") {

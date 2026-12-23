@@ -79,7 +79,6 @@ export function BootSequence({ onDone }: { onDone: () => void }) {
       role="status"
       aria-live="polite"
     >
-      <div className="absolute inset-0 grid-bg opacity-60 pointer-events-none" />
       <div className="absolute inset-0 scanlines opacity-30 pointer-events-none" />
 
       <button

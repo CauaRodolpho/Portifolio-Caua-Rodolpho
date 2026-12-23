@@ -319,14 +319,6 @@
   }
 }
 
-@utility grid-bg {
-  background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at 50% 30%, black 10%, transparent 78%);
-}
-
 @utility scanlines {
   background-image: repeating-linear-gradient(
     to bottom,

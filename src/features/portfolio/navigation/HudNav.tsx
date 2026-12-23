@@ -7,18 +7,36 @@ import { NAV_ITEMS } from "@/data/portfolio";
 
 export function HudNav() {
   const ref = useRef<HTMLElement>(null);
+  const list = useRef<HTMLUListElement>(null);
   const { theme, toggle } = useTheme();
   const { language, toggleLanguage, t } = useLanguage();
+  const pt = language === "pt";
   const [active, setActive] = useState<string>("profile");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
+  // Menu do celular: Esc, toque fora ou a tela larga o fecham.
   useEffect(() => {
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    if (!menuOpen) return;
+    const wide = window.matchMedia("(min-width: 768px)");
+    const close = () => setMenuOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      close();
+      ref.current?.querySelector<HTMLElement>(".site-nav-toggle")?.focus();
     };
-    window.addEventListener("keydown", close);
-    return () => window.removeEventListener("keydown", close);
-  }, []);
+    const onPointer = (event: PointerEvent) => {
+      if (!ref.current?.contains(event.target as Node)) close();
+    };
+    window.addEventListener("pointerdown", onPointer);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 40);
@@ -45,92 +63,88 @@ export function HudNav() {
     return () => obs.disconnect();
   }, []);
 
+  // O traço de luz desliza até o link da seção atual.
+  useEffect(() => {
+    const element = list.current;
+    if (!element) return;
+    const place = () => {
+      const link = element.querySelector<HTMLElement>('[aria-current="true"]');
+      if (!link) return;
+      element.style.setProperty("--mark-x", `${link.offsetLeft}px`);
+      element.style.setProperty("--mark-width", `${link.offsetWidth}px`);
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [active, language]);
+
   return (
     <nav
       ref={ref}
-      aria-label={language === "pt" ? "Navegação principal" : "Main navigation"}
-      className={`story-hud-nav fixed top-4 left-1/2 z-50 -translate-x-1/2 w-[min(94%,940px)]${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}
+      aria-label={pt ? "Navegação principal" : "Main navigation"}
+      className={`site-nav${scrolled ? " is-scrolled" : ""}${menuOpen ? " is-menu-open" : ""}`}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (menuOpen && next && !event.currentTarget.contains(next)) setMenuOpen(false);
+      }}
     >
-      <div className="hud-panel hud-corner flex items-center justify-between gap-2 px-3 py-2">
+      <div className="site-nav-bar">
         <a
           href="#profile"
-          className="group flex items-center gap-2 rounded-lg px-2 py-1.5"
-          aria-label={t("Início")}
+          className="site-nav-brand"
+          aria-label={`Cauã Rodolpho, ${t("Início")}`}
+          onClick={() => setMenuOpen(false)}
         >
-          <span className="relative flex size-6 items-center justify-center rounded-md border border-primary/40 font-display text-[10px] font-bold text-primary">
-            CR
-            <span className="absolute inset-0 rounded-md bg-primary/10 opacity-0 transition-opacity group-hover:opacity-100" />
+          <span className="site-nav-mark" aria-hidden="true">
+            <span>CR</span>
           </span>
-          <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            sys.caua
-          </span>
+          <span className="site-nav-name">Cauã Rodolpho</span>
         </a>
 
         <button
           type="button"
-          className="story-menu-toggle"
+          className="site-nav-toggle"
           aria-expanded={menuOpen}
-          aria-controls="portfolio-navigation-links"
+          aria-controls="portfolio-navigation"
+          aria-label={
+            menuOpen ? (pt ? "Fechar menu" : "Close menu") : pt ? "Abrir menu" : "Open menu"
+          }
           onClick={() => setMenuOpen(!menuOpen)}
         >
-          {menuOpen ? (language === "pt" ? "Fechar" : "Close") : "Menu"}
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </button>
-        <ul
-          id="portfolio-navigation-links"
-          className="flex items-center gap-0.5 overflow-x-auto no-scrollbar"
-          onClick={() => setMenuOpen(false)}
-        >
-          {NAV_ITEMS.map((item) => {
-            const isActive = active === item.id;
-            return (
+
+        <div id="portfolio-navigation" className="site-nav-panel">
+          <ul ref={list} className="site-nav-links" onClick={() => setMenuOpen(false)}>
+            {NAV_ITEMS.map((item) => (
               <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`relative block whitespace-nowrap rounded-lg px-3 py-1.5 text-xs sm:text-[13px] transition-colors ${
-                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  <span className="relative z-10">{t(item.label)}</span>
-                  <span
-                    className={`absolute inset-0 rounded-lg bg-primary/10 transition-opacity ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                  <span
-                    className={`absolute -bottom-0.5 left-1/2 h-px -translate-x-1/2 bg-primary transition-all duration-300 ${
-                      isActive ? "w-8 shadow-[0_0_10px_currentColor]" : "w-0"
-                    }`}
-                  />
+                <a href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
+                  {t(item.label)}
                 </a>
               </li>
-            );
-          })}
-        </ul>
-
-        <div className="flex shrink-0 items-center gap-1">
-          <button
-            type="button"
-            onClick={toggleLanguage}
-            aria-label={
-              language === "pt"
-                ? "Switch portfolio to English"
-                : "Traduzir portfólio para português"
-            }
-            title={language === "pt" ? "Switch to English" : "Mudar para português"}
-            className="flex h-8 items-center gap-1 rounded-lg border border-border/60 px-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-          >
-            <Languages className="size-3.5" />
-            <span>{language === "pt" ? "EN" : "PT"}</span>
-          </button>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={language === "pt" ? "Alternar tema" : "Toggle theme"}
-            className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/60 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-          >
-            {theme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-          </button>
+            ))}
+          </ul>
+          <div className="site-nav-actions">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              aria-label={pt ? "Switch portfolio to English" : "Traduzir portfólio para português"}
+              title={pt ? "Switch to English" : "Mudar para português"}
+            >
+              <Languages aria-hidden="true" />
+              <span>{pt ? "EN" : "PT"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={pt ? "Alternar tema" : "Toggle theme"}
+              title={pt ? "Alternar tema" : "Toggle theme"}
+            >
+              {theme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </div>
     </nav>
