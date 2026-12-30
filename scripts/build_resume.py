@@ -66,7 +66,7 @@ bullets(
     "Criei catálogo com busca e filtros, favoritos e carrinho que separa itens com personalizações diferentes.",
     "Integrei o checkout a uma API que registra os pedidos.",
 )
-paragraph("<b>Repositor de Mercadorias | fev/2025 a mai/2026</b>", entry)
+paragraph("<b>Repositor de Mercadorias | Supermercado Rubinho | fev/2025 a mai/2026</b>", entry)
 bullets("Organizei estoque e reposição em diferentes setores do mercado, seguindo as prioridades da loja.")
 
 section("Projetos")

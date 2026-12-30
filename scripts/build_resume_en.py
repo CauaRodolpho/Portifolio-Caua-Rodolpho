@@ -65,7 +65,7 @@ bullets(
     "Created a catalog with search and filters, favorites, and a cart that keeps different customizations separate.",
     "Connected checkout to an API that records the orders.",
 )
-paragraph("<b>Stock Clerk | Feb 2025 - May 2026</b>", entry)
+paragraph("<b>Stock Clerk | Supermercado Rubinho | Feb 2025 - May 2026</b>", entry)
 bullets("Organized stock and replenishment across supermarket departments, following store priorities.")
 
 section("Projects")
