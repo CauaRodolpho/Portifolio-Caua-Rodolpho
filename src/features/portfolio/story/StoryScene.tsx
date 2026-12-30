@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { ArrowDown, FileText, Github, Linkedin, Pause, Play } from "lucide-react";
+import { ArrowDown, FileText, Github, Linkedin } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 import { Section, SectionHeader } from "@/components/ui/portfolio";
 import { ActionLink } from "@/components/ui/button";
@@ -13,7 +13,6 @@ const STACK = ["React", "TypeScript", "Node.js", "Tailwind CSS"];
 export function StoryScene({ start = true }: { start?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
   const played = useRef(false);
-  const [backgroundPlaying, setBackgroundPlaying] = useState(true);
   const { language } = useLanguage();
   const pt = language === "pt";
   const aboutStats = [
@@ -107,23 +106,7 @@ export function StoryScene({ start = true }: { start?: boolean }) {
         className="hero relative overflow-hidden px-6"
         aria-label={pt ? "Apresentação" : "Introduction"}
       >
-        <HeroFibers playing={backgroundPlaying} start={start} />
-        <button
-          type="button"
-          className="hero-fibers-toggle"
-          onClick={() => setBackgroundPlaying((value) => !value)}
-          aria-label={
-            backgroundPlaying
-              ? pt
-                ? "Pausar animação do fundo"
-                : "Pause background animation"
-              : pt
-                ? "Retomar animação do fundo"
-                : "Resume background animation"
-          }
-        >
-          {backgroundPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-        </button>
+        <HeroFibers start={start} />
 
         <div className="hero-inner relative mx-auto grid w-full max-w-6xl items-center gap-12 sm:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="hero-copy">

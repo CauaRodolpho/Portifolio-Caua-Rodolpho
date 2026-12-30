@@ -51,29 +51,6 @@
     );
   }
 }
-.hero-fibers-toggle {
-  position: absolute;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  background: var(--glass-bg);
-  color: var(--foreground);
-  cursor: pointer;
-}
-/* Sem WebGL não há movimento para pausar. */
-.hero-fibers:not(.is-live) + .hero-fibers-toggle {
-  display: none;
-}
-.hero-fibers-toggle svg {
-  width: 16px;
-  height: 16px;
-}
 .hero-name {
   font-size: clamp(52px, 8.4vw, 112px);
   line-height: 0.95;
@@ -244,11 +221,6 @@
     flex: 1 1 auto;
     padding-inline: 8px;
   }
-  .hero-fibers-toggle {
-    top: 72px;
-    right: 16px;
-    bottom: auto;
-  }
 }
 @media (max-width: 359px) {
   .hero-actions > :nth-child(-n + 2) {
@@ -258,9 +230,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-pulse::after {
     animation: none;
-  }
-  .hero-fibers-toggle {
-    display: none;
   }
 }
 
