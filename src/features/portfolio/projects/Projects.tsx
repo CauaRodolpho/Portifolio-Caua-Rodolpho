@@ -379,6 +379,20 @@ const PROJECT_CONTEXT: Record<
     role: "Front-end: catálogo, personalização e integração com API de pedidos.",
     roleEn: "Front-end: catalog, customization and order API integration.",
   },
+  AuthFlow: {
+    category: "Projeto técnico",
+    categoryEn: "Technical project",
+    role: "Partiu de aulas do DevClub. Refiz a interface e acrescentei TypeScript, acesso demo, validações, rotas protegidas e testes.",
+    roleEn:
+      "Started from DevClub lessons. I rebuilt the interface and added TypeScript, demo access, validation, protected routes and tests.",
+  },
+  ApexMetrics: {
+    category: "Projeto técnico",
+    categoryEn: "Technical project",
+    role: "Projeto independente: interface em Angular, API própria em Express, gráficos e 53 testes automatizados.",
+    roleEn:
+      "Independent project: Angular interface, custom Express API, charts and 53 automated tests.",
+  },
   SnorksLife: {
     category: "Produto próprio · Beta",
     categoryEn: "Personal product · Beta",
@@ -398,6 +412,14 @@ const PROJECT_GROUPS: {
   titles: string[];
 }[] = [
   {
+    title: "Experiência freelance",
+    titleEn: "Freelance work",
+    description: "Loja publicada para um cliente real, com catálogo e envio de pedidos.",
+    descriptionEn: "A store shipped for a real client, with a catalog and order submission.",
+    variant: "featured",
+    titles: ["Ateliê AnaCraft"],
+  },
+  {
     title: "Projetos Full Stack com código aberto",
     titleEn: "Open-source Full Stack projects",
     description:
@@ -406,14 +428,6 @@ const PROJECT_GROUPS: {
       "Authentication, API integration and data visualization, with public code ready for review.",
     variant: "technical",
     titles: ["AuthFlow", "ApexMetrics"],
-  },
-  {
-    title: "Experiência freelance",
-    titleEn: "Freelance work",
-    description: "Loja publicada para um cliente real, com catálogo e envio de pedidos.",
-    descriptionEn: "A store shipped for a real client, with a catalog and order submission.",
-    variant: "featured",
-    titles: ["Ateliê AnaCraft"],
   },
   {
     title: "Estudos e experimentos",
