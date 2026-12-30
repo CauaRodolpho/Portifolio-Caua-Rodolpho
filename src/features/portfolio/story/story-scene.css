@@ -198,16 +198,23 @@
     object-position: top;
     mask-image: linear-gradient(to bottom, black 58%, transparent 92%);
   }
-  /* Botões logo depois do cargo: aparecem sem precisar rolar. */
+  /* Stack e botões logo depois do cargo: aparecem sem precisar rolar. */
   .hero-copy {
     position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
-  .hero-copy > .hero-about,
-  .hero-copy > .hero-stack {
+  .hero-copy > .hero-about {
     order: 1;
+  }
+  .hero-stack {
+    gap: 6px;
+    margin-top: 14px;
+  }
+  .hero-stack .hero-chip {
+    padding-inline: 8px;
+    font-size: 11px;
   }
   .hero-copy .hud-label {
     white-space: nowrap;

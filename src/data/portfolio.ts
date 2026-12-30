@@ -139,13 +139,14 @@ export const PROJECTS: PortfolioProject[] = [
       "Centralizar autenticação e gerenciamento seguro de usuários fictícios em uma experiência demonstrativa completa.",
     learnings:
       "Integração Full Stack, hash de senhas com bcrypt, sessões JWT, proteção de rotas, CORS, validação de dados e deploy independente de front-end e API.",
-    roadmap: ["Testes automatizados", "Recuperação de senha", "Controle de permissões"],
+    roadmap: ["Recuperação de senha", "Controle de permissões", "Testes de interface no navegador"],
     highlights: [
       "Login, criação de conta e acesso demonstrativo",
       "Senhas protegidas com bcrypt e sessões JWT",
       "CRUD completo de usuários",
       "Pesquisa por nome, e-mail ou idade",
       "Edição e exclusão com confirmação",
+      "Testes de API, autorização e sessão executados no GitHub Actions",
       "Mensagens de sucesso, erro e sessão expirada",
       "Layout responsivo, animações e cena Spline 3D",
       "Front-end, API e MongoDB publicados na Vercel",
@@ -232,6 +233,7 @@ export const PROJECTS: PortfolioProject[] = [
       "Comparação livre de pilotos e gráficos históricos",
       "Fase recente e disputa pela liderança",
       "Validação de dados e tratamento de falhas parciais",
+      "53 testes automatizados no front-end e no back-end, executados no GitHub Actions",
     ],
     origin:
       "Projeto independente para praticar Angular e integração Full Stack com dados esportivos. A evolução reuniu API própria, fontes externas, análises de resultados, testes e publicação na Vercel.",

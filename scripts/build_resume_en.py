@@ -7,7 +7,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from reportlab.platypus import SimpleDocTemplate, Paragraph
 
 ROOT = Path(__file__).resolve().parents[1]
 FONT_CANDIDATES = [
@@ -19,16 +19,23 @@ regular_font, bold_font = next(pair for pair in FONT_CANDIDATES if all(Path(p).e
 pdfmetrics.registerFont(TTFont("Resume", regular_font))
 pdfmetrics.registerFont(TTFont("ResumeBold", bold_font))
 pdfmetrics.registerFontFamily("Resume", normal="Resume", bold="ResumeBold")
-body = ParagraphStyle("Body", fontName="Resume", fontSize=9.5, leading=12.4, spaceAfter=4)
-heading = ParagraphStyle("Heading", parent=body, fontName="ResumeBold", fontSize=11, leading=14, spaceBefore=8, spaceAfter=5, textColor=colors.HexColor("#20334b"))
+body = ParagraphStyle("Body", fontName="Resume", fontSize=10, leading=12.8, spaceAfter=3)
+heading = ParagraphStyle("Heading", parent=body, fontName="ResumeBold", fontSize=11, leading=14, spaceBefore=7, spaceAfter=3, textColor=colors.HexColor("#20334b"))
 name = ParagraphStyle("Name", parent=body, fontName="ResumeBold", fontSize=21, leading=25, spaceAfter=4)
 role = ParagraphStyle("Role", parent=body, fontName="ResumeBold", fontSize=10.5, leading=14)
-links = ParagraphStyle("Links", parent=body, fontSize=8.7, leading=11.5)
+links = ParagraphStyle("Links", parent=body, fontSize=9.5, leading=12.4)
+item = ParagraphStyle("Item", parent=body, leftIndent=11, bulletIndent=2, spaceAfter=1.5)
+entry = ParagraphStyle("Entry", parent=body, spaceBefore=3, spaceAfter=1.5, keepWithNext=1)
 story = []
 
 
 def paragraph(text, style=body):
     story.append(Paragraph(text, style))
+
+
+def bullets(*items):
+    for text in items:
+        story.append(Paragraph(text, item, bulletText="•"))
 
 
 def section(title):
@@ -46,34 +53,45 @@ paragraph(link("github.com/CauaRodolpho", "https://github.com/CauaRodolpho") + "
 paragraph(link("portifolio-caua-rodolpho-hazel.vercel.app", "https://portifolio-caua-rodolpho-hazel.vercel.app/"), links)
 
 section("Professional Summary")
-paragraph("Systems Analysis and Development student at UNINTER seeking a first role as a junior front-end developer. Hands-on practice with React, TypeScript, responsive interfaces, API integration, and deployed full-stack projects. Freelance experience building an online store and previous retail experience.")
+paragraph("Front-end (frontend) developer focused on React and TypeScript, with an online store shipped for a real client. I build responsive interfaces, integrate Node.js APIs, and write automated tests. Systems Analysis and Development student seeking my first junior developer role.")
 
 section("Technical Skills")
-paragraph("<b>Front-end:</b> HTML, CSS, JavaScript, TypeScript, React, Next.js, Angular, and Tailwind CSS.<br/><b>Back-end and tools:</b> Node.js, Express, Prisma, MongoDB, PostgreSQL, Git, GitHub, Vitest, and Postman.<br/><b>Currently studying:</b> SQL and relational data modeling.")
-
-section("Development Projects")
-paragraph("<b>AuthFlow | React, TypeScript, Node.js, Express, and MongoDB</b><br/>Developed authentication, protected routes, and a dashboard for creating, editing, and deleting users. Integrated the interface with the API and deployed a public demo accessible without registration.<br/>" + link("authflow-web-pink.vercel.app", "https://authflow-web-pink.vercel.app/"))
-story.append(Spacer(1, 3))
-paragraph("<b>ApexMetrics | Angular, TypeScript, Node.js, RxJS, and Vitest</b><br/>Developed a Formula 1 application with standings, a race calendar, driver comparisons, and charts. Integrated a custom API and external data sources, including response validation, caching, and error handling.<br/>" + link("fullstack-formula1.vercel.app", "https://fullstack-formula1.vercel.app/"))
-story.append(Spacer(1, 3))
-paragraph("<b>SnorksLife | React, TypeScript, Express, Prisma, and PostgreSQL</b><br/>Conceived and guided the development of a personal organizer in public beta with tasks, habits, and goals. Set priorities, validated usability, and configured deployment, with AI assistance for code, testing, and troubleshooting. Public demo uses fictional data.<br/>" + link("lifetracker-ruddy.vercel.app", "https://lifetracker-ruddy.vercel.app/"))
+paragraph("<b>Front-end:</b> React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Next.js, and Angular.<br/><b>Back-end:</b> Node.js, Express, REST APIs, JWT authentication, Prisma, and MongoDB.<br/><b>Tools:</b> Git, GitHub, GitHub Actions, Vitest, Postman, Figma, and Vercel.<br/><b>Currently studying:</b> SQL, PostgreSQL, and relational data modeling.")
 
 section("Work Experience")
-paragraph("<b>Freelance Front-End Developer · Ateliê AnaCraft | 2026</b><br/>Built the custom-order store for a personalized crafts studio: catalog with search and filters, product customization, favorites, and a cart that keeps differently customized items separate. Connected checkout to an orders API. React, TypeScript, Vite, and Tailwind CSS.<br/>" + link("loja-atelie-phi.vercel.app", "https://loja-atelie-phi.vercel.app/"))
-story.append(Spacer(1, 3))
-paragraph("<b>Stock Clerk | Feb 2025 - May 2026</b><br/>Organized and replenished merchandise and stock across supermarket departments. Supported produce, refrigerated, and frozen goods sections according to store priorities.")
+paragraph("<b>Freelance Front-End Developer | Ateliê AnaCraft | Nov 2026</b><br/>React, TypeScript, Vite, and Tailwind CSS | " + link("Store: loja-atelie-phi.vercel.app", "https://loja-atelie-phi.vercel.app/"), entry)
+bullets(
+    "Built and shipped the custom-order store for a personalized crafts studio, for desktop and mobile.",
+    "Created a catalog with search and filters, favorites, and a cart that keeps different customizations separate.",
+    "Connected checkout to an API that records the orders.",
+)
+paragraph("<b>Stock Clerk | Supermercado Rubinho | Feb 2025 - May 2026</b>", entry)
+bullets("Organized stock and replenishment across supermarket departments, following store priorities.")
 
-section("Education")
+section("Projects")
+paragraph("<b>ApexMetrics | Angular, TypeScript, Node.js, Express, and RxJS</b><br/>" + link("Demo: fullstack-formula1.vercel.app", "https://fullstack-formula1.vercel.app/") + " | " + link("Code: github.com/CauaRodolpho/FullStack-Formula1", "https://github.com/CauaRodolpho/FullStack-Formula1"), entry)
+bullets(
+    "Developed a Formula 1 dashboard with standings, a race calendar, charts, and driver comparisons.",
+    "Built a custom API that combines two external sources, with validation, caching, and error handling.",
+    "Covered front end and back end with 53 automated tests running on GitHub Actions.",
+)
+paragraph("<b>AuthFlow | React, TypeScript, Node.js, Express, Prisma, and MongoDB</b><br/>" + link("Demo: authflow-web-pink.vercel.app", "https://authflow-web-pink.vercel.app/") + " | " + link("Code: github.com/CauaRodolpho/authflow-fullstack", "https://github.com/CauaRodolpho/authflow-fullstack"), entry)
+bullets(
+    "Developed login, sign-up, protected routes, and a dashboard to create, edit, and delete users.",
+    "Secured passwords with bcrypt and sessions with JWT, with authorization tests and continuous integration.",
+)
+paragraph("<b>SnorksLife | React, TypeScript, Express, Prisma, and PostgreSQL</b><br/>" + link("Demo: lifetracker-ruddy.vercel.app/demo", "https://lifetracker-ruddy.vercel.app/demo"), entry)
+bullets("Conceived and launched a personal organizer in public beta; set priorities, validated usability, and guided development with AI assistance for code and testing.")
+
+section("Education and Courses")
 paragraph("<b>Undergraduate Technology Degree in Systems Analysis and Development | UNINTER</b><br/>In progress since October 2026. Expected graduation: April 2029.")
+paragraph("<b>Programs completed at DIO (2026):</b> Node.js Fundamentals, Angular Developer, GitHub Copilot, TypeScript Fullstack Developer, Santander AI React Front-End, React Developer, and JavaScript Developer.")
 
-section("Courses and Certifications")
-paragraph("<b>Completed at DIO:</b> Node.js Fundamentals (Nov 2026); Angular Developer and GitHub Copilot (Oct 2026); TypeScript Fullstack Developer (Sep 2026); Santander AI React Front-End (Aug 2026); React Developer (Jun 2026); JavaScript Developer (Feb 2026).<br/><b>In progress:</b> SQL Database Specialist and English4Tech (DIO); New U-best (UNINTER).")
-
-section("Languages and Additional Activities")
-paragraph("Portuguese: native. English: currently studying.<br/><b>Volunteering - Interact:</b> helped plan community initiatives, tree planting, and the McDia Feliz fundraising campaign.")
+section("Languages and Volunteering")
+paragraph("Portuguese: native. English: basic, currently studying.<br/><b>Interact:</b> community initiatives, tree planting, and the McDia Feliz fundraising campaign.")
 
 SimpleDocTemplate(
     str(ROOT / "public/caua-rodolpho-resume-en.pdf"), pagesize=A4,
-    leftMargin=40, rightMargin=40, topMargin=32, bottomMargin=30,
+    leftMargin=40, rightMargin=40, topMargin=28, bottomMargin=24,
     title="Cauã Rodolpho | Resume", author="Cauã Rodolpho",
 ).build(story)

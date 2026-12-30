@@ -27,13 +27,13 @@ function renderProjects() {
 describe("Projects", () => {
   beforeEach(() => mockMatchMedia());
 
-  it("highlights SnorksLife as the flagship, then lists open-source projects", () => {
+  it("highlights SnorksLife as the flagship, then client work, then open-source projects", () => {
     renderProjects();
     const titles = screen.getAllByRole("heading", { level: 4 }).map((h) => h.textContent);
     expect(titles[0]).toBe("SnorksLife");
     expect(screen.getByText("Projeto principal")).toBeTruthy();
-    expect(titles.indexOf("AuthFlow")).toBeLessThan(titles.indexOf("Ateliê AnaCraft"));
-    expect(titles.indexOf("ApexMetrics")).toBeLessThan(titles.indexOf("Ateliê AnaCraft"));
+    expect(titles.indexOf("Ateliê AnaCraft")).toBeLessThan(titles.indexOf("AuthFlow"));
+    expect(titles.indexOf("Ateliê AnaCraft")).toBeLessThan(titles.indexOf("ApexMetrics"));
   });
 
   it("opens the project dialog and closes it with Escape, returning focus", async () => {

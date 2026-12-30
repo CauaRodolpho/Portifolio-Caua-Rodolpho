@@ -130,6 +130,11 @@ export const translations: Record<string, string> = {
   "Recuperação de senha": "Password recovery",
   "Controle de permissões": "Role-based permissions",
   "Login, criação de conta e acesso demonstrativo": "Login, account creation, and demo access",
+  "Testes de interface no navegador": "Browser interface tests",
+  "Testes de API, autorização e sessão executados no GitHub Actions":
+    "API, authorization and session tests running on GitHub Actions",
+  "53 testes automatizados no front-end e no back-end, executados no GitHub Actions":
+    "53 automated front-end and back-end tests running on GitHub Actions",
   "Senhas protegidas com bcrypt e sessões JWT": "Passwords protected with bcrypt and JWT sessions",
   "CRUD completo de usuários": "Complete user CRUD",
   "Pesquisa por nome, e-mail ou idade": "Search by name, email, or age",
