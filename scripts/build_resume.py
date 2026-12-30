@@ -60,7 +60,7 @@ section("Habilidades técnicas")
 paragraph("<b>Front-end:</b> React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Next.js e Angular.<br/><b>Back-end:</b> Node.js, Express, APIs REST, autenticação JWT, Prisma e MongoDB.<br/><b>Ferramentas:</b> Git, GitHub, GitHub Actions, Vitest, Postman, Figma e Vercel.<br/><b>Em aprofundamento:</b> SQL, PostgreSQL e modelagem relacional.")
 
 section("Experiência profissional")
-paragraph("<b>Desenvolvedor Front-End Freelance | Ateliê AnaCraft | 2026</b><br/>React, TypeScript, Vite e Tailwind CSS | " + link("Loja: loja-atelie-phi.vercel.app", "https://loja-atelie-phi.vercel.app/"), entry)
+paragraph("<b>Desenvolvedor Front-End Freelance | Ateliê AnaCraft | nov/2026</b><br/>React, TypeScript, Vite e Tailwind CSS | " + link("Loja: loja-atelie-phi.vercel.app", "https://loja-atelie-phi.vercel.app/"), entry)
 bullets(
     "Desenvolvi e publiquei a loja de encomendas de um ateliê de produtos personalizados, para computador e celular.",
     "Criei catálogo com busca e filtros, favoritos e carrinho que separa itens com personalizações diferentes.",
