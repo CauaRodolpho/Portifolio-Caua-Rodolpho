@@ -89,7 +89,7 @@ paragraph("<b>Tecnologia em Análise e Desenvolvimento de Sistemas | UNINTER</b>
 paragraph("<b>Formações concluídas na DIO (2026):</b> Node.js Fundamentals, Angular Developer, GitHub Copilot, TypeScript Fullstack Developer, Santander AI React Front-End, React Developer e JavaScript Developer.")
 
 section("Idiomas e voluntariado")
-paragraph("Português nativo; inglês em desenvolvimento.<br/><b>Interact:</b> planejamento de ações sociais, plantio de árvores e campanha McDia Feliz.")
+paragraph("Português nativo; inglês básico, em estudo.<br/><b>Interact:</b> planejamento de ações sociais, plantio de árvores e campanha McDia Feliz.")
 
 SimpleDocTemplate(
     str(ROOT / "public/curriculo-caua-rodolpho.pdf"), pagesize=A4,

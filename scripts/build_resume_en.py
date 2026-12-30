@@ -88,7 +88,7 @@ paragraph("<b>Undergraduate Technology Degree in Systems Analysis and Developmen
 paragraph("<b>Programs completed at DIO (2026):</b> Node.js Fundamentals, Angular Developer, GitHub Copilot, TypeScript Fullstack Developer, Santander AI React Front-End, React Developer, and JavaScript Developer.")
 
 section("Languages and Volunteering")
-paragraph("Portuguese: native. English: currently studying.<br/><b>Interact:</b> community initiatives, tree planting, and the McDia Feliz fundraising campaign.")
+paragraph("Portuguese: native. English: basic, currently studying.<br/><b>Interact:</b> community initiatives, tree planting, and the McDia Feliz fundraising campaign.")
 
 SimpleDocTemplate(
     str(ROOT / "public/caua-rodolpho-resume-en.pdf"), pagesize=A4,
