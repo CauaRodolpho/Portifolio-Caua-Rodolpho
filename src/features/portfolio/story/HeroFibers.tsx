@@ -56,19 +56,18 @@ function createProgram(gl: WebGLRenderingContext) {
 /**
  * Fundo da hero: fitas de fibras ópticas em 3D. Sem WebGL, o gradiente de `.hero-fibers` continua no lugar.
  * `start` dispara a entrada, em que os fios se desenham.
- * `playing` falso (botão de pausa) e `prefers-reduced-motion` mostram um quadro parado.
+ * `prefers-reduced-motion` mostra um quadro parado.
  */
-export function HeroFibers({ playing, start = true }: { playing: boolean; start?: boolean }) {
+export function HeroFibers({ start = true }: { start?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
-  const state = useRef({ playing, start, light: theme === "light" ? 1 : 0, refresh: () => {} });
+  const state = useRef({ start, light: theme === "light" ? 1 : 0, refresh: () => {} });
 
   useEffect(() => {
-    state.current.playing = playing;
     state.current.start = start;
     state.current.light = theme === "light" ? 1 : 0;
     state.current.refresh();
-  }, [playing, start, theme]);
+  }, [start, theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -156,7 +155,7 @@ export function HeroFibers({ playing, start = true }: { playing: boolean; start?
       gl.blendFunc(gl.ONE, light > 0.5 ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
       gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
     };
-    const moving = () => shared.playing && !reduced.matches && visible && !document.hidden && !lost;
+    const moving = () => !reduced.matches && visible && !document.hidden && !lost;
 
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -196,8 +195,8 @@ export function HeroFibers({ playing, start = true }: { playing: boolean; start?
         frame = requestAnimationFrame(tick);
       } else {
         light = shared.light;
-        // Parado de propósito (pausa ou movimento reduzido): mostra os fios completos.
-        if (!shared.playing || reduced.matches) reveal = 1;
+        // Parado de propósito (movimento reduzido): mostra os fios completos.
+        if (reduced.matches) reveal = 1;
         draw();
       }
     };

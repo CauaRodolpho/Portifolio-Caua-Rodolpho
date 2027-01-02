@@ -72,7 +72,7 @@ Chronos e FlowTask aparecem como estudos e experimentos. O portfólio sinaliza q
 
 **Introdução:** roda uma vez por sessão e pode ser pulada; quem recarrega a página vai direto ao conteúdo.
 
-**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida, pelo botão de pausa e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
+**Fundo da hero:** o shader em `src/features/portfolio/story/hero-fibers-shader.ts` calcula a curva de cada fibra, a perspectiva, o desvio em volta do ponteiro e os pulsos de luz. A animação para fora da tela, com a aba escondida e com `prefers-reduced-motion`; no celular roda a 30 quadros por segundo e com menos fibras, e reduz a resolução se o aparelho for lento. Sem WebGL, fica um gradiente em CSS.
 
 ## Executar localmente
 
